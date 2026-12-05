@@ -237,7 +237,9 @@ public fun rememberDateRangePickerState(
  *
  * Initial values and [items] are read when the state is first created.
  * This overload accepts unordered [initialStartDate] and [initialEndDate] values. Both dates are
- * coerced by [items] and then ordered before the state is created.
+ * coerced by [items] and then ordered before the state is created. On recreation, the [items]
+ * supplied by the recreated composition also coerce the saved range, so the picker cannot restore
+ * boundary dates outside its current custom lists or date bounds.
  *
  * @param items Selectable values used to coerce [initialStartDate] and [initialEndDate].
  * @param initialStartDate The requested range start date.
@@ -263,16 +265,55 @@ public fun rememberDateRangePickerState(
             endDate = rememberedInitialEndDate
         )
     }
-    return rememberDateRangePickerState(
-        initialStartDate = coercedInitialRange.startDate,
-        initialEndDate = coercedInitialRange.endDate
-    )
+    val saver = remember(rememberedItems) {
+        dateRangePickerStateSaver(rememberedItems)
+    }
+    return rememberSaveable(saver = saver) {
+        DateRangePickerState(
+            initialStartDate = coercedInitialRange.startDate,
+            initialEndDate = coercedInitialRange.endDate
+        )
+    }
 }
+
+private fun dateRangePickerStateSaver(
+    items: DatePickerItems
+): Saver<DateRangePickerState, Any> = listSaver(
+    save = {
+        listOf(
+            it.selectedStartDate.year,
+            it.selectedStartDate.month.number,
+            it.selectedStartDate.day,
+            it.selectedEndDate.year,
+            it.selectedEndDate.month.number,
+            it.selectedEndDate.day
+        )
+    },
+    restore = {
+        val coercedRange = items.coerceDateRange(
+            startDate = LocalDate(
+                year = it[0] as Int,
+                month = it[1] as Int,
+                day = it[2] as Int
+            ),
+            endDate = LocalDate(
+                year = it[3] as Int,
+                month = it[4] as Int,
+                day = it[5] as Int
+            )
+        )
+        DateRangePickerState(
+            initialStartDate = coercedRange.startDate,
+            initialEndDate = coercedRange.endDate
+        )
+    }
+)
 
 /**
  * Creates and remembers a [DateRangePickerState] from an initial [DateRange] coerced by [items].
  *
- * Initial values and [items] are read when the state is first created.
+ * Initial values and [items] are read when the state is first created. On recreation, the [items]
+ * supplied by the recreated composition also coerce the saved range.
  *
  * @param items Selectable values used to coerce [initialDateRange].
  * @param initialDateRange The requested initial range.
@@ -297,6 +338,7 @@ public fun rememberDateRangePickerState(
  * Initial values and [items] are read when the state is first created. If a day is greater than the
  * maximum day for its year/month, it is clamped before [items] coercion.
  * This overload accepts unordered resulting dates and orders them before the state is created.
+ * On recreation, the [items] supplied by the recreated composition also coerce the saved range.
  *
  * @param items Selectable values used to coerce the requested start and end dates.
  * @param initialStartYear The requested range start year.

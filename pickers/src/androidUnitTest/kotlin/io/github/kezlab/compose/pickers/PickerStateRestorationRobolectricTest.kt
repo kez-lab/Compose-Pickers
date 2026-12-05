@@ -12,6 +12,7 @@ import io.github.kezlab.compose.pickers.date.DatePickerState
 import io.github.kezlab.compose.pickers.date.DateRange
 import io.github.kezlab.compose.pickers.date.DateRangePicker
 import io.github.kezlab.compose.pickers.date.DateRangePickerState
+import io.github.kezlab.compose.pickers.date.YearMonth
 import io.github.kezlab.compose.pickers.date.YearMonthPicker
 import io.github.kezlab.compose.pickers.date.YearMonthPickerState
 import io.github.kezlab.compose.pickers.date.rememberDateRangePickerState
@@ -494,6 +495,99 @@ class PickerStateRestorationRobolectricTest {
     }
 
     @Test
+    fun dateRangePicker_itemsAwareRestoreCoercesSavedRangeWithTheRecreatedSource() {
+        lateinit var state: DateRangePickerState
+        val committedRanges = mutableListOf<DateRange>()
+        val restorationTester = StateRestorationTester(composeRule)
+        val originalItems = PickerDefaults.datePickerItems(
+            yearItems = listOf(2025, 2026),
+            monthItems = listOf(1, 2),
+            dayItems = listOf(15, 28, 31)
+        )
+        var recreatedItems = originalItems
+
+        restorationTester.setContent {
+            state = rememberDateRangePickerState(
+                items = recreatedItems,
+                initialStartDate = LocalDate(2025, 1, 15),
+                initialEndDate = LocalDate(2025, 1, 15)
+            )
+
+            DateRangePicker(
+                state = state,
+                items = recreatedItems,
+                onSelectedDateRangeChange = committedRanges::add,
+                style = PickerDefaults.style(visibleItemsCount = 3),
+                format = PickerDefaults.datePickerFormat(
+                    yearItemContentDescription = { "$it year" },
+                    monthItemContentDescription = { "$it month" },
+                    dayItemContentDescription = { "$it day" }
+                ),
+                startLabel = null,
+                endLabel = null,
+                semantics = PickerDefaults.dateRangePickerSemantics(
+                    start = PickerDefaults.datePickerSemantics(
+                        yearPickerLabel = "Start year",
+                        monthPickerLabel = "Start month",
+                        dayPickerLabel = "Start day"
+                    ),
+                    end = PickerDefaults.datePickerSemantics(
+                        yearPickerLabel = "End year",
+                        monthPickerLabel = "End month",
+                        dayPickerLabel = "End day"
+                    )
+                )
+            )
+        }
+
+        composeRule.runOnIdle {
+            state.selectDateRange(
+                startDate = LocalDate(2026, 2, 28),
+                endDate = LocalDate(2026, 2, 28),
+                items = originalItems
+            )
+            recreatedItems = PickerDefaults.datePickerItems(
+                yearItems = listOf(2025),
+                monthItems = listOf(1),
+                dayItems = listOf(15)
+            )
+        }
+
+        restorationTester.emulateSavedInstanceStateRestore()
+        composeRule.waitForIdle()
+
+        composeRule
+            .onNode(hasContentDescription("Start year: 2025 year") and isSelected())
+            .assertExists()
+        composeRule
+            .onAllNodes(hasContentDescription("Start month: 1 month") and isSelected())[0]
+            .assertExists()
+        composeRule
+            .onNode(hasContentDescription("Start day: 15 day") and isSelected())
+            .assertExists()
+        composeRule
+            .onNode(hasContentDescription("End year: 2025 year") and isSelected())
+            .assertExists()
+        composeRule
+            .onAllNodes(hasContentDescription("End month: 1 month") and isSelected())[0]
+            .assertExists()
+        composeRule
+            .onNode(hasContentDescription("End day: 15 day") and isSelected())
+            .assertExists()
+
+        composeRule.runOnIdle {
+            assertEquals(
+                DateRange(
+                    startDate = LocalDate(2025, 1, 15),
+                    endDate = LocalDate(2025, 1, 15)
+                ),
+                state.selectedDateRange
+            )
+            assertEquals(emptyList<DateRange>(), committedRanges)
+        }
+    }
+
+    @Test
     fun rememberDateRangePickerState_restoresProgrammaticSelectionSummaryAfterSaveRestore() {
         lateinit var state: DateRangePickerState
         val restorationTester = StateRestorationTester(composeRule)
@@ -628,6 +722,66 @@ class PickerStateRestorationRobolectricTest {
             assertEquals(2027, state.selectedYear)
             assertEquals(12, state.selectedMonth)
             assertEquals(LocalDate(2027, 12, 1), state.selectedMonthDate)
+        }
+    }
+
+    @Test
+    fun yearMonthPicker_itemsAwareRestoreCoercesSavedValueWithTheRecreatedSource() {
+        lateinit var state: YearMonthPickerState
+        val committedYearMonths = mutableListOf<YearMonth>()
+        val restorationTester = StateRestorationTester(composeRule)
+        val originalItems = PickerDefaults.yearMonthPickerItems(
+            yearItems = listOf(2024, 2027),
+            monthItems = listOf(5, 12)
+        )
+        var recreatedItems = originalItems
+
+        restorationTester.setContent {
+            state = rememberYearMonthPickerState(
+                items = recreatedItems,
+                initialYearMonth = YearMonth(year = 2024, month = 5)
+            )
+
+            YearMonthPicker(
+                state = state,
+                items = recreatedItems,
+                onSelectedYearMonthChange = committedYearMonths::add,
+                style = PickerDefaults.style(visibleItemsCount = 3),
+                format = PickerDefaults.yearMonthPickerFormat(
+                    yearItemContentDescription = { "$it year" },
+                    monthItemContentDescription = { "$it month" }
+                ),
+                semantics = PickerDefaults.yearMonthPickerSemantics(
+                    yearPickerLabel = "Year",
+                    monthPickerLabel = "Month"
+                )
+            )
+        }
+
+        composeRule.runOnIdle {
+            state.selectYearMonth(
+                yearMonth = YearMonth(year = 2027, month = 12),
+                items = originalItems
+            )
+            recreatedItems = PickerDefaults.yearMonthPickerItems(
+                yearItems = listOf(2030),
+                monthItems = listOf(1)
+            )
+        }
+
+        restorationTester.emulateSavedInstanceStateRestore()
+        composeRule.waitForIdle()
+
+        composeRule
+            .onNode(hasContentDescription("Year: 2030 year") and isSelected())
+            .assertExists()
+        composeRule
+            .onAllNodes(hasContentDescription("Month: 1 month") and isSelected())[0]
+            .assertExists()
+
+        composeRule.runOnIdle {
+            assertEquals(YearMonth(year = 2030, month = 1), state.selectedYearMonth)
+            assertEquals(emptyList<YearMonth>(), committedYearMonths)
         }
     }
 

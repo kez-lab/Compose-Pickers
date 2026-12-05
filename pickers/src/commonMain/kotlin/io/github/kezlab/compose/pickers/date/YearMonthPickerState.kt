@@ -58,7 +58,8 @@ public fun rememberYearMonthPickerState(
  *
  * Initial values and [items] are read when the state is first created. This is useful when the
  * picker is rendered with custom item lists or year/month bounds and restored app state may fall
- * outside those rules.
+ * outside those rules. On recreation, the [items] supplied by the recreated composition also coerce
+ * the saved value, so the picker cannot restore outside its current custom lists or bounds.
  *
  * @param items Selectable values used to coerce [initialYearMonth] before creating the state.
  * @param initialYearMonth The requested initial year/month.
@@ -74,7 +75,11 @@ public fun rememberYearMonthPickerState(
     val coercedInitialYearMonth = remember(rememberedInitialYearMonth, rememberedItems) {
         rememberedItems.coerceYearMonth(rememberedInitialYearMonth)
     }
-    return rememberYearMonthPickerState(initialYearMonth = coercedInitialYearMonth)
+    return rememberYearMonthPickerState(
+        items = rememberedItems,
+        initialYear = coercedInitialYearMonth.year,
+        initialMonth = coercedInitialYearMonth.month
+    )
 }
 
 /**
@@ -83,7 +88,8 @@ public fun rememberYearMonthPickerState(
  * Initial values and [items] are read when the state is first created. The day value of
  * [initialDate] is ignored because [YearMonthPicker] only selects year and month. This is useful
  * when the picker is rendered with custom item lists or year/month bounds and restored app state may
- * fall outside those rules.
+ * fall outside those rules. On recreation, the [items] supplied by the recreated composition also
+ * coerce the saved value.
  *
  * @param items Selectable values used to coerce [initialDate] before creating the state.
  * @param initialDate The requested initial date.
@@ -99,7 +105,11 @@ public fun rememberYearMonthPickerState(
     val coercedInitialDate = remember(rememberedInitialDate, rememberedItems) {
         rememberedItems.coerceDate(rememberedInitialDate)
     }
-    return rememberYearMonthPickerState(initialDate = coercedInitialDate)
+    return rememberYearMonthPickerState(
+        items = rememberedItems,
+        initialYear = coercedInitialDate.year,
+        initialMonth = coercedInitialDate.month.number
+    )
 }
 
 /**
@@ -125,6 +135,9 @@ public fun rememberYearMonthPickerState(
 /**
  * Creates and remembers a [YearMonthPickerState] whose explicit initial year/month is coerced by [items].
  *
+ * Initial values and [items] are read when the state is first created. On recreation, the [items]
+ * supplied by the recreated composition also coerce the saved value.
+ *
  * @param items Selectable values used to coerce [initialYear] and [initialMonth].
  * @param initialYear The requested initial year.
  * @param initialMonth The requested initial month.
@@ -149,11 +162,32 @@ public fun rememberYearMonthPickerState(
             month = rememberedInitialMonth
         )
     }
-    return rememberYearMonthPickerState(
-        initialYear = coercedInitialYearMonth.year,
-        initialMonth = coercedInitialYearMonth.month
-    )
+    val saver = remember(rememberedItems) {
+        yearMonthPickerStateSaver(rememberedItems)
+    }
+    return rememberSaveable(saver = saver) {
+        YearMonthPickerState(
+            initialYear = coercedInitialYearMonth.year,
+            initialMonth = coercedInitialYearMonth.month
+        )
+    }
 }
+
+private fun yearMonthPickerStateSaver(
+    items: YearMonthPickerItems
+): Saver<YearMonthPickerState, Any> = listSaver(
+    save = { listOf(it.selectedYear, it.selectedMonth) },
+    restore = {
+        val coerced = items.coerceYearMonth(
+            year = it[0] as Int,
+            month = it[1] as Int
+        )
+        YearMonthPickerState(
+            initialYear = coerced.year,
+            initialMonth = coerced.month
+        )
+    }
+)
 
 /**
  * State holder for the [YearMonthPicker].
