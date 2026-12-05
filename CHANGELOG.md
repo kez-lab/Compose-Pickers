@@ -75,6 +75,15 @@ This project tracks notable user-facing and maintainer-facing changes here. The 
 - [`docs/migration/0.7-to-0.8.md`](docs/migration/0.7-to-0.8.md) lists every rename in this release
   and the one behavior change that a mechanical replacement would miss.
 
+### Fixed
+
+- Extended items-aware save/restore coercion to the `rememberYearMonthPickerState(items, …)` and
+  `rememberDateRangePickerState(items, …)` overloads. They coerced only the initially supplied
+  value, so a saved selection that no longer existed in the recreated item source was restored
+  unchanged and the child pickers then threw `IllegalArgumentException` while rendering. Restored
+  values are now coerced with the recreated `items`, matching the existing behavior of the
+  items-aware `DatePicker`, `TimePicker`, and `DurationPicker` state factories.
+
 ### Changed
 
 - Updated the build toolchain and dependencies to current stable releases: Kotlin `2.2.21` →
