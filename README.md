@@ -15,6 +15,10 @@ logical state instead of leaving your app to repair impossible combinations.
 **[▶ Try the live demo](https://kez-lab.org/Compose-Pickers/)** — the sample app running in your browser via Kotlin/Wasm.
 
 <p align="center">
+  <img src="docs/images/demo-overview.gif" alt="Compose Pickers constraint-aware wheel selection demo showing DatePicker leap-day repair and bounded DurationPicker repair" width="748" />
+</p>
+
+<p align="center">
   <img src="docs/images/sample/sample-home.png" alt="Sample app home screen" width="23%" />
   <img src="docs/images/sample/sample-wheel-picker.png" alt="Generic WheelPicker sample screen" width="23%" />
   <img src="docs/images/sample/sample-date-picker.png" alt="DatePicker sample screen" width="23%" />
@@ -121,12 +125,11 @@ dependencies {
 }
 ```
 
-> **Release status:** The examples on `main` target the unreleased `0.8.0` API, which is a hard
-> breaking change with no compatibility layer: every Kotlin import moves from `com.kez.picker` to
-> `io.github.kezlab.compose.pickers`, the generic `Picker` composable is gone in favour of
-> `WheelPicker`, and the `util` package no longer exists. The latest published artifact is
-> `io.github.kez-lab:compose-pickers:0.7.0`. Use the `0.7.0` tag for documentation that exactly
-> matches that release, or `./gradlew :pickers:publishToMavenLocal` to try `0.8.0` locally.
+> **Upgrading from `0.7.0`:** `io.github.kez-lab:compose-pickers:0.8.0` is a breaking release with no
+> compatibility layer: every Kotlin import moves from `com.kez.picker` to
+> `io.github.kezlab.compose.pickers`, the generic `Picker` composable is replaced by `WheelPicker`,
+> and the `util` package has been removed. If you are still on `0.7.0`, see the `0.7.0` tag for
+> documentation matching that release.
 
 [Migrating from 0.7.0](docs/migration/0.7-to-0.8.md) lists every rename and the mechanical steps to
 apply them. For release notes and upgrade-impact details, see [CHANGELOG.md](CHANGELOG.md). What the
@@ -148,8 +151,6 @@ but `PickerDefaults.colors(...)` and `PickerDefaults.textStyles(...)` read `Loca
 The Android Studio preview renderer (`ui-tooling`) is **not** published with the release artifact.
 
 ## Usage
-
-> The examples below target the current `main` branch API and can be newer than the latest published release. See the release-status note under [Installation](#installation).
 
 ### State and Callback Pattern
 
@@ -609,8 +610,6 @@ The example stores hour and minute separately because primitive values work with
 `LocalTime` is recreated as a derived value before creating the draft picker state.
 
 ## API Reference
-
-> This reference describes the current `main` branch API. Check [CHANGELOG.md](CHANGELOG.md) before copying API examples into a project that depends on the public `0.6.0` artifact.
 
 Public state APIs live beside their components: `TimePicker`, `TimePickerState`, and
 `rememberTimePickerState` are in `io.github.kezlab.compose.pickers.time`; `DurationPicker`, `DurationPickerState`, and

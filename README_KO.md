@@ -15,6 +15,10 @@
 **[▶ 라이브 데모 열기](https://kez-lab.org/Compose-Pickers/)** — Kotlin/Wasm으로 브라우저에서 바로 실행되는 샘플 앱입니다.
 
 <p align="center">
+  <img src="docs/images/demo-overview.gif" alt="DatePicker 윤년 자동 보정과 DurationPicker 범위 제한 보정을 보여주는 Compose Pickers 데모" width="748" />
+</p>
+
+<p align="center">
   <img src="docs/images/sample/sample-home.png" alt="샘플 앱 홈 화면" width="23%" />
   <img src="docs/images/sample/sample-wheel-picker.png" alt="Generic WheelPicker 샘플 화면" width="23%" />
   <img src="docs/images/sample/sample-date-picker.png" alt="DatePicker 샘플 화면" width="23%" />
@@ -120,13 +124,10 @@ dependencies {
 }
 ```
 
-> **릴리스 상태:** `main`의 예제는 아직 배포되지 않은 `0.8.0` API를 기준으로 합니다. `0.8.0`은 호환
-> 계층이 없는 breaking 릴리스입니다. 모든 Kotlin import가 `com.kez.picker`에서
-> `io.github.kezlab.compose.pickers`로 바뀌고, generic `Picker` composable이 `WheelPicker`로
-> 대체되며, `util` 패키지가 사라집니다. 현재 배포된 최신 artifact는
-> `io.github.kez-lab:compose-pickers:0.7.0`입니다. 해당 릴리스와 정확히 일치하는 문서가 필요하면
-> `0.7.0` tag를 사용하고, `0.8.0`을 먼저 시험해 보려면 `./gradlew :pickers:publishToMavenLocal`을
-> 사용하세요.
+> **`0.7.0`에서 업그레이드:** `io.github.kez-lab:compose-pickers:0.8.0`은 호환 계층이 없는 breaking
+> 릴리스입니다. 모든 Kotlin import가 `com.kez.picker`에서 `io.github.kezlab.compose.pickers`로
+> 바뀌고, generic `Picker` composable이 `WheelPicker`로 대체되며, `util` 패키지가 제거되었습니다.
+> `0.7.0`을 계속 사용 중이라면 해당 릴리스와 일치하는 문서를 `0.7.0` tag에서 확인하세요.
 
 [0.7.0에서 마이그레이션](docs/migration/0.7-to-0.8.md)에 모든 rename과 적용 절차를 정리했습니다.
 릴리스 노트와 업그레이드 영향은 영문 [CHANGELOG.md](CHANGELOG.md)를, API 안정성 약속은
@@ -147,8 +148,6 @@ dependencies {
 Android Studio preview 렌더러(`ui-tooling`)는 릴리스 artifact와 함께 배포되지 **않습니다**.
 
 ## 사용법
-
-> 아래 예제는 현재 `main` 브랜치 API를 기준으로 하며 최신 배포본보다 새로울 수 있습니다. [설치 방법](#설치-방법)의 릴리스 상태 안내를 참고하세요.
 
 ### State와 Callback 사용 패턴
 
@@ -599,8 +598,6 @@ fun BottomSheetPickerExample() {
 `rememberSaveable`로 저장하고, draft picker state를 만들기 전에 `LocalTime`을 다시 생성합니다.
 
 ## API 레퍼런스
-
-> 이 레퍼런스는 현재 `main` 브랜치 API를 설명합니다. 공개 `0.6.0` artifact에 의존하는 프로젝트에 예제를 복사하기 전에는 [CHANGELOG.md](CHANGELOG.md)를 확인하세요.
 
 공개 state API는 해당 컴포넌트 패키지에 함께 둡니다. `TimePicker`, `TimePickerState`,
 `rememberTimePickerState`는 `io.github.kezlab.compose.pickers.time`에 있고, `DurationPicker`, `DurationPickerState`,
