@@ -12,7 +12,6 @@ import io.github.kezlab.compose.pickers.date.DatePickerState
 import io.github.kezlab.compose.pickers.date.DateRange
 import io.github.kezlab.compose.pickers.date.DateRangePicker
 import io.github.kezlab.compose.pickers.date.DateRangePickerState
-import io.github.kezlab.compose.pickers.date.YearMonth
 import io.github.kezlab.compose.pickers.date.YearMonthPicker
 import io.github.kezlab.compose.pickers.date.YearMonthPickerState
 import io.github.kezlab.compose.pickers.date.rememberDateRangePickerState
@@ -25,6 +24,7 @@ import io.github.kezlab.compose.pickers.time.TimeFormat
 import io.github.kezlab.compose.pickers.time.TimePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
+import kotlinx.datetime.YearMonth
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test

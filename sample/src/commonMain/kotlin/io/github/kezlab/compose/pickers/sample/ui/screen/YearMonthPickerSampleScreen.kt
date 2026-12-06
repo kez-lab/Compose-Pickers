@@ -22,7 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.github.kezlab.compose.pickers.PickerDefaults
-import io.github.kezlab.compose.pickers.date.YearMonth
+import kotlinx.datetime.YearMonth
 import io.github.kezlab.compose.pickers.date.YearMonthPicker
 import io.github.kezlab.compose.pickers.date.rememberYearMonthPickerState
 import io.github.kezlab.compose.pickers.sample.getMonthContentDescription
@@ -31,6 +31,7 @@ import io.github.kezlab.compose.pickers.currentDate
 import compose.icons.FeatherIcons
 import compose.icons.feathericons.Calendar
 import kotlinx.datetime.number
+import kotlinx.datetime.yearMonth
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -39,7 +40,7 @@ internal fun YearMonthPickerSampleScreen(
 ) {
     val currentDate = remember { currentDate() }
     val currentYearMonth = remember(currentDate) {
-        YearMonth.from(currentDate)
+        currentDate.yearMonth
     }
     val nextYearSameMonth = remember(currentDate) {
         YearMonth(
@@ -86,7 +87,7 @@ internal fun YearMonthPickerSampleScreen(
                 icon = FeatherIcons.Calendar,
                 label = "Selected month",
                 value = selectedDateText,
-                supportingText = "Stored as ${state.selectedYearMonth.atDay()}"
+                supportingText = "Stored as ${state.selectedYearMonth.firstDay}"
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -94,7 +95,7 @@ internal fun YearMonthPickerSampleScreen(
             SampleActionRow {
                 Button(
                     onClick = {
-                        val yearMonth = YearMonth.from(currentDate())
+                        val yearMonth = currentDate().yearMonth
                         state.selectYearMonth(yearMonth, items)
                     },
                     modifier = Modifier.fillMaxWidth()

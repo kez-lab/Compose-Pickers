@@ -125,12 +125,19 @@ dependencies {
 }
 ```
 
-> **Upgrading from `0.7.0`:** `io.github.kez-lab:compose-pickers:0.8.0` is a breaking release with no
-> compatibility layer: every Kotlin import moves from `com.kez.picker` to
-> `io.github.kezlab.compose.pickers`, the generic `Picker` composable is replaced by `WheelPicker`,
-> and the `util` package has been removed. If you are still on `0.7.0`, see the `0.7.0` tag for
-> documentation matching that release.
+> **Release status:** The latest published artifact is `io.github.kez-lab:compose-pickers:0.8.0`.
+> Examples on `main` target the unreleased `0.9.0` API, which replaces the library's own
+> `date.YearMonth` with `kotlinx.datetime.YearMonth` (see
+> [docs/migration/0.8-to-0.9.md](docs/migration/0.8-to-0.9.md)). Use the `0.8.0` tag for
+> documentation that exactly matches that release, or `./gradlew :pickers:publishToMavenLocal` to
+> try `0.9.0` locally.
+>
+> **Upgrading from `0.7.0`:** `0.8.0` is a breaking release with no compatibility layer: every
+> Kotlin import moves from `com.kez.picker` to `io.github.kezlab.compose.pickers`, the generic
+> `Picker` composable is replaced by `WheelPicker`, and the `util` package has been removed. If you
+> are still on `0.7.0`, see the `0.7.0` tag for documentation matching that release.
 
+[Migrating from 0.8.0](docs/migration/0.8-to-0.9.md) covers the `YearMonth` change.
 [Migrating from 0.7.0](docs/migration/0.7-to-0.8.md) lists every rename and the mechanical steps to
 apply them. For release notes and upgrade-impact details, see [CHANGELOG.md](CHANGELOG.md). What the
 library promises about API stability is in
@@ -140,7 +147,9 @@ library promises about API stability is in
 
 The artifact exposes Compose runtime, foundation, and UI plus `kotlinx-datetime` and
 `kotlinx-collections-immutable` as `api` dependencies, because they appear in the public API
-(`LocalDate`, `LocalTime`, `Duration`, `ImmutableList`).
+(`LocalDate`, `LocalTime`, `YearMonth`, `Duration`, `ImmutableList`). Both are `0.x` upstream
+libraries; the version policy for them is in
+[docs/product/api-stability-policy.md](docs/product/api-stability-policy.md#0x-upstream-public-dependencies).
 
 It also pulls in **`compose-material3`** transitively. No material3 type appears in the public API,
 but `PickerDefaults.colors(...)` and `PickerDefaults.textStyles(...)` read `LocalContentColor` and
@@ -478,14 +487,15 @@ Use `YearMonthPicker` for selecting a specific month in a year.
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import io.github.kezlab.compose.pickers.PickerDefaults
-import io.github.kezlab.compose.pickers.date.YearMonth
 import io.github.kezlab.compose.pickers.date.YearMonthPicker
 import io.github.kezlab.compose.pickers.date.rememberYearMonthPickerState
 import io.github.kezlab.compose.pickers.currentDate
+import kotlinx.datetime.YearMonth
+import kotlinx.datetime.yearMonth
 
 @Composable
 fun YearMonthPickerExample() {
-    val initialYearMonth = remember { YearMonth.from(currentDate()) }
+    val initialYearMonth = remember { currentDate().yearMonth }
     val minYearMonth = initialYearMonth
     val maxYearMonth = remember {
         YearMonth(year = initialYearMonth.year + 1, month = initialYearMonth.month)
@@ -509,7 +519,7 @@ fun YearMonthPickerExample() {
         }
     )
 
-    // state.selectedYearMonth is YearMonth(year, month).
+    // state.selectedYearMonth is a kotlinx.datetime.YearMonth.
     // state.selectedMonthDate is still available for LocalDate interoperability.
 }
 ```
@@ -1068,12 +1078,12 @@ calendar days in the selected range.
 
 - `selectedYear`: The currently selected year.
 - `selectedMonth`: The currently selected month (1-12).
-- `selectedYearMonth`: The selected value as `date.YearMonth`.
+- `selectedYearMonth`: The selected value as `kotlinx.datetime.YearMonth`.
 - `selectedMonthDate`: The selected year/month represented as the first day of that month.
 
 `rememberYearMonthPickerState` uses saveable state. On Android, selected values can be restored across Activity recreation when the platform saveable registry is available.
 
-For initial values, prefer `rememberYearMonthPickerState(initialYearMonth = YearMonth(...))` for year/month-only selections. You can also initialize from `initialDate = LocalDate(...)` for date interop, or use the explicit `initialYear`/`initialMonth` parameters. Initial years must be in `1000..9999`.
+For initial values, prefer `rememberYearMonthPickerState(initialYearMonth = YearMonth(...))` for year/month-only selections. You can also initialize from `initialDate = LocalDate(...)` for date interop, or use the explicit `initialYear`/`initialMonth` parameters. Initial years must be in `1000..9999`; a `kotlinx.datetime.YearMonth` outside that year range (the type itself allows a wider range) throws `IllegalArgumentException`.
 
 To change the selection after state creation, call `state.selectYearMonth(YearMonth(...))`,
 `state.selectYearMonth(year, month)`, or `state.selectDate(LocalDate(...))`.

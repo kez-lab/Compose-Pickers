@@ -124,11 +124,19 @@ dependencies {
 }
 ```
 
-> **`0.7.0`에서 업그레이드:** `io.github.kez-lab:compose-pickers:0.8.0`은 호환 계층이 없는 breaking
-> 릴리스입니다. 모든 Kotlin import가 `com.kez.picker`에서 `io.github.kezlab.compose.pickers`로
-> 바뀌고, generic `Picker` composable이 `WheelPicker`로 대체되며, `util` 패키지가 제거되었습니다.
-> `0.7.0`을 계속 사용 중이라면 해당 릴리스와 일치하는 문서를 `0.7.0` tag에서 확인하세요.
+> **릴리스 상태:** 현재 배포된 최신 artifact는 `io.github.kez-lab:compose-pickers:0.8.0`입니다.
+> `main`의 예제는 아직 배포되지 않은 `0.9.0` API를 기준으로 하며, `0.9.0`은 라이브러리 자체
+> `date.YearMonth`를 `kotlinx.datetime.YearMonth`로 교체합니다
+> ([마이그레이션](docs/migration/0.8-to-0.9.md)). `0.8.0`과 정확히 일치하는 문서가 필요하면
+> `0.8.0` tag를 사용하고, `0.9.0`을 먼저 시험해 보려면 `./gradlew :pickers:publishToMavenLocal`을
+> 사용하세요.
+>
+> **`0.7.0`에서 업그레이드:** `0.8.0`은 호환 계층이 없는 breaking 릴리스입니다. 모든 Kotlin import가
+> `com.kez.picker`에서 `io.github.kezlab.compose.pickers`로 바뀌고, generic `Picker` composable이
+> `WheelPicker`로 대체되며, `util` 패키지가 제거되었습니다. `0.7.0`을 계속 사용 중이라면 해당 릴리스와
+> 일치하는 문서를 `0.7.0` tag에서 확인하세요.
 
+[0.8.0에서 마이그레이션](docs/migration/0.8-to-0.9.md)에 `YearMonth` 변경을 정리했습니다.
 [0.7.0에서 마이그레이션](docs/migration/0.7-to-0.8.md)에 모든 rename과 적용 절차를 정리했습니다.
 릴리스 노트와 업그레이드 영향은 영문 [CHANGELOG.md](CHANGELOG.md)를, API 안정성 약속은
 [docs/product/api-stability-policy.md](docs/product/api-stability-policy.md)를 참고하세요.
@@ -136,8 +144,9 @@ dependencies {
 ### 의존성
 
 이 artifact는 Compose runtime, foundation, UI와 `kotlinx-datetime`, `kotlinx-collections-immutable`을
-`api` 의존성으로 노출합니다. `LocalDate`, `LocalTime`, `Duration`, `ImmutableList`가 공개 API에
-나타나기 때문입니다.
+`api` 의존성으로 노출합니다. `LocalDate`, `LocalTime`, `YearMonth`, `Duration`, `ImmutableList`가 공개
+API에 나타나기 때문입니다. 두 라이브러리 모두 upstream이 `0.x`이며, 이에 대한 버전 정책은
+[docs/product/api-stability-policy.md](docs/product/api-stability-policy.md)에 있습니다.
 
 **`compose-material3`**도 전이 의존성으로 함께 따라옵니다. 공개 API에 material3 타입이 등장하지는
 않지만, `PickerDefaults.colors(...)`와 `PickerDefaults.textStyles(...)`가 material3의
@@ -466,14 +475,15 @@ fun DateRangePickerExample() {
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import io.github.kezlab.compose.pickers.PickerDefaults
-import io.github.kezlab.compose.pickers.date.YearMonth
 import io.github.kezlab.compose.pickers.date.YearMonthPicker
 import io.github.kezlab.compose.pickers.date.rememberYearMonthPickerState
 import io.github.kezlab.compose.pickers.currentDate
+import kotlinx.datetime.YearMonth
+import kotlinx.datetime.yearMonth
 
 @Composable
 fun YearMonthPickerExample() {
-    val initialYearMonth = remember { YearMonth.from(currentDate()) }
+    val initialYearMonth = remember { currentDate().yearMonth }
     val minYearMonth = initialYearMonth
     val maxYearMonth = remember {
         YearMonth(year = initialYearMonth.year + 1, month = initialYearMonth.month)
@@ -497,7 +507,7 @@ fun YearMonthPickerExample() {
         }
     )
 
-    // state.selectedYearMonth는 YearMonth(year, month)입니다.
+    // state.selectedYearMonth는 kotlinx.datetime.YearMonth입니다.
     // state.selectedMonthDate는 LocalDate 연동이 필요할 때 사용할 수 있습니다.
 }
 ```
@@ -1050,12 +1060,12 @@ inclusive date와 range 확인에는 `date in range`, `childRange in range`,
 
 - `selectedYear`: 현재 선택된 연도입니다.
 - `selectedMonth`: 현재 선택된 월입니다. (1-12)
-- `selectedYearMonth`: 선택된 값을 `date.YearMonth`로 제공합니다.
+- `selectedYearMonth`: 선택된 값을 `kotlinx.datetime.YearMonth`로 제공합니다.
 - `selectedMonthDate`: 선택된 연/월을 해당 월의 1일 `LocalDate`로 제공합니다.
 
 `rememberYearMonthPickerState`는 saveable state를 사용합니다. Android에서는 플랫폼 saveable registry가 제공될 때 Activity 재생성 이후에도 선택값을 복원할 수 있습니다.
 
-초기값은 연/월 전용 선택에는 `rememberYearMonthPickerState(initialYearMonth = YearMonth(...))`를 우선 사용하세요. 날짜 API와 연동해야 한다면 `initialDate = LocalDate(...)`로 초기화할 수도 있고, `initialYear`/`initialMonth` 파라미터도 사용할 수 있습니다. 초기 연도는 `1000..9999` 범위여야 합니다.
+초기값은 연/월 전용 선택에는 `rememberYearMonthPickerState(initialYearMonth = YearMonth(...))`를 우선 사용하세요. 날짜 API와 연동해야 한다면 `initialDate = LocalDate(...)`로 초기화할 수도 있고, `initialYear`/`initialMonth` 파라미터도 사용할 수 있습니다. 초기 연도는 `1000..9999` 범위여야 합니다. `kotlinx.datetime.YearMonth` 타입 자체는 더 넓은 범위를 허용하므로, 이 범위를 벗어난 값을 전달하면 `IllegalArgumentException`이 발생합니다.
 
 상태 생성 이후 선택값을 바꾸려면 `state.selectYearMonth(YearMonth(...))`,
 `state.selectYearMonth(year, month)`, 또는 `state.selectDate(LocalDate(...))`를 호출합니다.

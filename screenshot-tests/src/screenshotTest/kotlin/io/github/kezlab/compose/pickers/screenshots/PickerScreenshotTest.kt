@@ -15,7 +15,7 @@ import com.android.tools.screenshot.PreviewTest
 import io.github.kezlab.compose.pickers.PickerDefaults
 import io.github.kezlab.compose.pickers.date.DatePicker
 import io.github.kezlab.compose.pickers.date.DateRangePicker
-import io.github.kezlab.compose.pickers.date.YearMonth
+import kotlinx.datetime.YearMonth
 import io.github.kezlab.compose.pickers.date.YearMonthPicker
 import io.github.kezlab.compose.pickers.date.rememberDatePickerState
 import io.github.kezlab.compose.pickers.date.rememberDateRangePickerState

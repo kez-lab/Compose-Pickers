@@ -208,6 +208,9 @@ public final class io/github/kezlab/compose/pickers/DurationPickerSemantics {
 	public fun toString ()Ljava/lang/String;
 }
 
+public abstract interface annotation class io/github/kezlab/compose/pickers/ExperimentalPickersApi : java/lang/annotation/Annotation {
+}
+
 public final class io/github/kezlab/compose/pickers/PickerClockKt {
 	public static final fun currentDate (Lkotlinx/datetime/TimeZone;)Lkotlinx/datetime/LocalDate;
 	public static synthetic fun currentDate$default (Lkotlinx/datetime/TimeZone;ILjava/lang/Object;)Lkotlinx/datetime/LocalDate;
@@ -298,12 +301,12 @@ public final class io/github/kezlab/compose/pickers/PickerDefaults {
 	public static synthetic fun timePickerLayout$default (Lio/github/kezlab/compose/pickers/PickerDefaults;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Ljava/util/List;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/TimePickerLayout;
 	public final fun timePickerSemantics (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/kezlab/compose/pickers/TimePickerSemantics;
 	public static synthetic fun timePickerSemantics$default (Lio/github/kezlab/compose/pickers/PickerDefaults;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/TimePickerSemantics;
-	public final fun yearMonthPickerConstraints (Lio/github/kezlab/compose/pickers/date/YearMonth;Lio/github/kezlab/compose/pickers/date/YearMonth;)Lio/github/kezlab/compose/pickers/YearMonthPickerConstraints;
-	public static synthetic fun yearMonthPickerConstraints$default (Lio/github/kezlab/compose/pickers/PickerDefaults;Lio/github/kezlab/compose/pickers/date/YearMonth;Lio/github/kezlab/compose/pickers/date/YearMonth;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/YearMonthPickerConstraints;
+	public final fun yearMonthPickerConstraints (Lkotlinx/datetime/YearMonth;Lkotlinx/datetime/YearMonth;)Lio/github/kezlab/compose/pickers/YearMonthPickerConstraints;
+	public static synthetic fun yearMonthPickerConstraints$default (Lio/github/kezlab/compose/pickers/PickerDefaults;Lkotlinx/datetime/YearMonth;Lkotlinx/datetime/YearMonth;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/YearMonthPickerConstraints;
 	public final fun yearMonthPickerFormat (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lio/github/kezlab/compose/pickers/YearMonthPickerFormat;
 	public static synthetic fun yearMonthPickerFormat$default (Lio/github/kezlab/compose/pickers/PickerDefaults;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/YearMonthPickerFormat;
-	public final fun yearMonthPickerItems (Ljava/util/List;Ljava/util/List;Lio/github/kezlab/compose/pickers/date/YearMonth;Lio/github/kezlab/compose/pickers/date/YearMonth;)Lio/github/kezlab/compose/pickers/YearMonthPickerItems;
-	public static synthetic fun yearMonthPickerItems$default (Lio/github/kezlab/compose/pickers/PickerDefaults;Ljava/util/List;Ljava/util/List;Lio/github/kezlab/compose/pickers/date/YearMonth;Lio/github/kezlab/compose/pickers/date/YearMonth;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/YearMonthPickerItems;
+	public final fun yearMonthPickerItems (Ljava/util/List;Ljava/util/List;Lkotlinx/datetime/YearMonth;Lkotlinx/datetime/YearMonth;)Lio/github/kezlab/compose/pickers/YearMonthPickerItems;
+	public static synthetic fun yearMonthPickerItems$default (Lio/github/kezlab/compose/pickers/PickerDefaults;Ljava/util/List;Ljava/util/List;Lkotlinx/datetime/YearMonth;Lkotlinx/datetime/YearMonth;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/YearMonthPickerItems;
 	public final fun yearMonthPickerLayout (Ljava/lang/Float;Ljava/lang/Float;Ljava/util/List;)Lio/github/kezlab/compose/pickers/YearMonthPickerLayout;
 	public static synthetic fun yearMonthPickerLayout$default (Lio/github/kezlab/compose/pickers/PickerDefaults;Ljava/lang/Float;Ljava/lang/Float;Ljava/util/List;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/YearMonthPickerLayout;
 	public final fun yearMonthPickerSemantics (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/kezlab/compose/pickers/YearMonthPickerSemantics;
@@ -582,16 +585,16 @@ public final class io/github/kezlab/compose/pickers/YearMonthPickerColumn : java
 public final class io/github/kezlab/compose/pickers/YearMonthPickerConstraints {
 	public static final field $stable I
 	public fun <init> ()V
-	public fun <init> (Lio/github/kezlab/compose/pickers/date/YearMonth;Lio/github/kezlab/compose/pickers/date/YearMonth;)V
-	public synthetic fun <init> (Lio/github/kezlab/compose/pickers/date/YearMonth;Lio/github/kezlab/compose/pickers/date/YearMonth;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lio/github/kezlab/compose/pickers/date/YearMonth;
-	public final fun component2 ()Lio/github/kezlab/compose/pickers/date/YearMonth;
-	public final fun contains (Lio/github/kezlab/compose/pickers/date/YearMonth;)Z
-	public final fun copy (Lio/github/kezlab/compose/pickers/date/YearMonth;Lio/github/kezlab/compose/pickers/date/YearMonth;)Lio/github/kezlab/compose/pickers/YearMonthPickerConstraints;
-	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/YearMonthPickerConstraints;Lio/github/kezlab/compose/pickers/date/YearMonth;Lio/github/kezlab/compose/pickers/date/YearMonth;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/YearMonthPickerConstraints;
+	public fun <init> (Lkotlinx/datetime/YearMonth;Lkotlinx/datetime/YearMonth;)V
+	public synthetic fun <init> (Lkotlinx/datetime/YearMonth;Lkotlinx/datetime/YearMonth;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lkotlinx/datetime/YearMonth;
+	public final fun component2 ()Lkotlinx/datetime/YearMonth;
+	public final fun contains (Lkotlinx/datetime/YearMonth;)Z
+	public final fun copy (Lkotlinx/datetime/YearMonth;Lkotlinx/datetime/YearMonth;)Lio/github/kezlab/compose/pickers/YearMonthPickerConstraints;
+	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/YearMonthPickerConstraints;Lkotlinx/datetime/YearMonth;Lkotlinx/datetime/YearMonth;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/YearMonthPickerConstraints;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getMaxYearMonth ()Lio/github/kezlab/compose/pickers/date/YearMonth;
-	public final fun getMinYearMonth ()Lio/github/kezlab/compose/pickers/date/YearMonth;
+	public final fun getMaxYearMonth ()Lkotlinx/datetime/YearMonth;
+	public final fun getMinYearMonth ()Lkotlinx/datetime/YearMonth;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -615,14 +618,14 @@ public final class io/github/kezlab/compose/pickers/YearMonthPickerItems {
 	public fun <init> (Ljava/util/List;Ljava/util/List;Lio/github/kezlab/compose/pickers/YearMonthPickerConstraints;)V
 	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Lio/github/kezlab/compose/pickers/YearMonthPickerConstraints;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun coerceDate (Lkotlinx/datetime/LocalDate;)Lkotlinx/datetime/LocalDate;
-	public final fun coerceYearMonth (II)Lio/github/kezlab/compose/pickers/date/YearMonth;
-	public final fun coerceYearMonth (Lio/github/kezlab/compose/pickers/date/YearMonth;)Lio/github/kezlab/compose/pickers/date/YearMonth;
+	public final fun coerceYearMonth (II)Lkotlinx/datetime/YearMonth;
+	public final fun coerceYearMonth (Lkotlinx/datetime/YearMonth;)Lkotlinx/datetime/YearMonth;
 	public final fun component1 ()Ljava/util/List;
 	public final fun component2 ()Ljava/util/List;
 	public final fun component3 ()Lio/github/kezlab/compose/pickers/YearMonthPickerConstraints;
 	public final fun contains (II)Z
-	public final fun contains (Lio/github/kezlab/compose/pickers/date/YearMonth;)Z
 	public final fun contains (Lkotlinx/datetime/LocalDate;)Z
+	public final fun contains (Lkotlinx/datetime/YearMonth;)Z
 	public final fun copy (Ljava/util/List;Ljava/util/List;Lio/github/kezlab/compose/pickers/YearMonthPickerConstraints;)Lio/github/kezlab/compose/pickers/YearMonthPickerItems;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/YearMonthPickerItems;Ljava/util/List;Ljava/util/List;Lio/github/kezlab/compose/pickers/YearMonthPickerConstraints;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/YearMonthPickerItems;
 	public fun equals (Ljava/lang/Object;)Z
@@ -775,29 +778,6 @@ public final class io/github/kezlab/compose/pickers/date/DateRangePickerStateKt 
 	public static final fun rememberDateRangePickerState (Lkotlinx/datetime/LocalDate;Lkotlinx/datetime/LocalDate;Landroidx/compose/runtime/Composer;II)Lio/github/kezlab/compose/pickers/date/DateRangePickerState;
 }
 
-public final class io/github/kezlab/compose/pickers/date/YearMonth : java/lang/Comparable {
-	public static final field $stable I
-	public static final field Companion Lio/github/kezlab/compose/pickers/date/YearMonth$Companion;
-	public fun <init> (II)V
-	public final fun atDay (I)Lkotlinx/datetime/LocalDate;
-	public static synthetic fun atDay$default (Lio/github/kezlab/compose/pickers/date/YearMonth;IILjava/lang/Object;)Lkotlinx/datetime/LocalDate;
-	public fun compareTo (Lio/github/kezlab/compose/pickers/date/YearMonth;)I
-	public synthetic fun compareTo (Ljava/lang/Object;)I
-	public final fun component1 ()I
-	public final fun component2 ()I
-	public final fun copy (II)Lio/github/kezlab/compose/pickers/date/YearMonth;
-	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/date/YearMonth;IIILjava/lang/Object;)Lio/github/kezlab/compose/pickers/date/YearMonth;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getMonth ()I
-	public final fun getYear ()I
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class io/github/kezlab/compose/pickers/date/YearMonth$Companion {
-	public final fun from (Lkotlinx/datetime/LocalDate;)Lio/github/kezlab/compose/pickers/date/YearMonth;
-}
-
 public final class io/github/kezlab/compose/pickers/date/YearMonthPickerKt {
 	public static final fun YearMonthPicker-gKLzdoI (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Lio/github/kezlab/compose/pickers/date/YearMonthPickerState;Lkotlin/jvm/functions/Function1;ZLio/github/kezlab/compose/pickers/YearMonthPickerItems;Lio/github/kezlab/compose/pickers/YearMonthPickerFormat;Lio/github/kezlab/compose/pickers/PickerStyle;Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;Lio/github/kezlab/compose/pickers/YearMonthPickerLayout;FLio/github/kezlab/compose/pickers/YearMonthPickerSemantics;Landroidx/compose/runtime/Composer;III)V
 }
@@ -806,18 +786,18 @@ public final class io/github/kezlab/compose/pickers/date/YearMonthPickerState {
 	public static final field $stable I
 	public static final field Companion Lio/github/kezlab/compose/pickers/date/YearMonthPickerState$Companion;
 	public fun <init> (II)V
-	public fun <init> (Lio/github/kezlab/compose/pickers/date/YearMonth;)V
 	public fun <init> (Lkotlinx/datetime/LocalDate;)V
+	public fun <init> (Lkotlinx/datetime/YearMonth;)V
 	public final fun getSelectedMonth ()I
 	public final fun getSelectedMonthDate ()Lkotlinx/datetime/LocalDate;
 	public final fun getSelectedYear ()I
-	public final fun getSelectedYearMonth ()Lio/github/kezlab/compose/pickers/date/YearMonth;
+	public final fun getSelectedYearMonth ()Lkotlinx/datetime/YearMonth;
 	public final fun selectDate (Lkotlinx/datetime/LocalDate;)V
 	public final fun selectDate (Lkotlinx/datetime/LocalDate;Lio/github/kezlab/compose/pickers/YearMonthPickerItems;)V
 	public final fun selectYearMonth (II)V
 	public final fun selectYearMonth (IILio/github/kezlab/compose/pickers/YearMonthPickerItems;)V
-	public final fun selectYearMonth (Lio/github/kezlab/compose/pickers/date/YearMonth;)V
-	public final fun selectYearMonth (Lio/github/kezlab/compose/pickers/date/YearMonth;Lio/github/kezlab/compose/pickers/YearMonthPickerItems;)V
+	public final fun selectYearMonth (Lkotlinx/datetime/YearMonth;)V
+	public final fun selectYearMonth (Lkotlinx/datetime/YearMonth;Lio/github/kezlab/compose/pickers/YearMonthPickerItems;)V
 }
 
 public final class io/github/kezlab/compose/pickers/date/YearMonthPickerState$Companion {
@@ -827,10 +807,10 @@ public final class io/github/kezlab/compose/pickers/date/YearMonthPickerState$Co
 public final class io/github/kezlab/compose/pickers/date/YearMonthPickerStateKt {
 	public static final fun rememberYearMonthPickerState (IILandroidx/compose/runtime/Composer;I)Lio/github/kezlab/compose/pickers/date/YearMonthPickerState;
 	public static final fun rememberYearMonthPickerState (Lio/github/kezlab/compose/pickers/YearMonthPickerItems;IILandroidx/compose/runtime/Composer;I)Lio/github/kezlab/compose/pickers/date/YearMonthPickerState;
-	public static final fun rememberYearMonthPickerState (Lio/github/kezlab/compose/pickers/YearMonthPickerItems;Lio/github/kezlab/compose/pickers/date/YearMonth;Landroidx/compose/runtime/Composer;I)Lio/github/kezlab/compose/pickers/date/YearMonthPickerState;
 	public static final fun rememberYearMonthPickerState (Lio/github/kezlab/compose/pickers/YearMonthPickerItems;Lkotlinx/datetime/LocalDate;Landroidx/compose/runtime/Composer;II)Lio/github/kezlab/compose/pickers/date/YearMonthPickerState;
-	public static final fun rememberYearMonthPickerState (Lio/github/kezlab/compose/pickers/date/YearMonth;Landroidx/compose/runtime/Composer;I)Lio/github/kezlab/compose/pickers/date/YearMonthPickerState;
+	public static final fun rememberYearMonthPickerState (Lio/github/kezlab/compose/pickers/YearMonthPickerItems;Lkotlinx/datetime/YearMonth;Landroidx/compose/runtime/Composer;I)Lio/github/kezlab/compose/pickers/date/YearMonthPickerState;
 	public static final fun rememberYearMonthPickerState (Lkotlinx/datetime/LocalDate;Landroidx/compose/runtime/Composer;II)Lio/github/kezlab/compose/pickers/date/YearMonthPickerState;
+	public static final fun rememberYearMonthPickerState (Lkotlinx/datetime/YearMonth;Landroidx/compose/runtime/Composer;I)Lio/github/kezlab/compose/pickers/date/YearMonthPickerState;
 }
 
 public final class io/github/kezlab/compose/pickers/duration/DurationPickerKt {
