@@ -14,6 +14,13 @@ This project tracks notable user-facing and maintainer-facing changes here. The 
   `selectYearMonth`, `YearMonthPickerConstraints`, and `coerceYearMonth` now enforce the supported
   `1000..9999` year range directly, while `YearMonthPickerItems.contains` returns `false` for
   out-of-range values. See [docs/migration/0.8-to-0.9.md](docs/migration/0.8-to-0.9.md).
+- Converted all 30 public `data class` types in `:pickers` (options, constraints, items, formats,
+  semantics, colors, text styles, style, divider widths, selection indicator, layouts, and
+  `DateRange`) into regular `@Immutable` classes with explicit `equals`, `hashCode`, `toString`,
+  and `copy(...)` methods. Destructuring (`component1()`, `component2()`, …) is removed so future
+  optional properties can be added in `1.x` without breaking binary compatibility. Call sites that
+  construct objects, read named properties, or call `.copy(...)` remain source-compatible. See
+  [docs/migration/0.8-to-0.9.md](docs/migration/0.8-to-0.9.md).
 
 ### Added
 

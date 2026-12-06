@@ -17,9 +17,10 @@ import kotlin.time.Duration.Companion.minutes
  * @throws IllegalArgumentException if a bound is not finite, non-negative, whole-minute, or the
  * lower bound is greater than the upper bound.
  */
-public data class DurationPickerConstraints(
-    val minDuration: Duration? = null,
-    val maxDuration: Duration? = null
+@Immutable
+public class DurationPickerConstraints(
+    public val minDuration: Duration? = null,
+    public val maxDuration: Duration? = null
 ) {
     init {
         minDuration?.requireDurationPickerValue("DurationPicker minDuration")
@@ -41,6 +42,30 @@ public data class DurationPickerConstraints(
         duration.isDurationPickerValue() &&
                 (minDuration == null || duration >= minDuration) &&
                 (maxDuration == null || duration <= maxDuration)
+
+    public fun copy(
+        minDuration: Duration? = this.minDuration,
+        maxDuration: Duration? = this.maxDuration
+    ): DurationPickerConstraints = DurationPickerConstraints(
+        minDuration = minDuration,
+        maxDuration = maxDuration
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is DurationPickerConstraints) return false
+        return minDuration == other.minDuration &&
+                maxDuration == other.maxDuration
+    }
+
+    override fun hashCode(): Int {
+        var result = minDuration?.hashCode() ?: 0
+        result = 31 * result + (maxDuration?.hashCode() ?: 0)
+        return result
+    }
+
+    override fun toString(): String =
+        "DurationPickerConstraints(minDuration=$minDuration, maxDuration=$maxDuration)"
 }
 
 /**
@@ -55,10 +80,11 @@ public data class DurationPickerConstraints(
  * @param constraints Inclusive scalar duration bounds.
  * @see PickerDefaults.durationPickerItems
  */
-public data class DurationPickerItems(
-    val hourItems: List<Int>,
-    val minuteItems: List<Int>,
-    val constraints: DurationPickerConstraints = DurationPickerConstraints()
+@Immutable
+public class DurationPickerItems(
+    public val hourItems: List<Int>,
+    public val minuteItems: List<Int>,
+    public val constraints: DurationPickerConstraints = DurationPickerConstraints()
 ) {
     /**
      * Returns whether [duration] is directly selectable.
@@ -176,6 +202,34 @@ public data class DurationPickerItems(
                     "inside the allowed range."
         }
     }
+
+    public fun copy(
+        hourItems: List<Int> = this.hourItems,
+        minuteItems: List<Int> = this.minuteItems,
+        constraints: DurationPickerConstraints = this.constraints
+    ): DurationPickerItems = DurationPickerItems(
+        hourItems = hourItems,
+        minuteItems = minuteItems,
+        constraints = constraints
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is DurationPickerItems) return false
+        return hourItems == other.hourItems &&
+                minuteItems == other.minuteItems &&
+                constraints == other.constraints
+    }
+
+    override fun hashCode(): Int {
+        var result = hourItems.hashCode()
+        result = 31 * result + minuteItems.hashCode()
+        result = 31 * result + constraints.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "DurationPickerItems(hourItems=$hourItems, minuteItems=$minuteItems, constraints=$constraints)"
 }
 
 /**
@@ -185,10 +239,34 @@ public data class DurationPickerItems(
  * @param minute Formatting for minute-within-hour values.
  */
 @Immutable
-public data class DurationPickerFormat(
-    val hour: PickerItemFormat<Int>,
-    val minute: PickerItemFormat<Int>
-)
+public class DurationPickerFormat(
+    public val hour: PickerItemFormat<Int>,
+    public val minute: PickerItemFormat<Int>
+) {
+    public fun copy(
+        hour: PickerItemFormat<Int> = this.hour,
+        minute: PickerItemFormat<Int> = this.minute
+    ): DurationPickerFormat = DurationPickerFormat(
+        hour = hour,
+        minute = minute
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is DurationPickerFormat) return false
+        return hour == other.hour &&
+                minute == other.minute
+    }
+
+    override fun hashCode(): Int {
+        var result = hour.hashCode()
+        result = 31 * result + minute.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "DurationPickerFormat(hour=$hour, minute=$minute)"
+}
 
 /**
  * Accessibility configuration for [io.github.kezlab.compose.pickers.duration.DurationPicker].
@@ -197,10 +275,34 @@ public data class DurationPickerFormat(
  * @param minute Structural semantics for the minute-within-hour column.
  */
 @Immutable
-public data class DurationPickerSemantics(
-    val hour: PickerSemantics,
-    val minute: PickerSemantics
-)
+public class DurationPickerSemantics(
+    public val hour: PickerSemantics,
+    public val minute: PickerSemantics
+) {
+    public fun copy(
+        hour: PickerSemantics = this.hour,
+        minute: PickerSemantics = this.minute
+    ): DurationPickerSemantics = DurationPickerSemantics(
+        hour = hour,
+        minute = minute
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is DurationPickerSemantics) return false
+        return hour == other.hour &&
+                minute == other.minute
+    }
+
+    override fun hashCode(): Int {
+        var result = hour.hashCode()
+        result = 31 * result + minute.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "DurationPickerSemantics(hour=$hour, minute=$minute)"
+}
 
 /** Identifies a [io.github.kezlab.compose.pickers.duration.DurationPicker] column for visual ordering. */
 public enum class DurationPickerColumn {
@@ -224,10 +326,10 @@ public enum class DurationPickerColumn {
  * @see PickerDefaults.durationPickerLayout
  */
 @Immutable
-public data class DurationPickerLayout(
-    val hourWeight: Float?,
-    val minuteWeight: Float?,
-    val columnOrder: ImmutableList<DurationPickerColumn> = persistentListOf(
+public class DurationPickerLayout(
+    public val hourWeight: Float?,
+    public val minuteWeight: Float?,
+    public val columnOrder: ImmutableList<DurationPickerColumn> = persistentListOf(
         DurationPickerColumn.HOUR,
         DurationPickerColumn.MINUTE
     )
@@ -247,6 +349,35 @@ public data class DurationPickerLayout(
                     "${DurationPickerColumn.entries} exactly once, but was $columnOrder."
         }
     }
+
+    public fun copy(
+        hourWeight: Float? = this.hourWeight,
+        minuteWeight: Float? = this.minuteWeight,
+        columnOrder: ImmutableList<DurationPickerColumn> = this.columnOrder
+    ): DurationPickerLayout = DurationPickerLayout(
+        hourWeight = hourWeight,
+        minuteWeight = minuteWeight,
+        columnOrder = columnOrder
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is DurationPickerLayout) return false
+        return hourWeight == other.hourWeight &&
+                minuteWeight == other.minuteWeight &&
+                columnOrder == other.columnOrder
+    }
+
+    override fun hashCode(): Int {
+        var result = hourWeight?.hashCode() ?: 0
+        result = 31 * result + (minuteWeight?.hashCode() ?: 0)
+        result = 31 * result + columnOrder.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "DurationPickerLayout(hourWeight=$hourWeight, minuteWeight=$minuteWeight, " +
+                "columnOrder=$columnOrder)"
 }
 
 internal const val MINUTES_PER_HOUR: Long = 60L
