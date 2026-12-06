@@ -183,6 +183,8 @@ public object PickerDefaults {
      * full column width, [PickerDividerWidth.Fraction] for a fraction of it, or
      * [PickerDividerWidth.Fixed] for an absolute width.
      * @param isDividerVisible Whether selection dividers are visible.
+     * @param hapticFeedbackEnabled Whether haptic tick feedback is performed when user interaction
+     * moves the centered item to a different item.
      * @return A [PickerStyle] instance with the specified styling.
      */
     @Composable
@@ -197,7 +199,8 @@ public object PickerDefaults {
         dividerThickness: Dp = DividerThickness,
         dividerShape: Shape = DividerShape,
         dividerWidth: PickerDividerWidth = DividerWidth,
-        isDividerVisible: Boolean = true
+        isDividerVisible: Boolean = true,
+        hapticFeedbackEnabled: Boolean = true
     ): PickerStyle = PickerStyle(
         visibleItemsCount = visibleItemsCount,
         colors = colors,
@@ -209,7 +212,8 @@ public object PickerDefaults {
         dividerThickness = dividerThickness,
         dividerShape = dividerShape,
         dividerWidth = dividerWidth,
-        isDividerVisible = isDividerVisible
+        isDividerVisible = isDividerVisible,
+        hapticFeedbackEnabled = hapticFeedbackEnabled
     )
 
     /**
@@ -997,6 +1001,8 @@ public class PickerTextStyles(
  * @param dividerShape The shape of the selection dividers.
  * @param dividerWidth The width of the selection dividers.
  * @param isDividerVisible Whether selection dividers are visible.
+ * @param hapticFeedbackEnabled Whether haptic tick feedback is performed when user interaction
+ * moves the centered item to a different item.
  * @see PickerDefaults.style
  */
 @Immutable
@@ -1011,7 +1017,8 @@ public class PickerStyle(
     public val dividerThickness: Dp,
     public val dividerShape: Shape,
     public val dividerWidth: PickerDividerWidth,
-    public val isDividerVisible: Boolean
+    public val isDividerVisible: Boolean,
+    public val hapticFeedbackEnabled: Boolean = true
 ) {
     public fun copy(
         visibleItemsCount: Int = this.visibleItemsCount,
@@ -1024,7 +1031,8 @@ public class PickerStyle(
         dividerThickness: Dp = this.dividerThickness,
         dividerShape: Shape = this.dividerShape,
         dividerWidth: PickerDividerWidth = this.dividerWidth,
-        isDividerVisible: Boolean = this.isDividerVisible
+        isDividerVisible: Boolean = this.isDividerVisible,
+        hapticFeedbackEnabled: Boolean = this.hapticFeedbackEnabled
     ): PickerStyle = PickerStyle(
         visibleItemsCount = visibleItemsCount,
         colors = colors,
@@ -1036,7 +1044,8 @@ public class PickerStyle(
         dividerThickness = dividerThickness,
         dividerShape = dividerShape,
         dividerWidth = dividerWidth,
-        isDividerVisible = isDividerVisible
+        isDividerVisible = isDividerVisible,
+        hapticFeedbackEnabled = hapticFeedbackEnabled
     )
 
     override fun equals(other: Any?): Boolean {
@@ -1052,7 +1061,8 @@ public class PickerStyle(
                 dividerThickness == other.dividerThickness &&
                 dividerShape == other.dividerShape &&
                 dividerWidth == other.dividerWidth &&
-                isDividerVisible == other.isDividerVisible
+                isDividerVisible == other.isDividerVisible &&
+                hapticFeedbackEnabled == other.hapticFeedbackEnabled
     }
 
     override fun hashCode(): Int {
@@ -1067,6 +1077,7 @@ public class PickerStyle(
         result = 31 * result + dividerShape.hashCode()
         result = 31 * result + dividerWidth.hashCode()
         result = 31 * result + isDividerVisible.hashCode()
+        result = 31 * result + hapticFeedbackEnabled.hashCode()
         return result
     }
 
@@ -1077,7 +1088,8 @@ public class PickerStyle(
                 "itemPadding=$itemPadding, fadingEdgeGradient=$fadingEdgeGradient, " +
                 "horizontalAlignment=$horizontalAlignment, dividerThickness=$dividerThickness, " +
                 "dividerShape=$dividerShape, dividerWidth=$dividerWidth, " +
-                "isDividerVisible=$isDividerVisible)"
+                "isDividerVisible=$isDividerVisible, " +
+                "hapticFeedbackEnabled=$hapticFeedbackEnabled)"
 }
 
 /**

@@ -738,6 +738,7 @@ WheelPicker(
 | `fadingEdgeGradient` | 상하 fading edge mask입니다. |
 | `horizontalAlignment` | 각 column 안에서 item content를 가로 정렬하는 방식입니다. |
 | `dividerThickness`, `dividerShape`, `dividerWidth`, `isDividerVisible` | 독립 실행형 `WheelPicker`의 selection divider 설정입니다. Composite picker는 공유 band에 `selectionIndicator`를 사용합니다. |
+| `hapticFeedbackEnabled` | 사용자 상호작용으로 중앙 항목이 다른 항목으로 이동할 때 `LocalHapticFeedback`으로 `HapticFeedbackType.SegmentFrequentTick` 햅틱 피드백을 실행할지 여부입니다(기본값 `true`). 초기 컴포지션, 비활성화된 picker, 프로그래밍 방식 선택 동기화에서는 실행되지 않습니다. |
 
 독립 실행형 `WheelPicker`에서는 `dividerWidth`로 선택 divider의 길이를 제어할 수 있습니다.
 `PickerDividerWidth.Fill`(기본값)은 column 전체 폭을 사용하고,
