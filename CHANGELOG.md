@@ -1,6 +1,35 @@
 # Changelog
 
-This project tracks notable user-facing and maintainer-facing changes here. The repository version is `0.8.0`; the `Unreleased` section documents changes queued for the next release.
+This project tracks notable user-facing and maintainer-facing changes here. The repository version is `0.9.0`; the `Unreleased` section documents changes queued for the next release.
+
+## 0.9.0 (Unreleased)
+
+### Changed (Breaking)
+
+- Replaced the library's custom `io.github.kezlab.compose.pickers.date.YearMonth` data class with
+  upstream `kotlinx.datetime.YearMonth` (verified non-experimental in `kotlinx-datetime 0.8.0`)
+  across `YearMonthPicker`, `YearMonthPickerState`, `rememberYearMonthPickerState`,
+  `YearMonthPickerConstraints`, `YearMonthPickerItems`, and `PickerDefaults`. Because
+  `kotlinx.datetime.YearMonth` allows years outside `1000..9999`, picker state constructors,
+  `selectYearMonth`, `YearMonthPickerConstraints`, and `coerceYearMonth` now enforce the supported
+  `1000..9999` year range directly, while `YearMonthPickerItems.contains` returns `false` for
+  out-of-range values. See [docs/migration/0.8-to-0.9.md](docs/migration/0.8-to-0.9.md).
+
+### Added
+
+- Added the `@ExperimentalPickersApi` opt-in annotation (`RequiresOptIn.Level.WARNING`) in
+  `io.github.kezlab.compose.pickers` for future pre-stabilization APIs that are excluded from the
+  `1.0.0` compatibility promise. No existing declaration is annotated with it in `0.9.0`.
+- Added [docs/migration/0.8-to-0.9.md](docs/migration/0.8-to-0.9.md) documenting the `YearMonth`
+  migration and behavior differences.
+
+### Documentation
+
+- Expanded [docs/product/api-stability-policy.md](docs/product/api-stability-policy.md) to document
+  the `1.0.0` compatibility stance for `0.x` upstream `api(...)` dependencies (`kotlinx-datetime`
+  and `kotlinx-collections-immutable`), the `compose-material3` transitive dependency policy and
+  deferred module-splitting rationale, AGP 9 compatibility flags and the AGP 10 migration roadmap,
+  and Kotlin / Compose Multiplatform consumer binary compatibility expectations.
 
 ## 0.8.0 - Unreleased
 

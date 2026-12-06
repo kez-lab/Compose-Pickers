@@ -12,14 +12,17 @@ import androidx.compose.runtime.setValue
 import io.github.kezlab.compose.pickers.YearMonthPickerItems
 import io.github.kezlab.compose.pickers.currentDate
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.YearMonth
 import kotlinx.datetime.number
+import kotlinx.datetime.yearMonth
 
 /**
  * Creates and remembers a [YearMonthPickerState] from a [YearMonth].
  * Initial year and month are read when the state is first created.
  *
- * @param initialYearMonth The initial year/month value to select.
+ * @param initialYearMonth The initial year/month value to select. Its year must be in 1000..9999.
  * @return A [YearMonthPickerState] initialized with [initialYearMonth].
+ * @throws IllegalArgumentException if [initialYearMonth]'s year is outside the supported 1000..9999 range.
  */
 @Composable
 public fun rememberYearMonthPickerState(
@@ -28,7 +31,7 @@ public fun rememberYearMonthPickerState(
     val rememberedInitialYearMonth = remember { initialYearMonth }
     return rememberYearMonthPickerState(
         initialYear = rememberedInitialYearMonth.year,
-        initialMonth = rememberedInitialYearMonth.month
+        initialMonth = rememberedInitialYearMonth.month.number
     )
 }
 
@@ -78,7 +81,7 @@ public fun rememberYearMonthPickerState(
     return rememberYearMonthPickerState(
         items = rememberedItems,
         initialYear = coercedInitialYearMonth.year,
-        initialMonth = coercedInitialYearMonth.month
+        initialMonth = coercedInitialYearMonth.month.number
     )
 }
 
@@ -168,7 +171,7 @@ public fun rememberYearMonthPickerState(
     return rememberSaveable(saver = saver) {
         YearMonthPickerState(
             initialYear = coercedInitialYearMonth.year,
-            initialMonth = coercedInitialYearMonth.month
+            initialMonth = coercedInitialYearMonth.month.number
         )
     }
 }
@@ -184,7 +187,7 @@ private fun yearMonthPickerStateSaver(
         )
         YearMonthPickerState(
             initialYear = coerced.year,
-            initialMonth = coerced.month
+            initialMonth = coerced.month.number
         )
     }
 )
@@ -205,10 +208,12 @@ public class YearMonthPickerState(
 ) {
     /**
      * Creates a [YearMonthPickerState] from [initialYearMonth].
+     *
+     * @throws IllegalArgumentException if [initialYearMonth]'s year is outside the supported 1000..9999 range.
      */
     public constructor(initialYearMonth: YearMonth) : this(
         initialYear = initialYearMonth.year,
-        initialMonth = initialYearMonth.month
+        initialMonth = initialYearMonth.month.number
     )
 
     /**
@@ -216,7 +221,7 @@ public class YearMonthPickerState(
      *
      * The day value is ignored because [YearMonthPicker] only selects year and month.
      */
-    public constructor(initialDate: LocalDate) : this(YearMonth.from(initialDate))
+    public constructor(initialDate: LocalDate) : this(initialDate.yearMonth)
 
     init {
         require(initialYear in 1000..9999) {
@@ -252,7 +257,7 @@ public class YearMonthPickerState(
      * The selected year and month represented as the first day of that month.
      */
     public val selectedMonthDate: LocalDate
-        get() = selectedYearMonth.atDay()
+        get() = selectedYearMonth.firstDay
 
     /**
      * Programmatically selects [year] and [month].
@@ -265,9 +270,11 @@ public class YearMonthPickerState(
 
     /**
      * Programmatically selects [yearMonth].
+     *
+     * @throws IllegalArgumentException if [yearMonth]'s year is outside the supported 1000..9999 range.
      */
     public fun selectYearMonth(yearMonth: YearMonth) {
-        updateYearMonth(yearMonth.year, yearMonth.month)
+        updateYearMonth(yearMonth.year, yearMonth.month.number)
     }
 
     /**
@@ -314,7 +321,7 @@ public class YearMonthPickerState(
      * @throws IllegalArgumentException if [date]'s year is outside the supported range.
      */
     public fun selectDate(date: LocalDate) {
-        selectYearMonth(YearMonth.from(date))
+        selectYearMonth(date.yearMonth)
     }
 
     /**
@@ -323,7 +330,7 @@ public class YearMonthPickerState(
      * The day value is ignored because [YearMonthPicker] only selects year and month.
      */
     public fun selectDate(date: LocalDate, items: YearMonthPickerItems) {
-        selectYearMonth(YearMonth.from(date), items)
+        selectYearMonth(date.yearMonth, items)
     }
 
     public companion object {

@@ -10,7 +10,7 @@ This file provides guidance to Codex (Codex.ai/code) when working with code in t
 
 Compose-Pickers (formerly Compose-DateTimePicker) is a Kotlin Multiplatform library providing constraint-aware wheel selection for Compose: a generic `WheelPicker<T>` plus date, time, and duration presets. It targets Android, iOS, Desktop (JVM), and Web with a shared codebase. The target Maven coordinates are `io.github.kez-lab:compose-pickers` (first release pending); the latest published artifact is still `io.github.kez-lab:compose-date-time-picker:0.6.0`.
 
-**Repository VERSION_NAME**: 0.8.0
+**Repository VERSION_NAME**: 0.9.0
 **License**: Apache 2.0
 
 ## Architecture
@@ -48,7 +48,7 @@ PickerImpl (private rendering + interaction core)
 - `date/DatePickerState.kt` contains `DatePickerState` and `rememberDatePickerState`
 - `date/YearMonthPickerState.kt` contains `YearMonthPickerState` and `rememberYearMonthPickerState`
 - `TimePickerState` exposes `selectedTime: LocalTime` and `selectedHourOfDay`
-- `YearMonthPickerState` exposes `selectedYearMonth: YearMonth`; `selectedMonthDate: LocalDate` is for interoperability with date APIs
+- `YearMonthPickerState` exposes `selectedYearMonth: kotlinx.datetime.YearMonth`; `selectedMonthDate: LocalDate` is for interoperability with date APIs
 - Specialized picker states use saveable state; generic `Picker<T>` is controlled by caller-owned state because arbitrary `T` is not guaranteed saveable
 
 **`DatePicker.kt`** / **`DatePickerState.kt`**
@@ -104,7 +104,7 @@ All logic lives in `commonMain`, including the `@Preview` composables, which com
 - Keep public state APIs colocated with their component package unless there is a strong API-design reason not to. For example, `TimePickerState` and `rememberTimePickerState` live in `io.github.kezlab.compose.pickers.time`; date and year-month state APIs live in `io.github.kezlab.compose.pickers.date`.
 - Prefer controlled picker APIs with a single source of truth. Avoid APIs where both a state object and positional parameter can initialize or mutate the same selection.
 - For composite pickers, expose a state object for saveable logical selection plus an optional `onSelected*Change` callback for user-driven changes. Document that programmatic `state.select*` calls require the caller to update app-owned state in the same event handler.
-- For year/month-only values, prefer `date.YearMonth` over encoding the selection as the first day of a `LocalDate`; keep `selectedMonthDate` only as an interop convenience.
+- For year/month-only values, prefer `kotlinx.datetime.YearMonth` (the library's own `date.YearMonth` was removed in `0.9.0`) over encoding the selection as the first day of a `LocalDate`; keep `selectedMonthDate` only as an interop convenience.
 - Keep repeated visual/layout picker configuration grouped in `PickerStyle` instead of expanding the public composable parameter list. New visual options should usually be added to `PickerDefaults.style(...)` and documented as a breaking API change while the library is still 0.x.
 - Keep interaction availability as a top-level `enabled` parameter on generic and composite pickers. Disabled pickers should block scroll/click/custom semantics actions while keeping the selected value visible and exposed as disabled semantics.
 - Keep repeated structural semantics configuration grouped in `PickerSemantics` or the component-specific semantics option objects instead of expanding composable signatures with more label/action parameters.
@@ -297,7 +297,7 @@ color = lerp(selectedTextStyle.color, textStyle.color, fraction)
 
 Version is set in `gradle.properties`:
 ```properties
-VERSION_NAME=0.8.0
+VERSION_NAME=0.9.0
 ```
 
 Follow **Semantic Versioning**: MAJOR.MINOR.PATCH

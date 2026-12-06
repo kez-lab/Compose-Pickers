@@ -284,7 +284,7 @@ internal fun BottomSheetSampleScreen(
                         onClick = {
                             val selectedYearMonth = yearMonthState.selectedYearMonth
                             selectedYear = selectedYearMonth.year
-                            selectedMonth = selectedYearMonth.month
+                            selectedMonth = selectedYearMonth.month.number
                             scope.launch {
                                 dateSheetState.hide()
                                 showDateBottomSheet = false

@@ -1,10 +1,11 @@
 package io.github.kezlab.compose.pickers
 
 import androidx.compose.runtime.saveable.SaverScope
-import io.github.kezlab.compose.pickers.date.YearMonth
 import io.github.kezlab.compose.pickers.date.YearMonthPickerState
 import io.github.kezlab.compose.pickers.date.validateYearMonthPickerItems
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.YearMonth
+import kotlinx.datetime.yearMonth
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -203,14 +204,14 @@ class YearMonthPickerStateTest {
         state.selectYearMonth(YearMonth(year = 2026, month = 12))
 
         assertEquals(YearMonth(year = 2026, month = 12), state.selectedYearMonth)
-        assertEquals(LocalDate(2026, 12, 1), state.selectedYearMonth.atDay())
+        assertEquals(LocalDate(2026, 12, 1), state.selectedYearMonth.firstDay)
     }
 
     @Test
     fun yearMonth_fromLocalDate_ignoresDayValue() {
         assertEquals(
             YearMonth(year = 2026, month = 5),
-            YearMonth.from(LocalDate(2026, 5, 20))
+            LocalDate(2026, 5, 20).yearMonth
         )
     }
 
@@ -286,11 +287,35 @@ class YearMonthPickerStateTest {
     }
 
     @Test
-    fun yearMonth_compareTo_ordersByWholeMonth() {
-        assertEquals(
-            true,
-            YearMonth(year = 2024, month = 12) < YearMonth(year = 2025, month = 1)
-        )
+    fun yearMonthPickerConstraints_rejectsBoundsOutsideSupportedYearRange() {
+        assertFailsWith<IllegalArgumentException> {
+            YearMonthPickerConstraints(minYearMonth = YearMonth(year = 999, month = 12))
+        }
+        assertFailsWith<IllegalArgumentException> {
+            YearMonthPickerConstraints(maxYearMonth = YearMonth(year = 10000, month = 1))
+        }
+    }
+
+    @Test
+    fun yearMonthPickerState_rejectsKotlinxYearMonthOutsideSupportedYearRange() {
+        assertFailsWith<IllegalArgumentException> {
+            YearMonthPickerState(initialYearMonth = YearMonth(year = 999, month = 12))
+        }
+        val state = YearMonthPickerState(initialYearMonth = YearMonth(year = 2024, month = 1))
+        assertFailsWith<IllegalArgumentException> {
+            state.selectYearMonth(YearMonth(year = 10000, month = 1))
+        }
+        assertEquals(YearMonth(year = 2024, month = 1), state.selectedYearMonth)
+    }
+
+    @Test
+    fun yearMonthPickerItems_coerceYearMonth_rejectsKotlinxYearMonthOutsideSupportedYearRange() {
+        val items = PickerDefaults.yearMonthPickerItems()
+
+        assertFailsWith<IllegalArgumentException> {
+            items.coerceYearMonth(YearMonth(year = 10000, month = 1))
+        }
+        assertEquals(false, items.contains(YearMonth(year = 999, month = 12)))
     }
 
     @Test

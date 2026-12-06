@@ -1,14 +1,16 @@
 package io.github.kezlab.compose.pickers
 
 import io.github.kezlab.compose.pickers.date.DateRange
-import io.github.kezlab.compose.pickers.date.YearMonth
 import io.github.kezlab.compose.pickers.date.daysInMonth
 import io.github.kezlab.compose.pickers.time.TimeFormat
 import io.github.kezlab.compose.pickers.time.TimePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.Month
+import kotlinx.datetime.YearMonth
 import kotlinx.datetime.number
+import kotlinx.datetime.onDay
+import kotlinx.datetime.yearMonth
 import kotlin.math.abs
 
 /**
@@ -541,14 +543,20 @@ public data class DatePickerItems(
 /**
  * Year/month constraints applied by [YearMonthPickerItems].
  *
+ * Bounds must be inside the supported year range 1000..9999.
+ *
  * @param minYearMonth The earliest selectable year/month, inclusive. Pass null to omit the lower bound.
  * @param maxYearMonth The latest selectable year/month, inclusive. Pass null to omit the upper bound.
+ * @throws IllegalArgumentException if a bound is outside the supported year range or
+ * [minYearMonth] is after [maxYearMonth].
  */
 public data class YearMonthPickerConstraints(
     val minYearMonth: YearMonth? = null,
     val maxYearMonth: YearMonth? = null
 ) {
     init {
+        minYearMonth?.requireSupportedYear("minYearMonth")
+        maxYearMonth?.requireSupportedYear("maxYearMonth")
         if (minYearMonth != null && maxYearMonth != null) {
             require(minYearMonth <= maxYearMonth) {
                 "YearMonthPicker minYearMonth must be on or before maxYearMonth. " +
@@ -589,7 +597,7 @@ public data class YearMonthPickerItems(
      * Returns whether [yearMonth] is directly selectable.
      */
     public fun contains(yearMonth: YearMonth): Boolean =
-        contains(year = yearMonth.year, month = yearMonth.month)
+        contains(year = yearMonth.year, month = yearMonth.month.number)
 
     /**
      * Returns whether [year] and [month] are directly selectable.
@@ -607,16 +615,17 @@ public data class YearMonthPickerItems(
      * Returns whether the year/month portion of [date] is directly selectable.
      */
     public fun contains(date: LocalDate): Boolean =
-        contains(YearMonth.from(date))
+        contains(date.yearMonth)
 
     /**
      * Returns the closest selectable [YearMonth] for [yearMonth].
      *
-     * @throws IllegalArgumentException if [yearItems] or [monthItems] are empty, contain duplicates,
-     * or contain values outside their supported ranges.
+     * @throws IllegalArgumentException if [yearMonth]'s year is outside the supported 1000..9999
+     * range, or if [yearItems] or [monthItems] are empty, contain duplicates, or contain values
+     * outside their supported ranges.
      */
     public fun coerceYearMonth(yearMonth: YearMonth): YearMonth =
-        coerceYearMonth(year = yearMonth.year, month = yearMonth.month)
+        coerceYearMonth(year = yearMonth.year, month = yearMonth.month.number)
 
     /**
      * Returns the closest selectable [YearMonth] for [year] and [month].
@@ -639,7 +648,7 @@ public data class YearMonthPickerItems(
      * Returns the closest selectable [YearMonth] for the year/month portion of [date].
      */
     public fun coerceDate(date: LocalDate): LocalDate =
-        coerceYearMonth(YearMonth.from(date)).atDay()
+        coerceYearMonth(date.yearMonth).onDay(1)
 
     internal fun selectableYearItems(): List<Int> =
         yearItems.filter { year ->
@@ -679,6 +688,14 @@ public data class YearMonthPickerItems(
         }
     }
 }
+
+private fun YearMonth.requireSupportedYear(name: String) {
+    require(year in 1000..9999) {
+        "$name year must be in range [1000, 9999], but was $year"
+    }
+}
+
+private fun YearMonth.toMonthIndex(): Int = year * 12 + month.number
 
 private fun <T> List<T>.requireItems(name: String) {
     require(isNotEmpty()) { "$name must not be empty." }

@@ -1,6 +1,6 @@
 # API 안정성 정책
 
-> 상태: `0.8.0` 기준. `1.0.0` 이전까지 이 문서가 실제 약속을 정의한다.
+> 상태: `0.9.0` 기준. `1.0.0` 이전까지 이 문서가 실제 약속을 정의한다.
 > 관련 문서: [wheel-picker-engine-direction.md](wheel-picker-engine-direction.md), [../RELEASING.md](../RELEASING.md)
 
 ## 현재 단계: 0.x
@@ -45,8 +45,9 @@ API가 되는 일은 컴파일 단계에서 막힌다.
 - **Source compatibility**: 위와 동일한 범위에서 유지한다.
 - **제거 절차**: 공개 API 제거는 최소 한 개의 minor 버전 동안 `@Deprecated(WARNING)`를 거쳐
   `ERROR`로 올린 뒤 다음 major에서만 삭제한다.
-- **실험 API**: 확정되지 않은 새 API는 opt-in 어노테이션 뒤에 두고, 그 API에는 위 호환성 약속을
-  적용하지 않는다.
+- **실험 API**: 확정되지 않은 새 API는 `@ExperimentalPickersApi` (`RequiresOptIn.Level.WARNING`)
+  opt-in 어노테이션 뒤에 두고, 그 API에는 위 호환성 약속을 적용하지 않는다. 실험 API도 리뷰 가시성을
+  위해 ABI dump에는 기록되지만, `1.x`의 patch/minor 릴리스에서도 변경되거나 제거될 수 있다.
 
 `1.0.0` 이전에 충족해야 하는 조건은
 [wheel-picker-engine-direction.md](wheel-picker-engine-direction.md)의 Phase 4에 있다. 특히 외부
@@ -73,9 +74,90 @@ tag는 `v` 접두사 없이 같은 문자열을 쓴다.
 - **배포 타겟**: 현재 Android, iOS(`iosArm64`, `iosSimulatorArm64`), Desktop(JVM), Web(Wasm).
   타겟 제거는 breaking이다. `0.8.0`의 `iosX64` 제거가 그 예다.
 - **Kotlin / Compose Multiplatform 버전**: 라이브러리는 컴파일에 사용한 Kotlin·CMP 버전과
-  호환되는 소비자를 대상으로 한다. Compose compiler 산출물이 ABI dump에 남기 때문에 툴체인 상향은
-  ABI diff를 만들 수 있고, 그 diff는 지원 API 변경과 구분해서 기록한다.
+  호환되는 소비자를 대상으로 한다. 자세한 소비자 바이너리 호환성 기대치는 아래
+  [Kotlin / Compose Multiplatform 소비자 바이너리 호환성](#kotlin--compose-multiplatform-소비자-바이너리-호환성)을
+  따른다.
 - **JVM target**: 17.
+
+## 0.x upstream public dependencies
+
+`:pickers`는 현재 두 개의 `0.x` upstream 라이브러리를 `api(...)` 의존성으로 노출한다.
+
+| 의존성 | 현재 버전 | 공개 API 노출 근거 |
+| :--- | :--- | :--- |
+| `org.jetbrains.kotlinx:kotlinx-datetime` | `0.8.0` | `LocalDate`, `LocalTime`, `YearMonth`(`0.9.0`부터)가 picker 상태·제약·콜백 시그니처에 직접 등장한다. |
+| `org.jetbrains.kotlinx:kotlinx-collections-immutable` | `0.5.1` | `ImmutableList`가 `DatePickerLayout`, `DurationPickerLayout`, `TimePickerLayout`, `YearMonthPickerLayout`의 생성자·프로퍼티·`copy`/`component*` 시그니처에 직접 등장한다 (`pickers/api/desktop/pickers.api` 확인). |
+
+두 의존성 모두 공개 ABI에 실제 타입이 노출되므로 `implementation`으로 내릴 수 없다.
+
+`1.0.0` 이후의 호환성 정책은 다음과 같다.
+
+- **안정(non-experimental) 심볼만 노출한다**: upstream `0.x` 라이브러리라도 `@RequiresOptIn`이 붙은
+  실험 심볼은 공개 시그니처에 노출하지 않는다. 예를 들어 `kotlinx.datetime.YearMonth`는
+  `kotlinx-datetime 0.8.0`에서 opt-in이 없는 안정 클래스임을 클래스패스 기준으로 확인한 뒤 채택했다.
+- **최소 지원 버전을 명시한다**: `1.0.0` 릴리스 시점에 검증된 `kotlinx-datetime` 및
+  `kotlinx-collections-immutable` 최소 버전을 README와 CHANGELOG에 명시한다.
+- **upstream breaking 상향은 라이브러리 breaking으로 취급한다**: upstream `0.x`가 `:pickers` 공개
+  시그니처에 노출된 타입에 바이너리/소스 호환성을 깨는 변경을 도입한 경우, 그 버전으로의 상향은
+  `1.x` patch/minor 릴리스에 조용히 포함하지 않고 `MAJOR` 릴리스(또는 `0.x` 동안은 마이그레이션 문서를
+  동반한 `MINOR` 릴리스)로만 진행한다.
+- **`1.0.0` 동결 전 재검토**: `kotlinx-collections-immutable`의 `ImmutableList`가 레이아웃 공개
+  시그니처에 계속 남아야 하는지(또는 일반 `List` 기반 불변 방어 복사/래퍼로 대체할지)는 `1.0.0`
+  동결 전 API 감사에서 최종 확정한다. 유지하기로 결정하면 위 upstream 호환성 정책을 그대로 적용한다.
+
+## `compose-material3` 전이 의존성 정책
+
+`compose-material3`는 공개 API 시그니처에 단 하나의 타입도 등장하지 않지만, `implementation` 전이
+의존성으로 의도적으로 유지한다.
+
+- **유지 이유**: `PickerDefaults.colors(...)`와 `PickerDefaults.textStyles(...)`가 material3의
+  `LocalContentColor`와 `LocalTextStyle`을 읽어 호스트 앱의 `MaterialTheme`(다크 테마 포함)을
+  자동으로 따른다. `compose-foundation`에는 이를 대체할 테마 연동 컴포지션 로컬이 없다.
+- **노출 최소화**: 실제 picker 항목 렌더링은 material3 `Text` 대신 `BasicText`를 사용하며,
+  material3 타입은 `pickers/api/` ABI dump에 포함되지 않는다.
+- **모듈 분리 유보**: `compose-pickers-core`(foundation 전용)와 `compose-pickers-material3`로
+  artifact를 분리하는 방안은 `1.0.0` 이전 단계에서 의도적으로 유보한다. 모듈 분리는 배포·문서·버전
+  정렬 비용을 크게 늘리는 반면, 현재까지 foundation 전용 코어를 요구하는 외부 수요 증거가 없기
+  때문이다. 외부 pilot 피드백에서 material3 전이 의존성이 실제 채택 장벽으로 확인되면 그때 분리를
+  검토한다.
+
+## AGP 9 호환성 플래그와 AGP 10 마이그레이션 로드맵
+
+현재 저장소 빌드는 `gradle.properties`에 다음 두 플래그를 설정해 AGP `9.3.1`을 호환 모드로 실행한다.
+
+```properties
+android.builtInKotlin=false
+android.newDsl=false
+```
+
+- **플래그가 필요한 이유**: AGP 9는 `org.jetbrains.kotlin.multiplatform` 플러그인과 기존
+  `com.android.library`/`com.android.application` 플러그인의 조합(`:pickers`, `:sample`)을 기본
+  모드에서 금지하며, `:benchmark`와 `:benchmark-app`이 사용하는 `org.jetbrains.kotlin.android`도
+  새 DSL과 호환되지 않는다.
+- **소비자 영향**: 이 플래그들은 이 저장소를 빌드할 때만 적용되며, 배포된 Maven artifact 소비자
+  프로젝트에는 전파되지 않는다.
+- **AGP 10 로드맵**: AGP 10은 두 호환성 플래그를 모두 제거한다. AGP 10을 채택하기 전에 다음 세
+  작업을 순서대로 완료한다.
+  1. KMP·Compose Multiplatform·Maven Central 배포·Compose screenshot 테스트 툴링이
+     `com.android.kotlin.multiplatform.library`를 완전히 지원하면 `:pickers`를 새 Android KMP
+     라이브러리 플러그인으로 이전한다.
+  2. `:sample`의 Android 앱 진입점을 비-KMP 전용 Android 앱 서브프로젝트로 분리한다.
+  3. `:benchmark`와 `:benchmark-app`을 AGP 내장 Kotlin(built-in Kotlin)으로 이전한다.
+
+## Kotlin / Compose Multiplatform 소비자 바이너리 호환성
+
+현재 배포 artifact는 Kotlin `2.4.10`, Compose Multiplatform `1.11.1`, JVM target `17`,
+Android `minSdk 24`로 빌드된다.
+
+- **Android / Desktop(JVM) 소비자**: Kotlin 표준 메타데이터·JVM 바이너리 호환성 규칙을 따른다.
+  소비자는 라이브러리 메타데이터를 읽을 수 있는 Kotlin 컴파일러 버전(동일 minor 이상 또는 호환되는
+  `-language-version`)과 빌드 시점 CMP와 호환되는 Compose 런타임/컴파일러를 사용해야 한다.
+- **iOS(`iosArm64`, `iosSimulatorArm64`) / Web(`wasmJs`) 소비자**: klib 바이너리 포맷은 JVM
+  바이트코드보다 Kotlin·CMP 툴체인 버전에 더 민감하다. 소비자는 라이브러리가 빌드된 Kotlin/CMP
+  minor 라인 이상(klib 하위 호환이 보장되는 범위)을 사용해야 한다.
+- **Compose 컴파일러 생성 시그니처**: Compose 컴파일러 플러그인이 생성하는 `$changed`,
+  `$default`, stability 메타데이터는 `pickers/api/`에 기록된다. 툴체인 상향만으로 발생하는
+  컴파일러 생성 ABI diff는 소스 레벨 공개 API 변경과 구분해 PR과 CHANGELOG에 명시한다.
 
 ## 배포 artifact에 포함되지 않는 것
 
