@@ -1080,6 +1080,11 @@ To change the selection after state creation, call `state.selectYearMonth(YearMo
 
 Invalid custom item values, duplicate items, empty lists, or current selected year/month values missing from custom lists or year/month bounds throw `IllegalArgumentException` during composition. Treat custom item lists as immutable after passing them to the picker; create a new `items` object when available values change. If a year change makes the current month unavailable, the picker moves to the closest available `YearMonth`.
 
+## Guides
+
+- [Integration recipes](docs/guides/recipes.md) ([한국어](docs/guides/recipes-ko.md)) — bottom sheet / dialog Confirm & Cancel patterns and Korean / English locale formatting, column order, and accessibility labels.
+- [Comparison with other Compose wheel pickers](docs/guides/comparison.md) — factual feature comparison and when to choose Compose-Pickers vs alternatives.
+
 ## License
 
 ```
