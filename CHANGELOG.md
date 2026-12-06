@@ -24,6 +24,15 @@ This project tracks notable user-facing and maintainer-facing changes here. The 
 
 ### Added
 
+- Added `WheelPickerGroup` to group side-by-side standalone `WheelPicker` columns (and optional
+  separators such as `:`) under one continuous selection band without per-column seams, added
+  `PickerSelectionBackgroundMode` (`AUTO`, `SHARED`, `PER_COLUMN`) to `PickerSelectionIndicator`
+  so composite pickers can keep a unified selection pill even when `spacingBetweenPickers > 0.dp`,
+  exposed optional `itemContent: (@Composable (PickerItemScope<String>) -> Unit)?` on all composite
+  pickers (`DatePicker`, `TimePicker`, `YearMonthPicker`, `DurationPicker`, `DateTimePicker`,
+  `DateRangePicker`), and upgraded wheel text-style interpolation to full `TextStyle` `lerp` so
+  `letterSpacing`, `fontFamily`, and `fontFeatureSettings` interpolate alongside `fontSize` and
+  `fontWeight`.
 - Added built-in `PickerDefaults.cupertinoStyle(...)` and `PickerDefaults.material3Style(...)`
   one-line style presets and optional `wheelCurvature: Float = 0f` (`0f..1f`) on `PickerStyle` /
   `PickerDefaults.style(...)` for subtle 3D wheel perspective curvature. Contiguous composite

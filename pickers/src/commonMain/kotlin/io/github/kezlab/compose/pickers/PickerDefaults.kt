@@ -369,14 +369,16 @@ public object PickerDefaults {
         shape: Shape = style.dividerShape,
         horizontalInset: Dp = SelectionIndicatorHorizontalInset,
         isVisible: Boolean = style.isDividerVisible,
-        disabledColor: Color = style.colors.disabledDividerColor
+        disabledColor: Color = style.colors.disabledDividerColor,
+        backgroundMode: PickerSelectionBackgroundMode = PickerSelectionBackgroundMode.AUTO
     ): PickerSelectionIndicator = PickerSelectionIndicator(
         color = color,
         thickness = thickness,
         shape = shape,
         horizontalInset = horizontalInset,
         isVisible = isVisible,
-        disabledColor = disabledColor
+        disabledColor = disabledColor,
+        backgroundMode = backgroundMode
     )
 
     /**
@@ -402,14 +404,16 @@ public object PickerDefaults {
         shape: Shape = DividerShape,
         horizontalInset: Dp = SelectionIndicatorHorizontalInset,
         isVisible: Boolean = true,
-        disabledColor: Color = color.copy(alpha = color.alpha * DISABLED_CONTAINER_ALPHA)
+        disabledColor: Color = color.copy(alpha = color.alpha * DISABLED_CONTAINER_ALPHA),
+        backgroundMode: PickerSelectionBackgroundMode = PickerSelectionBackgroundMode.AUTO
     ): PickerSelectionIndicator = PickerSelectionIndicator(
         color = color,
         thickness = thickness,
         shape = shape,
         horizontalInset = horizontalInset,
         isVisible = isVisible,
-        disabledColor = disabledColor
+        disabledColor = disabledColor,
+        backgroundMode = backgroundMode
     )
 
     /**
@@ -1480,8 +1484,36 @@ public sealed interface PickerDividerWidth {
 }
 
 /**
+ * Controls how a multi-column picker renders [PickerColors.selectedItemBackgroundColor].
+ *
+ * @see PickerSelectionIndicator
+ * @see PickerDefaults.selectionIndicator
+ */
+@Immutable
+public enum class PickerSelectionBackgroundMode {
+    /**
+     * Renders a single unified selection band background when columns are contiguous
+     * (`spacingBetweenPickers == 0.dp`), and falls back to per-column backgrounds when columns are
+     * spaced apart.
+     */
+    AUTO,
+
+    /**
+     * Always renders a single unified selection band background spanning the whole picker width,
+     * even when columns have spacing between them.
+     */
+    SHARED,
+
+    /**
+     * Always renders each column's selection background independently.
+     */
+    PER_COLUMN
+}
+
+/**
  * Describes the single selection band drawn by composite pickers (e.g.
- * [io.github.kezlab.compose.pickers.time.TimePicker], [io.github.kezlab.compose.pickers.date.DatePicker]).
+ * [io.github.kezlab.compose.pickers.time.TimePicker], [io.github.kezlab.compose.pickers.date.DatePicker])
+ * and [WheelPickerGroup].
  *
  * The band spans the whole picker width (minus [horizontalInset] on each side) and stays centered,
  * so the selection lines stay aligned regardless of per-column widths and column spacing.
@@ -1490,8 +1522,10 @@ public sealed interface PickerDividerWidth {
  * @param thickness The thickness of each band line. Must be finite and non-negative.
  * @param shape The shape of each band line.
  * @param horizontalInset The inset applied to each side of the band. Must be finite and non-negative.
- * @param isVisible Whether the band is drawn.
- * @param disabledColor The color of the band lines when the composite picker is disabled.
+ * @param isVisible Whether the band lines are drawn.
+ * @param disabledColor The color of the band lines when the picker is disabled.
+ * @param backgroundMode Controls whether [PickerColors.selectedItemBackgroundColor] is drawn as
+ * one shared band behind all columns or separately per column.
  * @see PickerDefaults.selectionIndicator
  */
 @Immutable
@@ -1501,7 +1535,8 @@ public class PickerSelectionIndicator(
     public val shape: Shape,
     public val horizontalInset: Dp,
     public val isVisible: Boolean,
-    public val disabledColor: Color = color.copy(alpha = color.alpha * DISABLED_CONTAINER_ALPHA)
+    public val disabledColor: Color = color.copy(alpha = color.alpha * DISABLED_CONTAINER_ALPHA),
+    public val backgroundMode: PickerSelectionBackgroundMode = PickerSelectionBackgroundMode.AUTO
 ) {
     init {
         thickness.requireFiniteNonNegative(name = "PickerSelectionIndicator.thickness")
@@ -1514,14 +1549,16 @@ public class PickerSelectionIndicator(
         shape: Shape = this.shape,
         horizontalInset: Dp = this.horizontalInset,
         isVisible: Boolean = this.isVisible,
-        disabledColor: Color = this.disabledColor
+        disabledColor: Color = this.disabledColor,
+        backgroundMode: PickerSelectionBackgroundMode = this.backgroundMode
     ): PickerSelectionIndicator = PickerSelectionIndicator(
         color = color,
         thickness = thickness,
         shape = shape,
         horizontalInset = horizontalInset,
         isVisible = isVisible,
-        disabledColor = disabledColor
+        disabledColor = disabledColor,
+        backgroundMode = backgroundMode
     )
 
     override fun equals(other: Any?): Boolean {
@@ -1532,7 +1569,8 @@ public class PickerSelectionIndicator(
                 shape == other.shape &&
                 horizontalInset == other.horizontalInset &&
                 isVisible == other.isVisible &&
-                disabledColor == other.disabledColor
+                disabledColor == other.disabledColor &&
+                backgroundMode == other.backgroundMode
     }
 
     override fun hashCode(): Int {
@@ -1542,13 +1580,14 @@ public class PickerSelectionIndicator(
         result = 31 * result + horizontalInset.hashCode()
         result = 31 * result + isVisible.hashCode()
         result = 31 * result + disabledColor.hashCode()
+        result = 31 * result + backgroundMode.hashCode()
         return result
     }
 
     override fun toString(): String =
         "PickerSelectionIndicator(color=$color, thickness=$thickness, shape=$shape, " +
                 "horizontalInset=$horizontalInset, isVisible=$isVisible, " +
-                "disabledColor=$disabledColor)"
+                "disabledColor=$disabledColor, backgroundMode=$backgroundMode)"
 }
 
 private fun Dp.requireFiniteNonNegative(name: String) {

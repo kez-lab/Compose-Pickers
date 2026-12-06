@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.sp
 import io.github.kezlab.compose.pickers.Picker
 import io.github.kezlab.compose.pickers.PickerDefaults
+import io.github.kezlab.compose.pickers.PickerItemScope
 import io.github.kezlab.compose.pickers.PickerSelectionBand
 import io.github.kezlab.compose.pickers.PickerSelectionIndicator
 import io.github.kezlab.compose.pickers.PickerStyle
@@ -29,6 +30,7 @@ import io.github.kezlab.compose.pickers.YearMonthPickerLayout
 import io.github.kezlab.compose.pickers.YearMonthPickerSemantics
 import io.github.kezlab.compose.pickers.maxPickerItemHeight
 import io.github.kezlab.compose.pickers.pickerColumnModifier
+import io.github.kezlab.compose.pickers.rememberAdaptedPickerItemContent
 import io.github.kezlab.compose.pickers.rememberPickerItemHeight
 import io.github.kezlab.compose.pickers.selectionBandBackgroundColor
 import io.github.kezlab.compose.pickers.shouldUseSharedSelectionBackground
@@ -54,6 +56,8 @@ import kotlinx.datetime.YearMonth
  * @param layout Column layout weights and visual order for each picker column.
  * @param spacingBetweenPickers The spacing between the pickers.
  * @param semantics Accessibility labels and custom action labels for each picker column.
+ * @param itemContent Optional custom composable for rendering each formatted item text across
+ * both columns. Receives [PickerItemScope] with the formatted text and interpolated style.
  * @throws IllegalArgumentException if custom item lists are empty, contain duplicates, contain values outside the supported ranges, or omit the current selected year/month after year/month constraints are applied.
  */
 @Composable
@@ -69,12 +73,17 @@ public fun YearMonthPicker(
     selectionIndicator: PickerSelectionIndicator = PickerDefaults.selectionIndicator(style),
     layout: YearMonthPickerLayout = PickerDefaults.yearMonthPickerLayout(),
     spacingBetweenPickers: Dp = PickerDefaults.SpacingBetweenPickers,
-    semantics: YearMonthPickerSemantics = PickerDefaults.yearMonthPickerSemantics()
+    semantics: YearMonthPickerSemantics = PickerDefaults.yearMonthPickerSemantics(),
+    itemContent: (@Composable (PickerItemScope<String>) -> Unit)? = null
 ) {
-    val useSharedSelectionBackground = style.shouldUseSharedSelectionBackground(spacingBetweenPickers)
+    val useSharedSelectionBackground = style.shouldUseSharedSelectionBackground(
+        spacingBetweenPickers = spacingBetweenPickers,
+        backgroundMode = selectionIndicator.backgroundMode
+    )
     val columnStyle = remember(style, useSharedSelectionBackground) {
         style.asCompositeColumnStyle(useSharedSelectionBackground)
     }
+    val intItemContent = rememberAdaptedPickerItemContent<Int>(itemContent)
 
     remember(items, state, state.selectedYear, state.selectedMonth) {
         validateYearMonthPickerItems(state = state, items = items)
@@ -156,7 +165,8 @@ public fun YearMonthPicker(
                                         style = columnStyle,
                                         isInfinity = false,
                                         semantics = semantics.year,
-                                        format = format.year
+                                        format = format.year,
+                                        content = intItemContent
                                     )
                                 }
 
@@ -171,7 +181,8 @@ public fun YearMonthPicker(
                                         enabled = enabled,
                                         style = columnStyle,
                                         semantics = semantics.month,
-                                        format = format.month
+                                        format = format.month,
+                                        content = intItemContent
                                     )
                                 }
                             }

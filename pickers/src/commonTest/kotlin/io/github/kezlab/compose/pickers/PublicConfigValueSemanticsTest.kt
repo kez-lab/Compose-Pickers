@@ -294,7 +294,10 @@ class PublicConfigValueSemanticsTest {
         assertEquals(indicator, indicator.copy())
         assertEquals(indicator.hashCode(), indicator.copy().hashCode())
         assertNotEquals(indicator, indicator.copy(isVisible = false))
+        assertNotEquals(indicator, indicator.copy(backgroundMode = PickerSelectionBackgroundMode.SHARED))
+        assertEquals(PickerSelectionBackgroundMode.AUTO, indicator.backgroundMode)
         assertTrue(indicator.toString().contains("PickerSelectionIndicator("))
+        assertTrue(indicator.toString().contains("backgroundMode=AUTO"))
 
         val timeLayout = TimePickerLayout(periodWeight = 1f, hourWeight = 1f, minuteWeight = 1f)
         assertEquals(timeLayout, timeLayout.copy())

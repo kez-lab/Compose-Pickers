@@ -21,6 +21,7 @@ import io.github.kezlab.compose.pickers.DatePickerLayout
 import io.github.kezlab.compose.pickers.DatePickerSemantics
 import io.github.kezlab.compose.pickers.Picker
 import io.github.kezlab.compose.pickers.PickerDefaults
+import io.github.kezlab.compose.pickers.PickerItemScope
 import io.github.kezlab.compose.pickers.PickerSelectionBand
 import io.github.kezlab.compose.pickers.PickerSelectionIndicator
 import io.github.kezlab.compose.pickers.PickerStyle
@@ -28,6 +29,7 @@ import io.github.kezlab.compose.pickers.asCompositeColumnStyle
 import io.github.kezlab.compose.pickers.commitMultiWheelSelection
 import io.github.kezlab.compose.pickers.maxPickerItemHeight
 import io.github.kezlab.compose.pickers.pickerColumnModifier
+import io.github.kezlab.compose.pickers.rememberAdaptedPickerItemContent
 import io.github.kezlab.compose.pickers.rememberPickerItemHeight
 import io.github.kezlab.compose.pickers.selectionBandBackgroundColor
 import io.github.kezlab.compose.pickers.shouldUseSharedSelectionBackground
@@ -56,6 +58,8 @@ import kotlinx.datetime.LocalDate
  * @param layout Column layout weights and visual order for each picker column.
  * @param spacingBetweenPickers The spacing between the pickers.
  * @param semantics Accessibility labels and custom action labels for each picker column.
+ * @param itemContent Optional custom composable for rendering each formatted item text across
+ * every column. Receives [PickerItemScope] with the formatted text and interpolated style.
  * @throws IllegalArgumentException if custom item lists are empty, contain duplicates, contain values outside the supported ranges, or omit the current selected year/month/day after date constraints are applied.
  */
 @Composable
@@ -71,12 +75,17 @@ public fun DatePicker(
     selectionIndicator: PickerSelectionIndicator = PickerDefaults.selectionIndicator(style),
     layout: DatePickerLayout = PickerDefaults.datePickerLayout(),
     spacingBetweenPickers: Dp = PickerDefaults.SpacingBetweenPickers,
-    semantics: DatePickerSemantics = PickerDefaults.datePickerSemantics()
+    semantics: DatePickerSemantics = PickerDefaults.datePickerSemantics(),
+    itemContent: (@Composable (PickerItemScope<String>) -> Unit)? = null
 ) {
-    val useSharedSelectionBackground = style.shouldUseSharedSelectionBackground(spacingBetweenPickers)
+    val useSharedSelectionBackground = style.shouldUseSharedSelectionBackground(
+        spacingBetweenPickers = spacingBetweenPickers,
+        backgroundMode = selectionIndicator.backgroundMode
+    )
     val columnStyle = remember(style, useSharedSelectionBackground) {
         style.asCompositeColumnStyle(useSharedSelectionBackground)
     }
+    val intItemContent = rememberAdaptedPickerItemContent<Int>(itemContent)
 
     remember(items) {
         validateDatePickerItemConfiguration(items = items)
@@ -170,7 +179,8 @@ public fun DatePicker(
                                         style = columnStyle,
                                         isInfinity = false,
                                         semantics = semantics.year,
-                                        format = format.year
+                                        format = format.year,
+                                        content = intItemContent
                                     )
                                 }
 
@@ -185,7 +195,8 @@ public fun DatePicker(
                                         enabled = enabled,
                                         style = columnStyle,
                                         semantics = semantics.month,
-                                        format = format.month
+                                        format = format.month,
+                                        content = intItemContent
                                     )
                                 }
 
@@ -201,7 +212,8 @@ public fun DatePicker(
                                         style = columnStyle,
                                         isInfinity = false,
                                         semantics = semantics.day,
-                                        format = format.day
+                                        format = format.day,
+                                        content = intItemContent
                                     )
                                 }
                             }

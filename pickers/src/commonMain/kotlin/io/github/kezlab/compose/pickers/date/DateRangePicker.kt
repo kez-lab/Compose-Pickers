@@ -20,6 +20,7 @@ import io.github.kezlab.compose.pickers.DatePickerItems
 import io.github.kezlab.compose.pickers.DatePickerLayout
 import io.github.kezlab.compose.pickers.DateRangePickerSemantics
 import io.github.kezlab.compose.pickers.PickerDefaults
+import io.github.kezlab.compose.pickers.PickerItemScope
 import io.github.kezlab.compose.pickers.PickerSelectionIndicator
 import io.github.kezlab.compose.pickers.PickerStyle
 import kotlinx.datetime.LocalDate
@@ -48,6 +49,8 @@ import kotlinx.datetime.LocalDate
  * @param startLabel Optional visible label displayed above the start picker.
  * @param endLabel Optional visible label displayed above the end picker.
  * @param semantics Accessibility labels for the start and end pickers.
+ * @param itemContent Optional custom composable for rendering each formatted item text across
+ * both child [DatePicker] components.
  */
 @Composable
 public fun DateRangePicker(
@@ -65,7 +68,8 @@ public fun DateRangePicker(
     spacingBetweenDatePickers: Dp = 16.dp,
     startLabel: (@Composable () -> Unit)? = { DateRangePickerLabel("Start date") },
     endLabel: (@Composable () -> Unit)? = { DateRangePickerLabel("End date") },
-    semantics: DateRangePickerSemantics = PickerDefaults.dateRangePickerSemantics()
+    semantics: DateRangePickerSemantics = PickerDefaults.dateRangePickerSemantics(),
+    itemContent: (@Composable (PickerItemScope<String>) -> Unit)? = null
 ) {
     var lastObservedRange by remember(state) { mutableStateOf(state.selectedDateRange) }
 
@@ -104,7 +108,8 @@ public fun DateRangePicker(
                     selectionIndicator = selectionIndicator,
                     layout = layout,
                     spacingBetweenPickers = spacingBetweenPickers,
-                    semantics = semantics.start
+                    semantics = semantics.start,
+                    itemContent = itemContent
                 )
             }
         }
@@ -126,7 +131,8 @@ public fun DateRangePicker(
                     selectionIndicator = selectionIndicator,
                     layout = layout,
                     spacingBetweenPickers = spacingBetweenPickers,
-                    semantics = semantics.end
+                    semantics = semantics.end,
+                    itemContent = itemContent
                 )
             }
         }

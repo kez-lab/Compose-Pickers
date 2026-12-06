@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.kezlab.compose.pickers.Picker
 import io.github.kezlab.compose.pickers.PickerDefaults
+import io.github.kezlab.compose.pickers.PickerItemScope
 import io.github.kezlab.compose.pickers.PickerSelectionBand
 import io.github.kezlab.compose.pickers.PickerSelectionIndicator
 import io.github.kezlab.compose.pickers.PickerStyle
@@ -31,6 +32,7 @@ import io.github.kezlab.compose.pickers.TimePickerSemantics
 import io.github.kezlab.compose.pickers.TimePickerItems
 import io.github.kezlab.compose.pickers.maxPickerItemHeight
 import io.github.kezlab.compose.pickers.pickerColumnModifier
+import io.github.kezlab.compose.pickers.rememberAdaptedPickerItemContent
 import io.github.kezlab.compose.pickers.rememberPickerItemHeight
 import io.github.kezlab.compose.pickers.selectionBandBackgroundColor
 import io.github.kezlab.compose.pickers.shouldUseSharedSelectionBackground
@@ -59,6 +61,8 @@ import kotlinx.datetime.LocalTime
  * @param layout Column layout weights and visual order for each picker column.
  * @param spacingBetweenPickers The spacing between the pickers.
  * @param semantics Accessibility labels and custom action labels for each picker column.
+ * @param itemContent Optional custom composable for rendering each formatted item text across
+ * every column. Receives [PickerItemScope] with the formatted text and interpolated style.
  * @throws IllegalArgumentException if custom item lists are empty where required, contain duplicates, contain values outside the supported ranges, or omit the current selected value after time constraints are applied.
  */
 @Composable
@@ -74,12 +78,18 @@ public fun TimePicker(
     selectionIndicator: PickerSelectionIndicator = PickerDefaults.selectionIndicator(style),
     layout: TimePickerLayout = PickerDefaults.timePickerLayout(),
     spacingBetweenPickers: Dp = PickerDefaults.SpacingBetweenPickers,
-    semantics: TimePickerSemantics = PickerDefaults.timePickerSemantics()
+    semantics: TimePickerSemantics = PickerDefaults.timePickerSemantics(),
+    itemContent: (@Composable (PickerItemScope<String>) -> Unit)? = null
 ) {
-    val useSharedSelectionBackground = style.shouldUseSharedSelectionBackground(spacingBetweenPickers)
+    val useSharedSelectionBackground = style.shouldUseSharedSelectionBackground(
+        spacingBetweenPickers = spacingBetweenPickers,
+        backgroundMode = selectionIndicator.backgroundMode
+    )
     val columnStyle = remember(style, useSharedSelectionBackground) {
         style.asCompositeColumnStyle(useSharedSelectionBackground)
     }
+    val intItemContent = rememberAdaptedPickerItemContent<Int>(itemContent)
+    val periodItemContent = rememberAdaptedPickerItemContent<TimePeriod>(itemContent)
 
     remember(items, state.timeFormat) {
         validateTimePickerItemConfiguration(timeFormat = state.timeFormat, items = items)
@@ -182,7 +192,8 @@ public fun TimePicker(
                                             style = columnStyle,
                                             isInfinity = false,
                                             semantics = semantics.period,
-                                            format = format.period
+                                            format = format.period,
+                                            content = periodItemContent
                                         )
                                     }
                                 }
@@ -204,7 +215,8 @@ public fun TimePicker(
                                         enabled = enabled,
                                         style = columnStyle,
                                         semantics = semantics.hour,
-                                        format = format.hour
+                                        format = format.hour,
+                                        content = intItemContent
                                     )
                                 }
 
@@ -225,7 +237,8 @@ public fun TimePicker(
                                         enabled = enabled,
                                         style = columnStyle,
                                         semantics = semantics.minute,
-                                        format = format.minute
+                                        format = format.minute,
+                                        content = intItemContent
                                     )
                                 }
                             }

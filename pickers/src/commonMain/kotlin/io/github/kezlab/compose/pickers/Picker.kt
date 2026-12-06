@@ -61,8 +61,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.font.lerp
+import androidx.compose.ui.text.lerp as lerpTextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -262,21 +261,31 @@ public fun <T : Any> WheelPicker(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     format: PickerItemFormat<T> = PickerDefaults.itemFormat(),
-    style: PickerStyle = PickerDefaults.style(),
+    style: PickerStyle = LocalPickerGroupStyle.current ?: PickerDefaults.style(),
     semantics: PickerSemantics = PickerDefaults.semantics(),
     isInfinity: Boolean = true,
     onSelectionSettled: (T) -> Unit = {},
     content: @Composable ((PickerItemScope<T>) -> Unit)? = null
 ) {
+    val groupConfig = LocalPickerGroupConfig.current
+    val effectiveEnabled = enabled && (groupConfig?.enabled ?: true)
+    val effectiveStyle = if (groupConfig != null) {
+        remember(style, groupConfig.suppressSelectionBackground) {
+            style.asCompositeColumnStyle(groupConfig.suppressSelectionBackground)
+        }
+    } else {
+        style
+    }
+
     PickerImpl(
         items = items,
         selectedItem = selectedItem,
         onCenteredItemChange = onSelectedItemChange,
         onSelectionSettled = onSelectionSettled,
         modifier = modifier,
-        enabled = enabled,
+        enabled = effectiveEnabled,
         format = format,
-        style = style,
+        style = effectiveStyle,
         semantics = semantics,
         isInfinity = isInfinity,
         content = content
@@ -703,23 +712,11 @@ private fun <T : Any> PickerImpl(
                         stop = textColor,
                         fraction = fraction
                     )
-                    val itemFontWeight = if (selectedTextStyle.fontWeight != textStyle.fontWeight) {
-                        lerp(
-                            start = selectedTextStyle.fontWeight ?: FontWeight.Normal,
-                            stop = textStyle.fontWeight ?: FontWeight.Normal,
-                            fraction = fraction
-                        )
-                    } else {
-                        textStyle.fontWeight
-                    }
-                    val itemTextStyle = textStyle.copy(
-                        fontSize = lerp(
-                            start = selectedTextStyle.fontSize,
-                            stop = textStyle.fontSize,
-                            fraction
-                        ),
-                        fontWeight = itemFontWeight,
-                        color = itemContentColor,
+                    val itemTextStyle = interpolatePickerTextStyle(
+                        selectedTextStyle = selectedTextStyle,
+                        textStyle = textStyle,
+                        contentColor = itemContentColor,
+                        fraction = fraction
                     )
                     val itemIndex = if (isInfinity) {
                         index % items.size
@@ -905,6 +902,42 @@ internal fun pickerTargetFirstVisibleItemIndex(
         rawTarget
             .coerceIn(0, maxFirstVisibleIndex)
             .takeIf { it != currentFirstVisibleItemIndex }
+    }
+}
+
+internal fun interpolatePickerTextStyle(
+    selectedTextStyle: TextStyle,
+    textStyle: TextStyle,
+    contentColor: Color,
+    fraction: Float
+): TextStyle = lerpTextStyle(
+    start = selectedTextStyle,
+    stop = textStyle,
+    fraction = fraction
+).copy(
+    color = contentColor
+)
+
+@Composable
+internal fun <T : Any> rememberAdaptedPickerItemContent(
+    itemContent: (@Composable (PickerItemScope<String>) -> Unit)?
+): (@Composable (PickerItemScope<T>) -> Unit)? = remember(itemContent) {
+    if (itemContent == null) {
+        null
+    } else {
+        { scope ->
+            itemContent(
+                PickerItemScope(
+                    item = scope.text,
+                    text = scope.text,
+                    isSelected = scope.isSelected,
+                    isEnabled = scope.isEnabled,
+                    distanceFraction = scope.distanceFraction,
+                    textStyle = scope.textStyle,
+                    contentColor = scope.contentColor
+                )
+            )
+        }
     }
 }
 
