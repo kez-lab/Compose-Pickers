@@ -1062,6 +1062,11 @@ inclusive date와 range 확인에는 `date in range`, `childRange in range`,
 
 custom item 값이 유효 범위를 벗어나거나, 중복이 있거나, 목록이 비어 있거나, 현재 선택된 연도/월이 custom 목록 또는 연/월 범위 밖이면 composition 중 `IllegalArgumentException`이 발생합니다. custom item 목록은 picker에 전달한 뒤 불변으로 다루고, 선택 가능한 값이 바뀌면 새 `items` 객체를 만들어 전달하세요. 연도 변경으로 현재 월이 선택 불가능해지면 가장 가까운 선택 가능 `YearMonth`로 이동합니다.
 
+## 가이드
+
+- [실전 연동 레시피](docs/guides/recipes-ko.md) ([English](docs/guides/recipes.md)) — 바텀 시트·다이얼로그 확인/취소 패턴과 한국어·영어 로케일 포맷, 컬럼 순서, 접근성 라벨 설정.
+- [다른 Compose 휠 피커와 비교](docs/guides/comparison.md) — 주요 Compose 휠 피커 라이브러리와의 객관적 기능 비교 및 선택 기준.
+
 ## 라이선스
 
 ```
