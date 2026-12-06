@@ -63,6 +63,7 @@ labels, programmatic selection — is optional configuration on top of these two
 | `DateRangePicker` | Ordered start/end dates for booking, filtering, and reporting flows. |
 | `YearMonthPicker` | Year and month only, as a first-class `YearMonth` value. |
 | `DurationPicker` | One bounded elapsed duration across dependent hour/minute columns. |
+| `DateTimePicker` | Combined year, month, day, hour, and minute selection as one `LocalDateTime`, with optional inclusive `minDateTime`/`maxDateTime`. |
 
 Every component is a controlled Compose API: state is saveable, user-driven changes arrive through a
 single `onSelected*Change` callback after dependent columns settle, and programmatic `state.select*`
@@ -163,7 +164,7 @@ The Android Studio preview renderer (`ui-tooling`) is **not** published with the
 
 ### State and Callback Pattern
 
-For `TimePicker`, `DurationPicker`, `DatePicker`, `DateRangePicker`, and `YearMonthPicker`, create the picker state
+For `TimePicker`, `DurationPicker`, `DatePicker`, `DateTimePicker`, `DateRangePicker`, and `YearMonthPicker`, create the picker state
 once with `remember*State(...)` and pass that same state object to the composable. Inside the picker
 UI, that state object is the source of truth for the currently selected value.
 
@@ -171,7 +172,7 @@ UI, that state object is the source of truth for the currently selected value.
   `state.selectedDateRange`, or `state.selectedYearMonth`.
 - Use `onSelected*Change` when you need to mirror user-driven picker changes into app state,
   a `ViewModel`, or form data.
-- `TimePicker`, `DurationPicker`, and `DatePicker` dispatch that callback once after the changed column settles and all
+- `TimePicker`, `DurationPicker`, `DatePicker`, and `DateTimePicker` dispatch that callback once after the changed column settles and all
   dependent values are repaired. The callback receives the final selectable logical value, which is
   already committed to the picker state; visual `columnOrder` does not change that transition.
 - A changed column value is preserved only while it still belongs to the active constrained source.
@@ -349,28 +350,78 @@ components and is not a standalone copy target.
 This sample is evidence for the future engine API, not a promise that mass conversion belongs in the
 core picker library.
 
-### Date + Time dependent sample
+### DateTimePicker
 
-The sample app also contains a sample-local five-column `DateTimePicker`. It is not a supported
-artifact API. Its six exact whole-minute candidates cross midnight from `2026-02-28 23:00` to
-`2026-03-01 01:30`.
+Use `DateTimePicker` when year, month, day, hour, and minute must commit one logical
+`LocalDateTime` across dependent columns with optional inclusive `minDateTime`/`maxDateTime` bounds.
 
-- year, month, day, hour, and minute are derived from one `LocalDateTime`;
-- changing February to March replaces the downstream day/hour/minute sources;
-- `2026-02-28 23:30` repairs to the closest candidate `2026-03-01 00:00` in one state commit and
-  callback;
-- programmatic selection and restore coerce without dispatching a user callback;
-- an Android race test verifies that an in-flight, still-selectable minute target cannot overwrite
-  a later programmatic selection.
+```kotlin
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import io.github.kezlab.compose.pickers.PickerDefaults
+import io.github.kezlab.compose.pickers.datetime.DateTimePicker
+import io.github.kezlab.compose.pickers.datetime.rememberDateTimePickerState
+import kotlinx.datetime.LocalDateTime
 
-See the core reference's
-[state and exact-candidate contract](sample/src/commonMain/kotlin/io/github/kezlab/compose/pickers/sample/ui/screen/datetime/DateTimePickerContract.kt),
-[picker composable](sample/src/commonMain/kotlin/io/github/kezlab/compose/pickers/sample/ui/screen/datetime/DateTimePicker.kt),
-and the repository-specific [sample screen](sample/src/commonMain/kotlin/io/github/kezlab/compose/pickers/sample/ui/screen/DateTimePickerSampleScreen.kt).
-The first two files are the core reference; the screen depends on repository-specific presentation
-components and is not a standalone copy target.
-This bounded stress case adds repository evidence for a future multi-column engine. It is not a
-production date-time API, timezone model, first-use result, or market-demand proof.
+@Composable
+fun BoundedDateTimePickerExample() {
+    val items = remember {
+        PickerDefaults.dateTimePickerItems(
+            yearItems = listOf(2026),
+            minuteItems = listOf(0, 30),
+            minDateTime = LocalDateTime(2026, 2, 28, 23, 0),
+            maxDateTime = LocalDateTime(2026, 3, 1, 1, 30)
+        )
+    }
+    val state = rememberDateTimePickerState(
+        items = items,
+        initialDateTime = LocalDateTime(2026, 2, 28, 23, 30)
+    )
+
+    DateTimePicker(
+        state = state,
+        items = items,
+        onSelectedDateTimeChange = { selectedDateTime ->
+            println("Selected date-time: $selectedDateTime")
+        }
+    )
+}
+```
+
+`DateTimePicker` repairs dependent columns in dependency order (`YEAR -> MONTH -> DAY -> HOUR -> MINUTE`)
+before committing one selectable `LocalDateTime` to `state`. Programmatic `state.selectDateTime(...)`
+calls update `state` without invoking `onSelectedDateTimeChange` and cancel any in-flight child
+wheel animation. See the [sample screen](sample/src/commonMain/kotlin/io/github/kezlab/compose/pickers/sample/ui/screen/DateTimePickerSampleScreen.kt)
+for a complete cross-midnight example.
+
+### DateTimePicker
+
+| Parameter | Description | Default |
+| :--- | :--- | :--- |
+| `state` | The saveable state object holding one whole-minute `LocalDateTime`. | `rememberDateTimePickerState()` |
+| `onSelectedDateTimeChange` | Called once with the committed selectable `LocalDateTime` after a changed column settles and dependent columns are repaired. | `{}` |
+| `enabled` | Whether user scroll, click, and semantics selection actions are enabled. | `true` |
+| `items` | Selectable year/month/day/hour/minute lists plus optional inclusive `minDateTime`/`maxDateTime` bounds. | `PickerDefaults.dateTimePickerItems()` |
+| `format` | Visible item text and optional accessibility value descriptions for all five columns. | `PickerDefaults.dateTimePickerFormat()` |
+| `style` | Visual and layout styling for each picker column. | `PickerDefaults.style()` |
+| `selectionIndicator` | Shared selection band drawn across the whole picker. | `PickerDefaults.selectionIndicator(style)` |
+| `layout` | Column weights and visual order for all five columns. Use `null` weights for explicit-width columns. | `PickerDefaults.dateTimePickerLayout()` |
+| `spacingBetweenPickers` | Horizontal spacing between picker columns. | `0.dp` |
+| `semantics` | Picker labels and custom action labels for all five columns. | `PickerDefaults.dateTimePickerSemantics()` |
+
+**DateTimePickerState Properties:**
+
+- `selectedDateTime`: The selected whole-minute `LocalDateTime`.
+- `selectedDate`: The selected `LocalDate`.
+- `selectedTime`: The selected whole-minute `LocalTime`.
+- `selectedYear`, `selectedMonth`, `selectedDay`, `selectedHour`, `selectedMinute`: Individual selected field values.
+- `maxDay`: Maximum valid day-of-month for the currently selected year and month.
+
+Use `rememberDateTimePickerState(items = items, initialDateTime = value)` when the initial or
+restored value must be coerced before first composition. Call `state.selectDateTime(value)` for an
+already selectable value, or `state.selectDateTime(value, items)` to coerce through custom item
+lists and `minDateTime`/`maxDateTime` bounds. Invalid, duplicate, empty, out-of-range, or
+unsatisfiable item sources throw `IllegalArgumentException`.
 
 ### DatePicker
 
@@ -623,7 +674,9 @@ The example stores hour and minute separately because primitive values work with
 
 Public state APIs live beside their components: `TimePicker`, `TimePickerState`, and
 `rememberTimePickerState` are in `io.github.kezlab.compose.pickers.time`; `DurationPicker`, `DurationPickerState`, and
-`rememberDurationPickerState` are in `io.github.kezlab.compose.pickers.duration`; `DatePicker`, `DatePickerState`,
+`rememberDurationPickerState` are in `io.github.kezlab.compose.pickers.duration`; `DateTimePicker`,
+`DateTimePickerState`, and `rememberDateTimePickerState` are in
+`io.github.kezlab.compose.pickers.datetime`; `DatePicker`, `DatePickerState`,
 `YearMonthPicker`, `YearMonthPickerState`, and their `remember*State` functions are in
 `io.github.kezlab.compose.pickers.date`.
 
@@ -826,6 +879,7 @@ recreate the state just to reset the selection.
 | Generic `WheelPicker<T>` | Update the app-owned `selectedItem` value |
 | `time.TimePickerState` | `selectTime(LocalTime(...))`, `selectTime(hour, minute)`, or the matching `items` overloads |
 | `duration.DurationPickerState` | `selectDuration(Duration)`, `selectDuration(hours, minutes)`, or the matching `items` overloads |
+| `datetime.DateTimePickerState` | `selectDateTime(LocalDateTime)`, `selectDateTime(year, month, day, hour, minute)`, or the matching `items` overloads |
 | `date.DatePickerState` | `selectDate(LocalDate(...))`, `selectDate(year, month, day)`, or the matching `items` overloads |
 | `date.DateRangePickerState` | `selectDateRange(DateRange(...))`, `selectDateRange(startDate, endDate)`, `selectDateRange(startYear, startMonth, startDay, endYear, endMonth, endDay)`, `selectStartDate(...)`, `selectEndDate(...)`, or the matching `items` overloads |
 | `date.YearMonthPickerState` | `selectYearMonth(YearMonth(...))`, `selectYearMonth(year, month)`, `selectDate(LocalDate(...))`, or the matching `items` overloads |
@@ -980,6 +1034,35 @@ Durations must be finite, non-negative, and aligned to a whole minute. Hour item
 so custom sources may include values above `23`; minute items must remain in `0..59`. Invalid,
 duplicate, empty, or unsatisfiable item sources throw `IllegalArgumentException`. Equal-distance
 coercion chooses the smaller duration.
+
+### DateTimePicker
+
+| Parameter | Description | Default |
+| :--- | :--- | :--- |
+| `state` | The saveable state object holding one whole-minute `LocalDateTime`. | `rememberDateTimePickerState()` |
+| `onSelectedDateTimeChange` | Called once with the committed selectable `LocalDateTime` after a changed column settles and dependent columns are repaired. | `{}` |
+| `enabled` | Whether user scroll, click, and semantics selection actions are enabled. | `true` |
+| `items` | Selectable year/month/day/hour/minute lists plus optional inclusive `minDateTime`/`maxDateTime` bounds. | `PickerDefaults.dateTimePickerItems()` |
+| `format` | Visible item text and optional accessibility value descriptions for all five columns. | `PickerDefaults.dateTimePickerFormat()` |
+| `style` | Visual and layout styling for each picker column. | `PickerDefaults.style()` |
+| `selectionIndicator` | Shared selection band drawn across the whole picker. | `PickerDefaults.selectionIndicator(style)` |
+| `layout` | Column weights and visual order for all five columns. Use `null` weights for explicit-width columns. | `PickerDefaults.dateTimePickerLayout()` |
+| `spacingBetweenPickers` | Horizontal spacing between picker columns. | `0.dp` |
+| `semantics` | Picker labels and custom action labels for all five columns. | `PickerDefaults.dateTimePickerSemantics()` |
+
+**DateTimePickerState Properties:**
+
+- `selectedDateTime`: The selected whole-minute `LocalDateTime`.
+- `selectedDate`: The selected `LocalDate`.
+- `selectedTime`: The selected whole-minute `LocalTime`.
+- `selectedYear`, `selectedMonth`, `selectedDay`, `selectedHour`, `selectedMinute`: Individual selected field values.
+- `maxDay`: Maximum valid day-of-month for the currently selected year and month.
+
+Use `rememberDateTimePickerState(items = items, initialDateTime = value)` when the initial or
+restored value must be coerced before first composition. Call `state.selectDateTime(value)` for an
+already selectable value, or `state.selectDateTime(value, items)` to coerce through custom item
+lists and `minDateTime`/`maxDateTime` bounds. Invalid, duplicate, empty, out-of-range, or
+unsatisfiable item sources throw `IllegalArgumentException`.
 
 ### DatePicker
 

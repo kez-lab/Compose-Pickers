@@ -83,7 +83,7 @@ class SampleAppSmokeAndroidTest {
             .performClick()
 
         composeRule
-            .onNodeWithText("Exact Date-Time Slots")
+            .onNodeWithText("DateTimePicker Sample")
             .assertIsDisplayed()
         composeRule
             .onNodeWithText("Set Mar 1, 00:30 programmatically")
@@ -101,7 +101,7 @@ class SampleAppSmokeAndroidTest {
             .performClick()
 
         composeRule
-            .onNodeWithContentDescription("Date-time month: 3")
+            .onNodeWithContentDescription("Month: 03")
             .performClick()
 
         composeRule
@@ -109,23 +109,23 @@ class SampleAppSmokeAndroidTest {
                 SemanticsMatcher.expectValue(
                     SemanticsProperties.ContentDescription,
                     listOf(
-                        "Selected date-time, 2026-03-01 00:00, " +
-                                "User callbacks: 1 · Last: 2026-03-01 00:00"
+                        "Selected date-time, 2026-03-01 01:30, " +
+                                "User callbacks: 1 · Last: 2026-03-01 01:30"
                     )
                 )
             )
             .assertIsDisplayed()
         composeRule
-            .onNode(hasContentDescription("Date-time month: 3") and isSelected())
+            .onNode(hasContentDescription("Month: 03") and isSelected())
             .assertIsDisplayed()
         composeRule
-            .onNode(hasContentDescription("Date-time day: 1") and isSelected())
+            .onNode(hasContentDescription("Day: 01") and isSelected())
             .assertIsDisplayed()
         composeRule
-            .onNode(hasContentDescription("Date-time hour: 0") and isSelected())
+            .onNode(hasContentDescription("Hour: 01") and isSelected())
             .assertIsDisplayed()
         composeRule
-            .onNode(hasContentDescription("Date-time minute: 0") and isSelected())
+            .onNode(hasContentDescription("Minute: 30") and isSelected())
             .assertIsDisplayed()
 
         composeRule
@@ -138,22 +138,22 @@ class SampleAppSmokeAndroidTest {
                     SemanticsProperties.ContentDescription,
                     listOf(
                         "Selected date-time, 2026-02-28 23:30, " +
-                                "User callbacks: 1 · Last: 2026-03-01 00:00"
+                                "User callbacks: 1 · Last: 2026-03-01 01:30"
                     )
                 )
             )
             .assertIsDisplayed()
         composeRule
-            .onNode(hasContentDescription("Date-time month: 2") and isSelected())
+            .onNode(hasContentDescription("Month: 02") and isSelected())
             .assertIsDisplayed()
         composeRule
-            .onNode(hasContentDescription("Date-time day: 28") and isSelected())
+            .onNode(hasContentDescription("Day: 28") and isSelected())
             .assertIsDisplayed()
         composeRule
-            .onNode(hasContentDescription("Date-time hour: 23") and isSelected())
+            .onNode(hasContentDescription("Hour: 23") and isSelected())
             .assertIsDisplayed()
         composeRule
-            .onNode(hasContentDescription("Date-time minute: 30") and isSelected())
+            .onNode(hasContentDescription("Minute: 30") and isSelected())
             .assertIsDisplayed()
     }
 

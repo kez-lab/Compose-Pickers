@@ -19,6 +19,7 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.YearMonth
 import kotlin.time.Duration
@@ -364,6 +365,42 @@ public object PickerDefaults {
     )
 
     /**
+     * Creates layout options for [io.github.kezlab.compose.pickers.datetime.DateTimePicker] columns.
+     *
+     * Pass `null` for a column weight when [io.github.kezlab.compose.pickers.datetime.DateTimePicker]
+     * should use `pickerModifier` to define that column width instead of filling weighted row space.
+     *
+     * @param yearWeight The year column weight.
+     * @param monthWeight The month column weight.
+     * @param dayWeight The day column weight.
+     * @param hourWeight The hour column weight.
+     * @param minuteWeight The minute column weight.
+     * @param columnOrder The visual column order. Must contain every [DateTimePickerColumn] exactly once.
+     * @return A [DateTimePickerLayout] instance with the specified column weights and order.
+     */
+    public fun dateTimePickerLayout(
+        yearWeight: Float? = 1.4f,
+        monthWeight: Float? = 0.9f,
+        dayWeight: Float? = 0.9f,
+        hourWeight: Float? = 0.9f,
+        minuteWeight: Float? = 0.9f,
+        columnOrder: List<DateTimePickerColumn> = listOf(
+            DateTimePickerColumn.YEAR,
+            DateTimePickerColumn.MONTH,
+            DateTimePickerColumn.DAY,
+            DateTimePickerColumn.HOUR,
+            DateTimePickerColumn.MINUTE
+        )
+    ): DateTimePickerLayout = DateTimePickerLayout(
+        yearWeight = yearWeight,
+        monthWeight = monthWeight,
+        dayWeight = dayWeight,
+        hourWeight = hourWeight,
+        minuteWeight = minuteWeight,
+        columnOrder = columnOrder.toImmutableList()
+    )
+
+    /**
      * Creates layout options for [io.github.kezlab.compose.pickers.date.YearMonthPicker] columns.
      *
      * Pass `null` for a column weight when [io.github.kezlab.compose.pickers.date.YearMonthPicker] should use
@@ -515,6 +552,55 @@ public object PickerDefaults {
     )
 
     /**
+     * Creates value formatting for a date-time picker.
+     *
+     * @param yearItemText Text displayed for each year value.
+     * @param monthItemText Text displayed for each month value.
+     * @param dayItemText Text displayed for each day value.
+     * @param hourItemText Text displayed for each 24-hour clock hour value.
+     * @param minuteItemText Text displayed for each minute value.
+     * @param yearItemContentDescription Optional accessibility description for each year value.
+     * @param monthItemContentDescription Optional accessibility description for each month value.
+     * @param dayItemContentDescription Optional accessibility description for each day value.
+     * @param hourItemContentDescription Optional accessibility description for each hour value.
+     * @param minuteItemContentDescription Optional accessibility description for each minute value.
+     * @return A [DateTimePickerFormat] instance with the specified value formatters.
+     */
+    public fun dateTimePickerFormat(
+        yearItemText: (Int) -> String = DefaultIntegerItemText,
+        monthItemText: (Int) -> String = DefaultIntegerItemText,
+        dayItemText: (Int) -> String = DefaultIntegerItemText,
+        hourItemText: (Int) -> String = DefaultIntegerItemText,
+        minuteItemText: (Int) -> String = DefaultIntegerItemText,
+        yearItemContentDescription: ((Int) -> String)? = null,
+        monthItemContentDescription: ((Int) -> String)? = null,
+        dayItemContentDescription: ((Int) -> String)? = null,
+        hourItemContentDescription: ((Int) -> String)? = null,
+        minuteItemContentDescription: ((Int) -> String)? = null
+    ): DateTimePickerFormat = DateTimePickerFormat(
+        year = itemFormat(
+            itemText = yearItemText,
+            itemContentDescription = yearItemContentDescription
+        ),
+        month = itemFormat(
+            itemText = monthItemText,
+            itemContentDescription = monthItemContentDescription
+        ),
+        day = itemFormat(
+            itemText = dayItemText,
+            itemContentDescription = dayItemContentDescription
+        ),
+        hour = itemFormat(
+            itemText = hourItemText,
+            itemContentDescription = hourItemContentDescription
+        ),
+        minute = itemFormat(
+            itemText = minuteItemText,
+            itemContentDescription = minuteItemContentDescription
+        )
+    )
+
+    /**
      * Creates value formatting for a year-month picker.
      *
      * @param yearItemText Text displayed for each year value.
@@ -632,6 +718,54 @@ public object PickerDefaults {
         ),
         day = semantics(
             pickerLabel = dayPickerLabel,
+            previousItemActionLabel = previousItemActionLabel,
+            nextItemActionLabel = nextItemActionLabel
+        )
+    )
+
+    /**
+     * Creates semantics configuration for a date-time picker.
+     *
+     * @param yearPickerLabel Accessibility label for the year column. Pass null to omit the picker label prefix.
+     * @param monthPickerLabel Accessibility label for the month column. Pass null to omit the picker label prefix.
+     * @param dayPickerLabel Accessibility label for the day column. Pass null to omit the picker label prefix.
+     * @param hourPickerLabel Accessibility label for the hour column. Pass null to omit the picker label prefix.
+     * @param minutePickerLabel Accessibility label for the minute column. Pass null to omit the picker label prefix.
+     * @param previousItemActionLabel Accessibility action label used by child pickers to select the previous item.
+     * @param nextItemActionLabel Accessibility action label used by child pickers to select the next item.
+     * @return A [DateTimePickerSemantics] instance with the specified semantics behavior.
+     */
+    public fun dateTimePickerSemantics(
+        yearPickerLabel: String? = "Year",
+        monthPickerLabel: String? = "Month",
+        dayPickerLabel: String? = "Day",
+        hourPickerLabel: String? = "Hour",
+        minutePickerLabel: String? = "Minute",
+        previousItemActionLabel: String? = PreviousItemActionLabel,
+        nextItemActionLabel: String? = NextItemActionLabel
+    ): DateTimePickerSemantics = DateTimePickerSemantics(
+        year = semantics(
+            pickerLabel = yearPickerLabel,
+            previousItemActionLabel = previousItemActionLabel,
+            nextItemActionLabel = nextItemActionLabel
+        ),
+        month = semantics(
+            pickerLabel = monthPickerLabel,
+            previousItemActionLabel = previousItemActionLabel,
+            nextItemActionLabel = nextItemActionLabel
+        ),
+        day = semantics(
+            pickerLabel = dayPickerLabel,
+            previousItemActionLabel = previousItemActionLabel,
+            nextItemActionLabel = nextItemActionLabel
+        ),
+        hour = semantics(
+            pickerLabel = hourPickerLabel,
+            previousItemActionLabel = previousItemActionLabel,
+            nextItemActionLabel = nextItemActionLabel
+        ),
+        minute = semantics(
+            pickerLabel = minutePickerLabel,
             previousItemActionLabel = previousItemActionLabel,
             nextItemActionLabel = nextItemActionLabel
         )
@@ -814,6 +948,53 @@ public object PickerDefaults {
         constraints = datePickerConstraints(
             minDate = minDate,
             maxDate = maxDate
+        )
+    )
+
+    /**
+     * Creates inclusive date-time constraints for a date-time picker.
+     *
+     * @param minDateTime The earliest selectable date-time, inclusive. Pass null to omit the lower bound.
+     * @param maxDateTime The latest selectable date-time, inclusive. Pass null to omit the upper bound.
+     * @return A [DateTimePickerConstraints] instance with the specified bounds.
+     */
+    public fun dateTimePickerConstraints(
+        minDateTime: LocalDateTime? = null,
+        maxDateTime: LocalDateTime? = null
+    ): DateTimePickerConstraints = DateTimePickerConstraints(
+        minDateTime = minDateTime,
+        maxDateTime = maxDateTime
+    )
+
+    /**
+     * Creates selectable item lists for a date-time picker.
+     *
+     * @param yearItems Year values available for selection. Values must be in `1000..9999`.
+     * @param monthItems Month values available for selection. Values must be in `1..12`.
+     * @param dayItems Day-of-month values available for selection. Values must be in `1..31`.
+     * @param hourItems 24-hour clock hour values available for selection. Values must be in `0..23`.
+     * @param minuteItems Minute values available for selection. Values must be in `0..59`.
+     * @param minDateTime The earliest selectable date-time, inclusive. Pass null to omit the lower bound.
+     * @param maxDateTime The latest selectable date-time, inclusive. Pass null to omit the upper bound.
+     * @return A [DateTimePickerItems] instance with the specified item lists and bounds.
+     */
+    public fun dateTimePickerItems(
+        yearItems: List<Int> = YEAR_RANGE,
+        monthItems: List<Int> = MONTH_RANGE,
+        dayItems: List<Int> = DAY_RANGE,
+        hourItems: List<Int> = HOUR24_RANGE,
+        minuteItems: List<Int> = MINUTE_RANGE,
+        minDateTime: LocalDateTime? = null,
+        maxDateTime: LocalDateTime? = null
+    ): DateTimePickerItems = DateTimePickerItems(
+        yearItems = yearItems,
+        monthItems = monthItems,
+        dayItems = dayItems,
+        hourItems = hourItems,
+        minuteItems = minuteItems,
+        constraints = dateTimePickerConstraints(
+            minDateTime = minDateTime,
+            maxDateTime = maxDateTime
         )
     )
 

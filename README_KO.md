@@ -63,6 +63,7 @@ TimePicker(
 | `DateRangePicker` | 예약·필터·리포트 흐름을 위한 순서 보장 시작일/종료일. |
 | `YearMonthPicker` | 연·월만 선택하며 `YearMonth`를 일급 값으로 다룹니다. |
 | `DurationPicker` | 서로 의존하는 시/분 column을 하나의 bounded duration으로 commit합니다. |
+| `DateTimePicker` | 연·월·일·시·분을 하나의 `LocalDateTime`으로 선택하며 선택적 `minDateTime`/`maxDateTime` 경계를 적용합니다. |
 
 모든 컴포넌트는 controlled Compose API입니다. state는 saveable이고, 사용자 조작으로 인한 변경은 의존 column이
 settle된 뒤 단 한 번의 `onSelected*Change` callback으로 전달되며, 프로그래밍 방식 `state.select*` 호출은 그
@@ -160,7 +161,7 @@ Android Studio preview 렌더러(`ui-tooling`)는 릴리스 artifact와 함께 �
 
 ### State와 Callback 사용 패턴
 
-`TimePicker`, `DurationPicker`, `DatePicker`, `DateRangePicker`, `YearMonthPicker`는 `remember*State(...)`로 만든
+`TimePicker`, `DurationPicker`, `DatePicker`, `DateTimePicker`, `DateRangePicker`, `YearMonthPicker`는 `remember*State(...)`로 만든
 picker state 객체를 composable에 전달해서 사용합니다. Picker UI 내부에서 현재 선택값의 단일 source of
 truth는 이 state 객체입니다.
 
@@ -168,7 +169,7 @@ truth는 이 state 객체입니다.
   `state.selectedYearMonth`에서 읽습니다.
 - 사용자 조작으로 바뀐 값을 앱 state, `ViewModel`, form data에 반영해야 할 때만 `onSelected*Change`를
   사용합니다.
-- `TimePicker`, `DurationPicker`, `DatePicker`는 변경한 column이 settle되고 모든 dependent 값이 보정된 뒤 callback을
+- `TimePicker`, `DurationPicker`, `DatePicker`, `DateTimePicker`는 변경한 column이 settle되고 모든 dependent 값이 보정된 뒤 callback을
   한 번만 호출합니다. callback에는 picker state에 이미 commit된 최종 선택 가능 logical value가
   전달되며, visual `columnOrder`는 이 transition 결과를 바꾸지 않습니다.
 - 변경된 column 값은 현재 constrained source에 계속 포함될 때만 보존됩니다. 그 source에서 더 이상
@@ -341,26 +342,78 @@ preset을 공개하기 전에 core source-repair와 state-first callback 경로�
 단독 copy target이 아닙니다. 이 sample은 미래 engine API를 결정하기 위한 증거이며 mass conversion을 core picker library에
 포함하겠다는 약속이 아닙니다.
 
-### Date + Time dependent sample
+### DateTimePicker
 
-sample app에는 sample-local 다섯 column `DateTimePicker`도 있습니다. 지원되는 artifact API가 아닙니다. 여섯
-exact whole-minute candidate는 `2026-02-28 23:00`부터 `2026-03-01 01:30`까지 자정 경계를 가로지릅니다.
+연·월·일·시·분을 하나의 `LocalDateTime`으로 묶고 선택적 inclusive `minDateTime`/`maxDateTime` 경계를
+적용해야 할 때 `DateTimePicker`를 사용합니다.
 
-- year, month, day, hour, minute는 하나의 `LocalDateTime`에서 파생됩니다.
-- February를 March로 바꾸면 downstream day/hour/minute source가 함께 교체됩니다.
-- `2026-02-28 23:30`은 가장 가까운 `2026-03-01 00:00`으로 한 번의 state commit과 callback 안에서
-  보정됩니다.
-- programmatic selection과 restore는 user callback 없이 selectable candidate로 coerce합니다.
-- Android race test는 in-flight 상태이면서 새 source에도 남아 있는 minute target이 이후 programmatic
-  selection을 덮어쓰지 못함을 검증합니다.
+```kotlin
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import io.github.kezlab.compose.pickers.PickerDefaults
+import io.github.kezlab.compose.pickers.datetime.DateTimePicker
+import io.github.kezlab.compose.pickers.datetime.rememberDateTimePickerState
+import kotlinx.datetime.LocalDateTime
 
-core reference의
-[state와 exact-candidate 계약](sample/src/commonMain/kotlin/io/github/kezlab/compose/pickers/sample/ui/screen/datetime/DateTimePickerContract.kt),
-[picker composable](sample/src/commonMain/kotlin/io/github/kezlab/compose/pickers/sample/ui/screen/datetime/DateTimePicker.kt),
-저장소 전용 [sample screen](sample/src/commonMain/kotlin/io/github/kezlab/compose/pickers/sample/ui/screen/DateTimePickerSampleScreen.kt)을
-함께 참고하세요. 앞의 두 파일이 core reference이며 screen은 저장소 전용 presentation component에 의존하므로
-standalone copy target이 아닙니다. 이 bounded stress case는 미래 multi-column engine을 위한 repository evidence일 뿐 production
-date-time API, timezone model, first-use 결과 또는 market-demand proof가 아닙니다.
+@Composable
+fun BoundedDateTimePickerExample() {
+    val items = remember {
+        PickerDefaults.dateTimePickerItems(
+            yearItems = listOf(2026),
+            minuteItems = listOf(0, 30),
+            minDateTime = LocalDateTime(2026, 2, 28, 23, 0),
+            maxDateTime = LocalDateTime(2026, 3, 1, 1, 30)
+        )
+    }
+    val state = rememberDateTimePickerState(
+        items = items,
+        initialDateTime = LocalDateTime(2026, 2, 28, 23, 30)
+    )
+
+    DateTimePicker(
+        state = state,
+        items = items,
+        onSelectedDateTimeChange = { selectedDateTime ->
+            println("Selected date-time: $selectedDateTime")
+        }
+    )
+}
+```
+
+`DateTimePicker`는 의존 순서(`YEAR -> MONTH -> DAY -> HOUR -> MINUTE`)대로 하위 column을 보정한 뒤
+하나의 선택 가능한 `LocalDateTime`을 `state`에 commit합니다. 프로그래밍 방식의 `state.selectDateTime(...)`
+호출은 `onSelectedDateTimeChange`를 호출하지 않으며 진행 중인 child wheel 애니메이션을 취소합니다.
+전체 자정 경계 예제는 [sample screen](sample/src/commonMain/kotlin/io/github/kezlab/compose/pickers/sample/ui/screen/DateTimePickerSampleScreen.kt)을
+참고하세요.
+
+### DateTimePicker
+
+| 파라미터 | 설명 | 기본값 |
+| :--- | :--- | :--- |
+| `state` | 하나의 whole-minute `LocalDateTime`을 보유하는 saveable 상태 객체입니다. | `rememberDateTimePickerState()` |
+| `onSelectedDateTimeChange` | 변경한 column이 settle되고 dependent column이 보정된 뒤, commit된 선택 가능 `LocalDateTime`으로 한 번 호출됩니다. | `{}` |
+| `enabled` | 사용자 scroll, click, semantics 선택 action을 허용할지 여부입니다. | `true` |
+| `items` | 선택 가능한 연·월·일·시·분 목록과 선택적 inclusive `minDateTime`/`maxDateTime` 범위입니다. | `PickerDefaults.dateTimePickerItems()` |
+| `format` | 다섯 picker column의 화면 표시 텍스트와 선택적 접근성 값 설명입니다. | `PickerDefaults.dateTimePickerFormat()` |
+| `style` | 각 picker column의 시각/레이아웃 스타일입니다. | `PickerDefaults.style()` |
+| `selectionIndicator` | picker 전체에 그려지는 공유 selection band입니다. | `PickerDefaults.selectionIndicator(style)` |
+| `layout` | 다섯 column의 weight와 표시 순서입니다. 명시적 width가 필요한 column은 weight를 `null`로 설정하세요. | `PickerDefaults.dateTimePickerLayout()` |
+| `spacingBetweenPickers` | picker column 사이의 가로 간격입니다. | `0.dp` |
+| `semantics` | 다섯 picker column의 접근성 label과 custom action label입니다. | `PickerDefaults.dateTimePickerSemantics()` |
+
+**DateTimePickerState 속성:**
+
+- `selectedDateTime`: 선택된 whole-minute `LocalDateTime`입니다.
+- `selectedDate`: 선택된 `LocalDate`입니다.
+- `selectedTime`: 선택된 whole-minute `LocalTime`입니다.
+- `selectedYear`, `selectedMonth`, `selectedDay`, `selectedHour`, `selectedMinute`: 각 개별 선택 값입니다.
+- `maxDay`: 현재 선택된 연·월의 최대 유효 일수입니다.
+
+초기값이나 복원값을 첫 composition 전에 보정해야 한다면
+`rememberDateTimePickerState(items = items, initialDateTime = value)`를 사용하세요. 이미 선택 가능한 값은
+`state.selectDateTime(value)`로, custom item 목록과 `minDateTime`/`maxDateTime` 경계를 적용해야 하면
+`state.selectDateTime(value, items)`로 변경합니다. 유효하지 않거나, 중복되거나, 비어 있거나, constraint 안에
+가능한 조합이 없는 item source는 `IllegalArgumentException`을 발생시킵니다.
 
 ### DatePicker
 
@@ -611,7 +664,9 @@ fun BottomSheetPickerExample() {
 
 공개 state API는 해당 컴포넌트 패키지에 함께 둡니다. `TimePicker`, `TimePickerState`,
 `rememberTimePickerState`는 `io.github.kezlab.compose.pickers.time`에 있고, `DurationPicker`, `DurationPickerState`,
-`rememberDurationPickerState`는 `io.github.kezlab.compose.pickers.duration`에 있습니다. `DatePicker`, `DatePickerState`,
+`rememberDurationPickerState`는 `io.github.kezlab.compose.pickers.duration`에 있으며, `DateTimePicker`,
+`DateTimePickerState`, `rememberDateTimePickerState`는 `io.github.kezlab.compose.pickers.datetime`에
+있습니다. `DatePicker`, `DatePickerState`,
 `YearMonthPicker`, `YearMonthPickerState` 및 관련 `remember*State` 함수는
 `io.github.kezlab.compose.pickers.date`에 있습니다.
 
@@ -809,6 +864,7 @@ source로 state를 먼저 보정한 뒤 그 source를 picker에 게시하세요.
 | Generic `WheelPicker<T>` | 앱이 소유한 `selectedItem` 값을 갱신 |
 | `time.TimePickerState` | `selectTime(LocalTime(...))`, `selectTime(hour, minute)` 또는 대응되는 `items` overload |
 | `duration.DurationPickerState` | `selectDuration(Duration)`, `selectDuration(hours, minutes)` 또는 대응되는 `items` overload |
+| `datetime.DateTimePickerState` | `selectDateTime(LocalDateTime)`, `selectDateTime(year, month, day, hour, minute)` 또는 대응되는 `items` overload |
 | `date.DatePickerState` | `selectDate(LocalDate(...))`, `selectDate(year, month, day)` 또는 대응되는 `items` overload |
 | `date.DateRangePickerState` | `selectDateRange(DateRange(...))`, `selectDateRange(startDate, endDate)`, `selectDateRange(startYear, startMonth, startDay, endYear, endMonth, endDay)`, `selectStartDate(...)`, `selectEndDate(...)` 또는 대응되는 `items` overload |
 | `date.YearMonthPickerState` | `selectYearMonth(YearMonth(...))`, `selectYearMonth(year, month)`, `selectDate(LocalDate(...))`, 또는 대응되는 `items` overload |
@@ -961,6 +1017,35 @@ duration은 finite, non-negative, whole-minute 값이어야 합니다. custom ho
 hour도 사용할 수 있지만 minute item은 `0..59`여야 합니다. 유효하지 않거나, 중복되거나, 비어 있거나,
 constraint 안에 가능한 조합이 없는 item source는 `IllegalArgumentException`을 발생시킵니다. 거리가 같은
 보정 후보 중에는 더 작은 duration을 선택합니다.
+
+### DateTimePicker
+
+| 파라미터 | 설명 | 기본값 |
+| :--- | :--- | :--- |
+| `state` | 하나의 whole-minute `LocalDateTime`을 보유하는 saveable 상태 객체입니다. | `rememberDateTimePickerState()` |
+| `onSelectedDateTimeChange` | 변경한 column이 settle되고 dependent column이 보정된 뒤, commit된 선택 가능 `LocalDateTime`으로 한 번 호출됩니다. | `{}` |
+| `enabled` | 사용자 scroll, click, semantics 선택 action을 허용할지 여부입니다. | `true` |
+| `items` | 선택 가능한 연·월·일·시·분 목록과 선택적 inclusive `minDateTime`/`maxDateTime` 범위입니다. | `PickerDefaults.dateTimePickerItems()` |
+| `format` | 다섯 picker column의 화면 표시 텍스트와 선택적 접근성 값 설명입니다. | `PickerDefaults.dateTimePickerFormat()` |
+| `style` | 각 picker column의 시각/레이아웃 스타일입니다. | `PickerDefaults.style()` |
+| `selectionIndicator` | picker 전체에 그려지는 공유 selection band입니다. | `PickerDefaults.selectionIndicator(style)` |
+| `layout` | 다섯 column의 weight와 표시 순서입니다. 명시적 width가 필요한 column은 weight를 `null`로 설정하세요. | `PickerDefaults.dateTimePickerLayout()` |
+| `spacingBetweenPickers` | picker column 사이의 가로 간격입니다. | `0.dp` |
+| `semantics` | 다섯 picker column의 접근성 label과 custom action label입니다. | `PickerDefaults.dateTimePickerSemantics()` |
+
+**DateTimePickerState 속성:**
+
+- `selectedDateTime`: 선택된 whole-minute `LocalDateTime`입니다.
+- `selectedDate`: 선택된 `LocalDate`입니다.
+- `selectedTime`: 선택된 whole-minute `LocalTime`입니다.
+- `selectedYear`, `selectedMonth`, `selectedDay`, `selectedHour`, `selectedMinute`: 각 개별 선택 값입니다.
+- `maxDay`: 현재 선택된 연·월의 최대 유효 일수입니다.
+
+초기값이나 복원값을 첫 composition 전에 보정해야 한다면
+`rememberDateTimePickerState(items = items, initialDateTime = value)`를 사용하세요. 이미 선택 가능한 값은
+`state.selectDateTime(value)`로, custom item 목록과 `minDateTime`/`maxDateTime` 경계를 적용해야 하면
+`state.selectDateTime(value, items)`로 변경합니다. 유효하지 않거나, 중복되거나, 비어 있거나, constraint 안에
+가능한 조합이 없는 item source는 `IllegalArgumentException`을 발생시킵니다.
 
 ### DatePicker
 
