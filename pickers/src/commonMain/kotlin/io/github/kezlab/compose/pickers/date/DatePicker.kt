@@ -24,10 +24,13 @@ import io.github.kezlab.compose.pickers.PickerDefaults
 import io.github.kezlab.compose.pickers.PickerSelectionBand
 import io.github.kezlab.compose.pickers.PickerSelectionIndicator
 import io.github.kezlab.compose.pickers.PickerStyle
+import io.github.kezlab.compose.pickers.asCompositeColumnStyle
 import io.github.kezlab.compose.pickers.commitMultiWheelSelection
 import io.github.kezlab.compose.pickers.maxPickerItemHeight
 import io.github.kezlab.compose.pickers.pickerColumnModifier
 import io.github.kezlab.compose.pickers.rememberPickerItemHeight
+import io.github.kezlab.compose.pickers.selectionBandBackgroundColor
+import io.github.kezlab.compose.pickers.shouldUseSharedSelectionBackground
 import kotlinx.datetime.LocalDate
 
 /**
@@ -70,7 +73,10 @@ public fun DatePicker(
     spacingBetweenPickers: Dp = PickerDefaults.SpacingBetweenPickers,
     semantics: DatePickerSemantics = PickerDefaults.datePickerSemantics()
 ) {
-    val columnStyle = remember(style) { style.copy(isDividerVisible = false) }
+    val useSharedSelectionBackground = style.shouldUseSharedSelectionBackground(spacingBetweenPickers)
+    val columnStyle = remember(style, useSharedSelectionBackground) {
+        style.asCompositeColumnStyle(useSharedSelectionBackground)
+    }
 
     remember(items) {
         validateDatePickerItemConfiguration(items = items)
@@ -134,7 +140,12 @@ public fun DatePicker(
                 indicator = selectionIndicator,
                 itemHeight = maxPickerItemHeight(yearItemHeight, monthItemHeight, dayItemHeight),
                 enabled = enabled,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                backgroundColor = style.selectionBandBackgroundColor(
+                    enabled = enabled,
+                    useSharedSelectionBackground = useSharedSelectionBackground
+                ),
+                backgroundShape = style.selectedItemBackgroundShape
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),

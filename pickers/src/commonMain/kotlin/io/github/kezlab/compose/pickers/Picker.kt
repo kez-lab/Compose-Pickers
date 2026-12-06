@@ -61,6 +61,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.lerp
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -325,6 +327,7 @@ private fun <T : Any> PickerImpl(
     val dividerShape = style.dividerShape
     val dividerWidth = style.dividerWidth
     val isDividerVisible = style.isDividerVisible
+    val wheelCurvature = style.wheelCurvature
     val itemHeight = rememberPickerItemHeight(
         items = items,
         format = format,
@@ -561,6 +564,12 @@ private fun <T : Any> PickerImpl(
         return abs(itemDistance).toFloat()
     }
 
+    fun fallbackSignedWheelDistanceFor(index: Int): Float {
+        val centerIndex = listState.firstVisibleItemIndex + visibleItemsMiddle
+        val maxDistance = visibleItemsMiddle.coerceAtLeast(1).toFloat()
+        return ((index - centerIndex) / maxDistance).coerceIn(-1f, 1f)
+    }
+
     val semanticsActions = buildList {
         if (enabled && normalizedPreviousItemActionLabel != null && adjacentFirstVisibleItemIndex(offset = -1) != null) {
             add(
@@ -665,6 +674,26 @@ private fun <T : Any> PickerImpl(
                         }
                     }
 
+                    val signedWheelDistance by remember(listState, index, itemHeightPx, visibleItemsMiddle, wheelCurvature) {
+                        derivedStateOf {
+                            if (wheelCurvature == 0f) {
+                                0f
+                            } else {
+                                val currentItem =
+                                    listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == index }
+                                currentItem?.offset?.let { offset ->
+                                    if (itemHeightPx <= 0f) {
+                                        fallbackSignedWheelDistanceFor(index)
+                                    } else {
+                                        val maxOffset = itemHeightPx * visibleItemsMiddle.coerceAtLeast(1)
+                                        ((offset - itemHeightPx * visibleItemsMiddle) / maxOffset)
+                                            .coerceIn(-1f, 1f)
+                                    }
+                                } ?: fallbackSignedWheelDistanceFor(index)
+                            }
+                        }
+                    }
+
                     val itemText = item?.let(format.itemText) ?: ""
                     val itemDescription = item?.let { value ->
                         format.itemContentDescription?.invoke(value) ?: itemText
@@ -674,12 +703,22 @@ private fun <T : Any> PickerImpl(
                         stop = textColor,
                         fraction = fraction
                     )
+                    val itemFontWeight = if (selectedTextStyle.fontWeight != textStyle.fontWeight) {
+                        lerp(
+                            start = selectedTextStyle.fontWeight ?: FontWeight.Normal,
+                            stop = textStyle.fontWeight ?: FontWeight.Normal,
+                            fraction = fraction
+                        )
+                    } else {
+                        textStyle.fontWeight
+                    }
                     val itemTextStyle = textStyle.copy(
                         fontSize = lerp(
                             start = selectedTextStyle.fontSize,
                             stop = textStyle.fontSize,
                             fraction
                         ),
+                        fontWeight = itemFontWeight,
                         color = itemContentColor,
                     )
                     val itemIndex = if (isInfinity) {
@@ -687,11 +726,26 @@ private fun <T : Any> PickerImpl(
                     } else {
                         (index - visibleItemsMiddle).coerceAtLeast(0)
                     }
+                    val curvatureModifier = if (wheelCurvature > 0f) {
+                        val transform = wheelCurvatureTransform(
+                            signedDistance = signedWheelDistance,
+                            wheelCurvature = wheelCurvature
+                        )
+                        Modifier.graphicsLayer {
+                            rotationX = transform.rotationX
+                            scaleX = transform.scaleX
+                            scaleY = transform.scaleY
+                            cameraDistance = transform.cameraDistance
+                        }
+                    } else {
+                        Modifier
+                    }
 
                     Box(
                         modifier = Modifier
                             .height(itemHeight)
                             .fillMaxWidth()
+                            .then(curvatureModifier)
                             .semantics {
                                 if (item != null) {
                                     role = Role.Button
@@ -785,6 +839,41 @@ private fun BoxScope.PickerDivider(
             .height(thickness)
             .background(color = color, shape = shape)
             .align(alignment)
+    )
+}
+
+private const val WHEEL_CURVATURE_MAX_ROTATION_X_DEGREES = 45f
+private const val WHEEL_CURVATURE_MAX_SCALE_X_REDUCTION = 0.12f
+private const val WHEEL_CURVATURE_MAX_SCALE_Y_REDUCTION = 0.15f
+private const val WHEEL_CURVATURE_CAMERA_DISTANCE = 12f
+
+internal data class WheelCurvatureTransform(
+    val rotationX: Float,
+    val scaleX: Float,
+    val scaleY: Float,
+    val cameraDistance: Float
+)
+
+internal fun wheelCurvatureTransform(
+    signedDistance: Float,
+    wheelCurvature: Float
+): WheelCurvatureTransform {
+    val clampedCurvature = wheelCurvature.coerceIn(0f, 1f)
+    val clampedDistance = signedDistance.coerceIn(-1f, 1f)
+    if (clampedCurvature == 0f || clampedDistance == 0f) {
+        return WheelCurvatureTransform(
+            rotationX = 0f,
+            scaleX = 1f,
+            scaleY = 1f,
+            cameraDistance = WHEEL_CURVATURE_CAMERA_DISTANCE
+        )
+    }
+    val absDistance = abs(clampedDistance)
+    return WheelCurvatureTransform(
+        rotationX = -clampedDistance * clampedCurvature * WHEEL_CURVATURE_MAX_ROTATION_X_DEGREES,
+        scaleX = 1f - absDistance * clampedCurvature * WHEEL_CURVATURE_MAX_SCALE_X_REDUCTION,
+        scaleY = 1f - absDistance * clampedCurvature * WHEEL_CURVATURE_MAX_SCALE_Y_REDUCTION,
+        cameraDistance = WHEEL_CURVATURE_CAMERA_DISTANCE
     )
 }
 

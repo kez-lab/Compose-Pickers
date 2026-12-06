@@ -279,7 +279,10 @@ class PublicConfigValueSemanticsTest {
         assertEquals(style, style.copy())
         assertEquals(style.hashCode(), style.copy().hashCode())
         assertNotEquals(style, style.copy(visibleItemsCount = 5))
+        assertNotEquals(style, style.copy(wheelCurvature = 0.5f))
+        assertEquals(0f, style.wheelCurvature)
         assertTrue(style.toString().contains("PickerStyle("))
+        assertTrue(style.toString().contains("wheelCurvature=0.0"))
 
         val indicator = PickerSelectionIndicator(
             color = Color.Gray,

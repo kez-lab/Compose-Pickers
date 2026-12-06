@@ -21,6 +21,7 @@ import io.github.kezlab.compose.pickers.PickerDefaults
 import io.github.kezlab.compose.pickers.PickerSelectionBand
 import io.github.kezlab.compose.pickers.PickerSelectionIndicator
 import io.github.kezlab.compose.pickers.PickerStyle
+import io.github.kezlab.compose.pickers.asCompositeColumnStyle
 import io.github.kezlab.compose.pickers.YearMonthPickerColumn
 import io.github.kezlab.compose.pickers.YearMonthPickerFormat
 import io.github.kezlab.compose.pickers.YearMonthPickerItems
@@ -29,6 +30,8 @@ import io.github.kezlab.compose.pickers.YearMonthPickerSemantics
 import io.github.kezlab.compose.pickers.maxPickerItemHeight
 import io.github.kezlab.compose.pickers.pickerColumnModifier
 import io.github.kezlab.compose.pickers.rememberPickerItemHeight
+import io.github.kezlab.compose.pickers.selectionBandBackgroundColor
+import io.github.kezlab.compose.pickers.shouldUseSharedSelectionBackground
 import kotlinx.datetime.YearMonth
 
 /**
@@ -68,7 +71,10 @@ public fun YearMonthPicker(
     spacingBetweenPickers: Dp = PickerDefaults.SpacingBetweenPickers,
     semantics: YearMonthPickerSemantics = PickerDefaults.yearMonthPickerSemantics()
 ) {
-    val columnStyle = remember(style) { style.copy(isDividerVisible = false) }
+    val useSharedSelectionBackground = style.shouldUseSharedSelectionBackground(spacingBetweenPickers)
+    val columnStyle = remember(style, useSharedSelectionBackground) {
+        style.asCompositeColumnStyle(useSharedSelectionBackground)
+    }
 
     remember(items, state, state.selectedYear, state.selectedMonth) {
         validateYearMonthPickerItems(state = state, items = items)
@@ -121,7 +127,12 @@ public fun YearMonthPicker(
                 indicator = selectionIndicator,
                 itemHeight = maxPickerItemHeight(yearItemHeight, monthItemHeight),
                 enabled = enabled,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                backgroundColor = style.selectionBandBackgroundColor(
+                    enabled = enabled,
+                    useSharedSelectionBackground = useSharedSelectionBackground
+                ),
+                backgroundShape = style.selectedItemBackgroundShape
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),

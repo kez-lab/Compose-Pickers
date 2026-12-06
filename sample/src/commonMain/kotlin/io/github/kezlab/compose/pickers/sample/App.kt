@@ -17,6 +17,7 @@ import io.github.kezlab.compose.pickers.sample.ui.screen.DurationPickerSampleScr
 import io.github.kezlab.compose.pickers.sample.ui.screen.HomeScreen
 import io.github.kezlab.compose.pickers.sample.ui.screen.IntegratedPickerScreen
 import io.github.kezlab.compose.pickers.sample.ui.screen.QuantityUnitPickerSampleScreen
+import io.github.kezlab.compose.pickers.sample.ui.screen.StylePresetsSampleScreen
 import io.github.kezlab.compose.pickers.sample.ui.screen.TimePickerSampleScreen
 import io.github.kezlab.compose.pickers.sample.ui.screen.WheelPickerSampleScreen
 import io.github.kezlab.compose.pickers.sample.ui.screen.YearMonthPickerSampleScreen
@@ -89,6 +90,11 @@ fun App() {
             }
             composable(Screen.BottomSheet.route) {
                 BottomSheetSampleScreen(
+                    onBackPressed = { handleNavigateBack(navController) }
+                )
+            }
+            composable(Screen.StylePresets.route) {
+                StylePresetsSampleScreen(
                     onBackPressed = { handleNavigateBack(navController) }
                 )
             }

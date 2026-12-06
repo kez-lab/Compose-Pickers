@@ -24,6 +24,11 @@ This project tracks notable user-facing and maintainer-facing changes here. The 
 
 ### Added
 
+- Added built-in `PickerDefaults.cupertinoStyle(...)` and `PickerDefaults.material3Style(...)`
+  one-line style presets and optional `wheelCurvature: Float = 0f` (`0f..1f`) on `PickerStyle` /
+  `PickerDefaults.style(...)` for subtle 3D wheel perspective curvature. Contiguous composite
+  pickers (`spacingBetweenPickers == 0.dp`) now also render `selectedItemBackgroundColor` as a
+  single unified selection pill behind all columns.
 - Promoted the combined five-column `DateTimePicker` (`YEAR`, `MONTH`, `DAY`, `HOUR`, `MINUTE`) from
   `:sample` into `:pickers` as a first-class public API in `io.github.kezlab.compose.pickers.datetime`:
   `DateTimePicker`, saveable `DateTimePickerState`, `rememberDateTimePickerState(...)` overloads,

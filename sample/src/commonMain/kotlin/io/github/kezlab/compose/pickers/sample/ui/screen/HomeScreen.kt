@@ -150,6 +150,15 @@ internal fun HomeScreen(navController: NavController) {
             }
             item {
                 MenuListItem(
+                    title = "Style Presets",
+                    description = "Compare Default, Cupertino, and Material 3 styles",
+                    icon = FeatherIcons.Layers,
+                    modifier = Modifier.testTag("sample-menu-style-presets"),
+                    onClick = { navController.navigate(Screen.StylePresets.route) }
+                )
+            }
+            item {
+                MenuListItem(
                     title = "Background Style",
                     description = "Divider-free picker styling",
                     icon = FeatherIcons.Square,
