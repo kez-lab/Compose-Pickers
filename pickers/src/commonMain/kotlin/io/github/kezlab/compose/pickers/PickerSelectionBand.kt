@@ -83,10 +83,19 @@ internal fun PickerSelectionBand(
     }
 }
 
-internal fun PickerStyle.shouldUseSharedSelectionBackground(spacingBetweenPickers: Dp): Boolean =
-    spacingBetweenPickers == 0.dp &&
-        (colors.selectedItemBackgroundColor.hasVisibleFill() ||
-            colors.disabledSelectedItemBackgroundColor.hasVisibleFill())
+internal fun PickerStyle.shouldUseSharedSelectionBackground(
+    spacingBetweenPickers: Dp,
+    backgroundMode: PickerSelectionBackgroundMode = PickerSelectionBackgroundMode.AUTO
+): Boolean {
+    val hasVisibleBackground = colors.selectedItemBackgroundColor.hasVisibleFill() ||
+        colors.disabledSelectedItemBackgroundColor.hasVisibleFill()
+    if (!hasVisibleBackground) return false
+    return when (backgroundMode) {
+        PickerSelectionBackgroundMode.AUTO -> spacingBetweenPickers == 0.dp
+        PickerSelectionBackgroundMode.SHARED -> true
+        PickerSelectionBackgroundMode.PER_COLUMN -> false
+    }
+}
 
 internal fun PickerStyle.asCompositeColumnStyle(useSharedSelectionBackground: Boolean): PickerStyle =
     if (useSharedSelectionBackground) {

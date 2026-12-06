@@ -690,6 +690,39 @@ WheelPicker(
 `PickerStyle.wheelCurvature` 기본값은 `0f`(평면)이며 `0f..1f` 범위의 유한한 값이어야 합니다
 (범위를 벗어나면 `IllegalArgumentException`이 발생합니다).
 
+### 커스텀 나란히 휠 그룹과 항목 콘텐츠 주입
+
+여러 개의 독립 `WheelPicker`를 가로로 나란히 배치할 때(선택적으로 `:` 구분자나 단위 라벨 포함)
+`WheelPickerGroup`으로 감싸면 컬럼 경계의 모서리 끊김 없이 하나의 통합 선택 밴드를 공유합니다.
+
+```kotlin
+val style = PickerDefaults.cupertinoStyle()
+WheelPickerGroup(
+    style = style,
+    spacing = 8.dp
+) {
+    WheelPicker(
+        items = hours,
+        selectedItem = selectedHour,
+        onSelectedItemChange = { selectedHour = it },
+        modifier = Modifier.weight(1f)
+    )
+    Text(":", style = style.textStyles.selectedTextStyle)
+    WheelPicker(
+        items = minutes,
+        selectedItem = selectedMinute,
+        onSelectedItemChange = { selectedMinute = it },
+        modifier = Modifier.weight(1f)
+    )
+}
+```
+
+복합 피커(`DatePicker`, `TimePicker`, `YearMonthPicker`, `DurationPicker`, `DateTimePicker`, `DateRangePicker`)에서도 다음 디자인 주입을 지원합니다.
+
+- `spacingBetweenPickers > 0.dp`일 때도 통합 Pill 배경을 유지하려면
+  `selectionIndicator = PickerDefaults.selectionIndicator(style, backgroundMode = PickerSelectionBackgroundMode.SHARED)`를 전달할 수 있습니다(`PER_COLUMN`으로 컬럼별 분리 강제도 가능).
+- `itemContent: (@Composable (PickerItemScope<String>) -> Unit)?` 슬롯으로 모든 컬럼의 행 UI를 커스텀 컴포저블로 주입할 수 있습니다.
+
 ## API 레퍼런스
 
 공개 state API는 해당 컴포넌트 패키지에 함께 둡니다. `TimePicker`, `TimePickerState`,

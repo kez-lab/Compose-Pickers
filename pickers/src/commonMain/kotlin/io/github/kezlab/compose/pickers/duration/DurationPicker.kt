@@ -20,6 +20,7 @@ import io.github.kezlab.compose.pickers.DurationPickerLayout
 import io.github.kezlab.compose.pickers.DurationPickerSemantics
 import io.github.kezlab.compose.pickers.Picker
 import io.github.kezlab.compose.pickers.PickerDefaults
+import io.github.kezlab.compose.pickers.PickerItemScope
 import io.github.kezlab.compose.pickers.PickerSelectionBand
 import io.github.kezlab.compose.pickers.PickerSelectionIndicator
 import io.github.kezlab.compose.pickers.PickerStyle
@@ -27,6 +28,7 @@ import io.github.kezlab.compose.pickers.asCompositeColumnStyle
 import io.github.kezlab.compose.pickers.commitMultiWheelSelection
 import io.github.kezlab.compose.pickers.maxPickerItemHeight
 import io.github.kezlab.compose.pickers.pickerColumnModifier
+import io.github.kezlab.compose.pickers.rememberAdaptedPickerItemContent
 import io.github.kezlab.compose.pickers.rememberPickerItemHeight
 import io.github.kezlab.compose.pickers.selectionBandBackgroundColor
 import io.github.kezlab.compose.pickers.shouldUseSharedSelectionBackground
@@ -53,6 +55,8 @@ import kotlin.time.Duration
  * @param layout Column weights and visual order.
  * @param spacingBetweenPickers Horizontal spacing between child columns.
  * @param semantics Accessibility labels and action labels for both columns.
+ * @param itemContent Optional custom composable for rendering each formatted item text across
+ * both columns. Receives [PickerItemScope] with the formatted text and interpolated style.
  * @throws IllegalArgumentException if item sources are empty, duplicated, outside supported ranges,
  * have no scalar combination allowed by constraints, or do not contain the current selection.
  */
@@ -69,12 +73,17 @@ public fun DurationPicker(
     selectionIndicator: PickerSelectionIndicator = PickerDefaults.selectionIndicator(style),
     layout: DurationPickerLayout = PickerDefaults.durationPickerLayout(),
     spacingBetweenPickers: Dp = PickerDefaults.SpacingBetweenPickers,
-    semantics: DurationPickerSemantics = PickerDefaults.durationPickerSemantics()
+    semantics: DurationPickerSemantics = PickerDefaults.durationPickerSemantics(),
+    itemContent: (@Composable (PickerItemScope<String>) -> Unit)? = null
 ) {
-    val useSharedSelectionBackground = style.shouldUseSharedSelectionBackground(spacingBetweenPickers)
+    val useSharedSelectionBackground = style.shouldUseSharedSelectionBackground(
+        spacingBetweenPickers = spacingBetweenPickers,
+        backgroundMode = selectionIndicator.backgroundMode
+    )
     val columnStyle = remember(style, useSharedSelectionBackground) {
         style.asCompositeColumnStyle(useSharedSelectionBackground)
     }
+    val intItemContent = rememberAdaptedPickerItemContent<Int>(itemContent)
 
     remember(items) { items.requireValid() }
     remember(items, state, state.selectedDuration) {
@@ -160,7 +169,8 @@ public fun DurationPicker(
                                     format = format.hour,
                                     style = columnStyle,
                                     isInfinity = false,
-                                    semantics = semantics.hour
+                                    semantics = semantics.hour,
+                                    content = intItemContent
                                 )
 
                                 DurationPickerColumn.MINUTE -> Picker(
@@ -177,7 +187,8 @@ public fun DurationPicker(
                                     format = format.minute,
                                     style = columnStyle,
                                     isInfinity = false,
-                                    semantics = semantics.minute
+                                    semantics = semantics.minute,
+                                    content = intItemContent
                                 )
                             }
                         }

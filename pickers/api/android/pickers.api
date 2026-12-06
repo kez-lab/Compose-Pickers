@@ -353,9 +353,9 @@ public final class io/github/kezlab/compose/pickers/PickerDefaults {
 	public final fun itemFormat (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lio/github/kezlab/compose/pickers/PickerItemFormat;
 	public static synthetic fun itemFormat$default (Lio/github/kezlab/compose/pickers/PickerDefaults;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/PickerItemFormat;
 	public final fun material3Style (ILio/github/kezlab/compose/pickers/PickerColors;Lio/github/kezlab/compose/pickers/PickerTextStyles;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/ui/graphics/Brush;Landroidx/compose/ui/Alignment$Horizontal;ZZFLandroidx/compose/runtime/Composer;III)Lio/github/kezlab/compose/pickers/PickerStyle;
-	public final fun selectionIndicator-CeB25-k (JFLandroidx/compose/ui/graphics/Shape;FZJLandroidx/compose/runtime/Composer;II)Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;
-	public final fun selectionIndicator-Wu-s0uE (Lio/github/kezlab/compose/pickers/PickerStyle;JFLandroidx/compose/ui/graphics/Shape;FZJ)Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;
-	public static synthetic fun selectionIndicator-Wu-s0uE$default (Lio/github/kezlab/compose/pickers/PickerDefaults;Lio/github/kezlab/compose/pickers/PickerStyle;JFLandroidx/compose/ui/graphics/Shape;FZJILjava/lang/Object;)Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;
+	public final fun selectionIndicator-LgKQVk4 (Lio/github/kezlab/compose/pickers/PickerStyle;JFLandroidx/compose/ui/graphics/Shape;FZJLio/github/kezlab/compose/pickers/PickerSelectionBackgroundMode;)Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;
+	public static synthetic fun selectionIndicator-LgKQVk4$default (Lio/github/kezlab/compose/pickers/PickerDefaults;Lio/github/kezlab/compose/pickers/PickerStyle;JFLandroidx/compose/ui/graphics/Shape;FZJLio/github/kezlab/compose/pickers/PickerSelectionBackgroundMode;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;
+	public final fun selectionIndicator-zmp1jK4 (JFLandroidx/compose/ui/graphics/Shape;FZJLio/github/kezlab/compose/pickers/PickerSelectionBackgroundMode;Landroidx/compose/runtime/Composer;II)Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;
 	public final fun semantics (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/kezlab/compose/pickers/PickerSemantics;
 	public static synthetic fun semantics$default (Lio/github/kezlab/compose/pickers/PickerDefaults;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/PickerSemantics;
 	public final fun style-xKBSf-U (ILio/github/kezlab/compose/pickers/PickerColors;Lio/github/kezlab/compose/pickers/PickerTextStyles;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/ui/graphics/Brush;Landroidx/compose/ui/Alignment$Horizontal;FLandroidx/compose/ui/graphics/Shape;Lio/github/kezlab/compose/pickers/PickerDividerWidth;ZZFLandroidx/compose/runtime/Composer;III)Lio/github/kezlab/compose/pickers/PickerStyle;
@@ -444,13 +444,23 @@ public final class io/github/kezlab/compose/pickers/PickerKt {
 	public static final fun WheelPicker (Ljava/util/List;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;ZLio/github/kezlab/compose/pickers/PickerItemFormat;Lio/github/kezlab/compose/pickers/PickerStyle;Lio/github/kezlab/compose/pickers/PickerSemantics;ZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;III)V
 }
 
+public final class io/github/kezlab/compose/pickers/PickerSelectionBackgroundMode : java/lang/Enum {
+	public static final field AUTO Lio/github/kezlab/compose/pickers/PickerSelectionBackgroundMode;
+	public static final field PER_COLUMN Lio/github/kezlab/compose/pickers/PickerSelectionBackgroundMode;
+	public static final field SHARED Lio/github/kezlab/compose/pickers/PickerSelectionBackgroundMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/kezlab/compose/pickers/PickerSelectionBackgroundMode;
+	public static fun values ()[Lio/github/kezlab/compose/pickers/PickerSelectionBackgroundMode;
+}
+
 public final class io/github/kezlab/compose/pickers/PickerSelectionIndicator {
 	public static final field $stable I
-	public synthetic fun <init> (JFLandroidx/compose/ui/graphics/Shape;FZJILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (JFLandroidx/compose/ui/graphics/Shape;FZJLkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun copy-3xVzxCo (JFLandroidx/compose/ui/graphics/Shape;FZJ)Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;
-	public static synthetic fun copy-3xVzxCo$default (Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;JFLandroidx/compose/ui/graphics/Shape;FZJILjava/lang/Object;)Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;
+	public synthetic fun <init> (JFLandroidx/compose/ui/graphics/Shape;FZJLio/github/kezlab/compose/pickers/PickerSelectionBackgroundMode;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JFLandroidx/compose/ui/graphics/Shape;FZJLio/github/kezlab/compose/pickers/PickerSelectionBackgroundMode;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-ftcJFrU (JFLandroidx/compose/ui/graphics/Shape;FZJLio/github/kezlab/compose/pickers/PickerSelectionBackgroundMode;)Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;
+	public static synthetic fun copy-ftcJFrU$default (Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;JFLandroidx/compose/ui/graphics/Shape;FZJLio/github/kezlab/compose/pickers/PickerSelectionBackgroundMode;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBackgroundMode ()Lio/github/kezlab/compose/pickers/PickerSelectionBackgroundMode;
 	public final fun getColor-0d7_KjU ()J
 	public final fun getDisabledColor-0d7_KjU ()J
 	public final fun getHorizontalInset-D9Ej5fM ()F
@@ -603,6 +613,10 @@ public final class io/github/kezlab/compose/pickers/TimePickerSemantics {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class io/github/kezlab/compose/pickers/WheelPickerGroupKt {
+	public static final fun WheelPickerGroup-3GLzNTs (Landroidx/compose/ui/Modifier;ZLio/github/kezlab/compose/pickers/PickerStyle;Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;FFLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class io/github/kezlab/compose/pickers/YearMonthPickerColumn : java/lang/Enum {
 	public static final field MONTH Lio/github/kezlab/compose/pickers/YearMonthPickerColumn;
 	public static final field YEAR Lio/github/kezlab/compose/pickers/YearMonthPickerColumn;
@@ -687,12 +701,12 @@ public final class io/github/kezlab/compose/pickers/YearMonthPickerSemantics {
 public final class io/github/kezlab/compose/pickers/date/ComposableSingletons$DateRangePickerKt {
 	public static final field INSTANCE Lio/github/kezlab/compose/pickers/date/ComposableSingletons$DateRangePickerKt;
 	public fun <init> ()V
-	public final fun getLambda$1188260528$Compose_Pickers_pickers_release ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$236081161$Compose_Pickers_pickers_release ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-512409936$Compose_Pickers_pickers_release ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-763560567$Compose_Pickers_pickers_release ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class io/github/kezlab/compose/pickers/date/DatePickerKt {
-	public static final fun DatePicker-gKLzdoI (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Lio/github/kezlab/compose/pickers/date/DatePickerState;Lkotlin/jvm/functions/Function1;ZLio/github/kezlab/compose/pickers/DatePickerItems;Lio/github/kezlab/compose/pickers/DatePickerFormat;Lio/github/kezlab/compose/pickers/PickerStyle;Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;Lio/github/kezlab/compose/pickers/DatePickerLayout;FLio/github/kezlab/compose/pickers/DatePickerSemantics;Landroidx/compose/runtime/Composer;III)V
+	public static final fun DatePicker-ajgufuY (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Lio/github/kezlab/compose/pickers/date/DatePickerState;Lkotlin/jvm/functions/Function1;ZLio/github/kezlab/compose/pickers/DatePickerItems;Lio/github/kezlab/compose/pickers/DatePickerFormat;Lio/github/kezlab/compose/pickers/PickerStyle;Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;Lio/github/kezlab/compose/pickers/DatePickerLayout;FLio/github/kezlab/compose/pickers/DatePickerSemantics;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;III)V
 }
 
 public final class io/github/kezlab/compose/pickers/date/DatePickerState {
@@ -751,7 +765,7 @@ public final class io/github/kezlab/compose/pickers/date/DateRange$Companion {
 }
 
 public final class io/github/kezlab/compose/pickers/date/DateRangePickerKt {
-	public static final fun DateRangePicker-BDLfyrM (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Lio/github/kezlab/compose/pickers/date/DateRangePickerState;Lkotlin/jvm/functions/Function1;ZLio/github/kezlab/compose/pickers/DatePickerItems;Lio/github/kezlab/compose/pickers/DatePickerFormat;Lio/github/kezlab/compose/pickers/PickerStyle;Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;Lio/github/kezlab/compose/pickers/DatePickerLayout;FFLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lio/github/kezlab/compose/pickers/DateRangePickerSemantics;Landroidx/compose/runtime/Composer;III)V
+	public static final fun DateRangePicker-ulzLhN8 (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Lio/github/kezlab/compose/pickers/date/DateRangePickerState;Lkotlin/jvm/functions/Function1;ZLio/github/kezlab/compose/pickers/DatePickerItems;Lio/github/kezlab/compose/pickers/DatePickerFormat;Lio/github/kezlab/compose/pickers/PickerStyle;Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;Lio/github/kezlab/compose/pickers/DatePickerLayout;FFLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lio/github/kezlab/compose/pickers/DateRangePickerSemantics;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;III)V
 }
 
 public final class io/github/kezlab/compose/pickers/date/DateRangePickerState {
@@ -794,7 +808,7 @@ public final class io/github/kezlab/compose/pickers/date/DateRangePickerStateKt 
 }
 
 public final class io/github/kezlab/compose/pickers/date/YearMonthPickerKt {
-	public static final fun YearMonthPicker-gKLzdoI (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Lio/github/kezlab/compose/pickers/date/YearMonthPickerState;Lkotlin/jvm/functions/Function1;ZLio/github/kezlab/compose/pickers/YearMonthPickerItems;Lio/github/kezlab/compose/pickers/YearMonthPickerFormat;Lio/github/kezlab/compose/pickers/PickerStyle;Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;Lio/github/kezlab/compose/pickers/YearMonthPickerLayout;FLio/github/kezlab/compose/pickers/YearMonthPickerSemantics;Landroidx/compose/runtime/Composer;III)V
+	public static final fun YearMonthPicker-ajgufuY (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Lio/github/kezlab/compose/pickers/date/YearMonthPickerState;Lkotlin/jvm/functions/Function1;ZLio/github/kezlab/compose/pickers/YearMonthPickerItems;Lio/github/kezlab/compose/pickers/YearMonthPickerFormat;Lio/github/kezlab/compose/pickers/PickerStyle;Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;Lio/github/kezlab/compose/pickers/YearMonthPickerLayout;FLio/github/kezlab/compose/pickers/YearMonthPickerSemantics;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;III)V
 }
 
 public final class io/github/kezlab/compose/pickers/date/YearMonthPickerState {
@@ -829,7 +843,7 @@ public final class io/github/kezlab/compose/pickers/date/YearMonthPickerStateKt 
 }
 
 public final class io/github/kezlab/compose/pickers/datetime/DateTimePickerKt {
-	public static final fun DateTimePicker-gKLzdoI (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Lio/github/kezlab/compose/pickers/datetime/DateTimePickerState;Lkotlin/jvm/functions/Function1;ZLio/github/kezlab/compose/pickers/DateTimePickerItems;Lio/github/kezlab/compose/pickers/DateTimePickerFormat;Lio/github/kezlab/compose/pickers/PickerStyle;Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;Lio/github/kezlab/compose/pickers/DateTimePickerLayout;FLio/github/kezlab/compose/pickers/DateTimePickerSemantics;Landroidx/compose/runtime/Composer;III)V
+	public static final fun DateTimePicker-ajgufuY (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Lio/github/kezlab/compose/pickers/datetime/DateTimePickerState;Lkotlin/jvm/functions/Function1;ZLio/github/kezlab/compose/pickers/DateTimePickerItems;Lio/github/kezlab/compose/pickers/DateTimePickerFormat;Lio/github/kezlab/compose/pickers/PickerStyle;Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;Lio/github/kezlab/compose/pickers/DateTimePickerLayout;FLio/github/kezlab/compose/pickers/DateTimePickerSemantics;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;III)V
 }
 
 public final class io/github/kezlab/compose/pickers/datetime/DateTimePickerState {
@@ -864,7 +878,7 @@ public final class io/github/kezlab/compose/pickers/datetime/DateTimePickerState
 }
 
 public final class io/github/kezlab/compose/pickers/duration/DurationPickerKt {
-	public static final fun DurationPicker-gKLzdoI (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Lio/github/kezlab/compose/pickers/duration/DurationPickerState;Lkotlin/jvm/functions/Function1;ZLio/github/kezlab/compose/pickers/DurationPickerItems;Lio/github/kezlab/compose/pickers/DurationPickerFormat;Lio/github/kezlab/compose/pickers/PickerStyle;Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;Lio/github/kezlab/compose/pickers/DurationPickerLayout;FLio/github/kezlab/compose/pickers/DurationPickerSemantics;Landroidx/compose/runtime/Composer;III)V
+	public static final fun DurationPicker-ajgufuY (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Lio/github/kezlab/compose/pickers/duration/DurationPickerState;Lkotlin/jvm/functions/Function1;ZLio/github/kezlab/compose/pickers/DurationPickerItems;Lio/github/kezlab/compose/pickers/DurationPickerFormat;Lio/github/kezlab/compose/pickers/PickerStyle;Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;Lio/github/kezlab/compose/pickers/DurationPickerLayout;FLio/github/kezlab/compose/pickers/DurationPickerSemantics;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;III)V
 }
 
 public final class io/github/kezlab/compose/pickers/duration/DurationPickerState {
@@ -908,7 +922,7 @@ public final class io/github/kezlab/compose/pickers/time/TimePeriod : java/lang/
 }
 
 public final class io/github/kezlab/compose/pickers/time/TimePickerKt {
-	public static final fun TimePicker-gKLzdoI (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Lio/github/kezlab/compose/pickers/time/TimePickerState;Lkotlin/jvm/functions/Function1;ZLio/github/kezlab/compose/pickers/TimePickerItems;Lio/github/kezlab/compose/pickers/TimePickerFormat;Lio/github/kezlab/compose/pickers/PickerStyle;Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;Lio/github/kezlab/compose/pickers/TimePickerLayout;FLio/github/kezlab/compose/pickers/TimePickerSemantics;Landroidx/compose/runtime/Composer;III)V
+	public static final fun TimePicker-ajgufuY (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Lio/github/kezlab/compose/pickers/time/TimePickerState;Lkotlin/jvm/functions/Function1;ZLio/github/kezlab/compose/pickers/TimePickerItems;Lio/github/kezlab/compose/pickers/TimePickerFormat;Lio/github/kezlab/compose/pickers/PickerStyle;Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;Lio/github/kezlab/compose/pickers/TimePickerLayout;FLio/github/kezlab/compose/pickers/TimePickerSemantics;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;III)V
 }
 
 public final class io/github/kezlab/compose/pickers/time/TimePickerState {

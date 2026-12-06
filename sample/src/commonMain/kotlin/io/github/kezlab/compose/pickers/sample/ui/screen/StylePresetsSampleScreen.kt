@@ -30,6 +30,8 @@ import compose.icons.FeatherIcons
 import compose.icons.feathericons.Calendar
 import compose.icons.feathericons.Clock
 import io.github.kezlab.compose.pickers.PickerDefaults
+import io.github.kezlab.compose.pickers.WheelPicker
+import io.github.kezlab.compose.pickers.WheelPickerGroup
 import io.github.kezlab.compose.pickers.currentDateTime
 import io.github.kezlab.compose.pickers.date.DatePicker
 import io.github.kezlab.compose.pickers.date.rememberDatePickerState
@@ -61,6 +63,8 @@ internal fun StylePresetsSampleScreen(
         timeFormat = TimeFormat.HOUR_12
     )
     var selectedPreset by remember { mutableStateOf(SampleStylePreset.CUPERTINO) }
+    var customMinutes by remember { mutableStateOf(15) }
+    var customSeconds by remember { mutableStateOf(30) }
 
     val pickerStyle = when (selectedPreset) {
         SampleStylePreset.DEFAULT -> PickerDefaults.style()
@@ -170,6 +174,54 @@ internal fun StylePresetsSampleScreen(
                             periodItemText = { getTimePeriodContentDescription(it) }
                         )
                     )
+                }
+            }
+
+            SelectedValueCard(
+                icon = FeatherIcons.Clock,
+                label = "WheelPickerGroup (side-by-side)",
+                value = "${customMinutes.toString().padStart(2, '0')}:${customSeconds.toString().padStart(2, '0')}",
+                supportingText = "Shared selection band with separator"
+            )
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                elevation = CardDefaults.cardElevation(4.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            ) {
+                Column(
+                    modifier = Modifier.padding(20.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    WheelPickerGroup(
+                        style = pickerStyle,
+                        spacing = 8.dp
+                    ) {
+                        WheelPicker(
+                            items = (0..59).toList(),
+                            selectedItem = customMinutes,
+                            onSelectedItemChange = { customMinutes = it },
+                            modifier = Modifier.weight(1f),
+                            format = PickerDefaults.itemFormat(
+                                itemText = { it.toString().padStart(2, '0') }
+                            )
+                        )
+                        Text(
+                            text = ":",
+                            style = pickerStyle.textStyles.selectedTextStyle,
+                            color = pickerStyle.colors.selectedTextColor
+                        )
+                        WheelPicker(
+                            items = (0..59).toList(),
+                            selectedItem = customSeconds,
+                            onSelectedItemChange = { customSeconds = it },
+                            modifier = Modifier.weight(1f),
+                            format = PickerDefaults.itemFormat(
+                                itemText = { it.toString().padStart(2, '0') }
+                            )
+                        )
+                    }
                 }
             }
         }

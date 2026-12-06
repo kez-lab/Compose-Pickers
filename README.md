@@ -700,6 +700,42 @@ WheelPicker(
 `PickerStyle.wheelCurvature` defaults to `0f` (flat) and must be a finite value in `0f..1f`
 (throws `IllegalArgumentException` otherwise).
 
+### Custom Side-by-Side Wheels & Item Content Injection
+
+When placing multiple standalone `WheelPicker` columns side by side (optionally with separators
+such as `:` or unit labels), wrap them in `WheelPickerGroup` so they share one continuous
+selection band without rounded corner seams between columns:
+
+```kotlin
+val style = PickerDefaults.cupertinoStyle()
+WheelPickerGroup(
+    style = style,
+    spacing = 8.dp
+) {
+    WheelPicker(
+        items = hours,
+        selectedItem = selectedHour,
+        onSelectedItemChange = { selectedHour = it },
+        modifier = Modifier.weight(1f)
+    )
+    Text(":", style = style.textStyles.selectedTextStyle)
+    WheelPicker(
+        items = minutes,
+        selectedItem = selectedMinute,
+        onSelectedItemChange = { selectedMinute = it },
+        modifier = Modifier.weight(1f)
+    )
+}
+```
+
+For composite pickers (`DatePicker`, `TimePicker`, `YearMonthPicker`, `DurationPicker`,
+`DateTimePicker`, `DateRangePicker`), you can also:
+
+- Keep a single shared pill background even when `spacingBetweenPickers > 0.dp` by passing
+  `selectionIndicator = PickerDefaults.selectionIndicator(style, backgroundMode = PickerSelectionBackgroundMode.SHARED)`
+  (or force independent column pills with `PickerSelectionBackgroundMode.PER_COLUMN`).
+- Inject a custom row composable across all columns via `itemContent: (@Composable (PickerItemScope<String>) -> Unit)?`.
+
 ## API Reference
 
 Public state APIs live beside their components: `TimePicker`, `TimePickerState`, and

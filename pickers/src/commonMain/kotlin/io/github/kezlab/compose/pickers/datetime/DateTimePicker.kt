@@ -21,6 +21,7 @@ import io.github.kezlab.compose.pickers.DateTimePickerLayout
 import io.github.kezlab.compose.pickers.DateTimePickerSemantics
 import io.github.kezlab.compose.pickers.Picker
 import io.github.kezlab.compose.pickers.PickerDefaults
+import io.github.kezlab.compose.pickers.PickerItemScope
 import io.github.kezlab.compose.pickers.PickerSelectionBand
 import io.github.kezlab.compose.pickers.PickerSelectionIndicator
 import io.github.kezlab.compose.pickers.PickerStyle
@@ -28,6 +29,7 @@ import io.github.kezlab.compose.pickers.asCompositeColumnStyle
 import io.github.kezlab.compose.pickers.commitMultiWheelSelection
 import io.github.kezlab.compose.pickers.maxPickerItemHeight
 import io.github.kezlab.compose.pickers.pickerColumnModifier
+import io.github.kezlab.compose.pickers.rememberAdaptedPickerItemContent
 import io.github.kezlab.compose.pickers.rememberPickerItemHeight
 import io.github.kezlab.compose.pickers.selectionBandBackgroundColor
 import io.github.kezlab.compose.pickers.shouldUseSharedSelectionBackground
@@ -60,6 +62,8 @@ import kotlinx.datetime.LocalDateTime
  * @param layout Column layout weights and visual order for each column.
  * @param spacingBetweenPickers Horizontal spacing between child picker columns.
  * @param semantics Accessibility labels and custom action labels for each column.
+ * @param itemContent Optional custom composable for rendering each formatted item text across
+ * every column. Receives [PickerItemScope] with the formatted text and interpolated style.
  * @throws IllegalArgumentException if custom item lists are empty, contain duplicates, contain
  * values outside supported ranges, have no combination allowed by constraints, or omit the current
  * selection in [state].
@@ -77,12 +81,17 @@ public fun DateTimePicker(
     selectionIndicator: PickerSelectionIndicator = PickerDefaults.selectionIndicator(style),
     layout: DateTimePickerLayout = PickerDefaults.dateTimePickerLayout(),
     spacingBetweenPickers: Dp = PickerDefaults.SpacingBetweenPickers,
-    semantics: DateTimePickerSemantics = PickerDefaults.dateTimePickerSemantics()
+    semantics: DateTimePickerSemantics = PickerDefaults.dateTimePickerSemantics(),
+    itemContent: (@Composable (PickerItemScope<String>) -> Unit)? = null
 ) {
-    val useSharedSelectionBackground = style.shouldUseSharedSelectionBackground(spacingBetweenPickers)
+    val useSharedSelectionBackground = style.shouldUseSharedSelectionBackground(
+        spacingBetweenPickers = spacingBetweenPickers,
+        backgroundMode = selectionIndicator.backgroundMode
+    )
     val columnStyle = remember(style, useSharedSelectionBackground) {
         style.asCompositeColumnStyle(useSharedSelectionBackground)
     }
+    val intItemContent = rememberAdaptedPickerItemContent<Int>(itemContent)
 
     remember(items) { items.requireValid() }
     remember(items, state, state.selectedDateTime) {
@@ -213,7 +222,8 @@ public fun DateTimePicker(
                                     style = columnStyle,
                                     isInfinity = false,
                                     semantics = semantics.year,
-                                    format = format.year
+                                    format = format.year,
+                                    content = intItemContent
                                 )
 
                                 DateTimePickerColumn.MONTH -> Picker(
@@ -227,7 +237,8 @@ public fun DateTimePicker(
                                     style = columnStyle,
                                     isInfinity = false,
                                     semantics = semantics.month,
-                                    format = format.month
+                                    format = format.month,
+                                    content = intItemContent
                                 )
 
                                 DateTimePickerColumn.DAY -> Picker(
@@ -241,7 +252,8 @@ public fun DateTimePicker(
                                     style = columnStyle,
                                     isInfinity = false,
                                     semantics = semantics.day,
-                                    format = format.day
+                                    format = format.day,
+                                    content = intItemContent
                                 )
 
                                 DateTimePickerColumn.HOUR -> Picker(
@@ -255,7 +267,8 @@ public fun DateTimePicker(
                                     style = columnStyle,
                                     isInfinity = false,
                                     semantics = semantics.hour,
-                                    format = format.hour
+                                    format = format.hour,
+                                    content = intItemContent
                                 )
 
                                 DateTimePickerColumn.MINUTE -> Picker(
@@ -269,7 +282,8 @@ public fun DateTimePicker(
                                     style = columnStyle,
                                     isInfinity = false,
                                     semantics = semantics.minute,
-                                    format = format.minute
+                                    format = format.minute,
+                                    content = intItemContent
                                 )
                             }
                         }

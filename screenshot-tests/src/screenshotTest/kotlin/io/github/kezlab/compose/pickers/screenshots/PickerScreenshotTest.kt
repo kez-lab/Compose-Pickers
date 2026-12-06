@@ -4,15 +4,19 @@ import android.content.res.Configuration
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.tooling.preview.Preview
 import com.android.tools.screenshot.PreviewTest
 import io.github.kezlab.compose.pickers.PickerDefaults
+import io.github.kezlab.compose.pickers.WheelPicker
+import io.github.kezlab.compose.pickers.WheelPickerGroup
 import io.github.kezlab.compose.pickers.date.DatePicker
 import io.github.kezlab.compose.pickers.date.DateRangePicker
 import kotlinx.datetime.YearMonth
@@ -298,6 +302,45 @@ private fun DatePickerMaterial3DarkScreenshot() {
             style = PickerDefaults.material3Style(),
             modifier = Modifier.fillMaxWidth()
         )
+    }
+}
+
+@PreviewTest
+@Preview(
+    name = "wheel_picker_group_cupertino",
+    widthDp = PICKER_WIDTH_DP,
+    heightDp = PICKER_HEIGHT_DP
+)
+@Composable
+private fun WheelPickerGroupCupertinoScreenshot() {
+    PickerScreenshotTheme {
+        val style = PickerDefaults.cupertinoStyle()
+        WheelPickerGroup(
+            style = style,
+            spacing = 8.dp,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            WheelPicker(
+                items = (0..23).map { it.toString().padStart(2, '0') },
+                selectedItem = "09",
+                onSelectedItemChange = {},
+                modifier = Modifier.weight(1f),
+                isInfinity = false
+            )
+            BasicText(
+                text = ":",
+                style = style.textStyles.selectedTextStyle.copy(
+                    color = style.colors.selectedTextColor
+                )
+            )
+            WheelPicker(
+                items = (0..59).map { it.toString().padStart(2, '0') },
+                selectedItem = "30",
+                onSelectedItemChange = {},
+                modifier = Modifier.weight(1f),
+                isInfinity = false
+            )
+        }
     }
 }
 

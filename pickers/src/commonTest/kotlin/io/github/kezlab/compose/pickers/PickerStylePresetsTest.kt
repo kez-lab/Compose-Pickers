@@ -6,6 +6,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.test.Test
@@ -121,5 +124,109 @@ class PickerStylePresetsTest {
             Color.Transparent,
             tintedStyle.selectionBandBackgroundColor(enabled = true, useSharedSelectionBackground = false)
         )
+    }
+
+    @Test
+    fun sharedSelectionBackground_respectsExplicitBackgroundMode() {
+        val transparentStyle = testStyle(selectedItemBackgroundColor = Color.Transparent)
+        val tintedStyle = testStyle(selectedItemBackgroundColor = Color.LightGray)
+
+        assertFalse(
+            transparentStyle.shouldUseSharedSelectionBackground(
+                spacingBetweenPickers = 0.dp,
+                backgroundMode = PickerSelectionBackgroundMode.SHARED
+            )
+        )
+        assertTrue(
+            tintedStyle.shouldUseSharedSelectionBackground(
+                spacingBetweenPickers = 12.dp,
+                backgroundMode = PickerSelectionBackgroundMode.SHARED
+            )
+        )
+        assertFalse(
+            tintedStyle.shouldUseSharedSelectionBackground(
+                spacingBetweenPickers = 0.dp,
+                backgroundMode = PickerSelectionBackgroundMode.PER_COLUMN
+            )
+        )
+        assertTrue(
+            tintedStyle.shouldUseSharedSelectionBackground(
+                spacingBetweenPickers = 0.dp,
+                backgroundMode = PickerSelectionBackgroundMode.AUTO
+            )
+        )
+        assertFalse(
+            tintedStyle.shouldUseSharedSelectionBackground(
+                spacingBetweenPickers = 4.dp,
+                backgroundMode = PickerSelectionBackgroundMode.AUTO
+            )
+        )
+    }
+
+    @Test
+    fun interpolatePickerTextStyle_interpolatesFullStyleAndOverridesColor() {
+        val selectedStyle = TextStyle(
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 2.sp,
+            fontFamily = FontFamily.Monospace,
+            fontFeatureSettings = "tnum",
+            color = Color.Red
+        )
+        val unselectedStyle = TextStyle(
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Normal,
+            letterSpacing = 0.sp,
+            fontFamily = FontFamily.SansSerif,
+            fontFeatureSettings = "kern",
+            color = Color.Blue
+        )
+
+        val atCenter = interpolatePickerTextStyle(
+            selectedTextStyle = selectedStyle,
+            textStyle = unselectedStyle,
+            contentColor = Color.Black,
+            fraction = 0f
+        )
+        assertEquals(22.sp, atCenter.fontSize)
+        assertEquals(FontWeight.Bold, atCenter.fontWeight)
+        assertEquals(2.sp, atCenter.letterSpacing)
+        assertEquals(FontFamily.Monospace, atCenter.fontFamily)
+        assertEquals("tnum", atCenter.fontFeatureSettings)
+        assertEquals(Color.Black, atCenter.color)
+
+        val atMid = interpolatePickerTextStyle(
+            selectedTextStyle = selectedStyle,
+            textStyle = unselectedStyle,
+            contentColor = Color.DarkGray,
+            fraction = 0.5f
+        )
+        assertEquals(19.sp, atMid.fontSize)
+        assertEquals(1.sp, atMid.letterSpacing)
+        assertEquals(Color.DarkGray, atMid.color)
+
+        val atEdge = interpolatePickerTextStyle(
+            selectedTextStyle = selectedStyle,
+            textStyle = unselectedStyle,
+            contentColor = Color.Gray,
+            fraction = 1f
+        )
+        assertEquals(16.sp, atEdge.fontSize)
+        assertEquals(FontWeight.Normal, atEdge.fontWeight)
+        assertEquals(0.sp, atEdge.letterSpacing)
+        assertEquals(FontFamily.SansSerif, atEdge.fontFamily)
+        assertEquals("kern", atEdge.fontFeatureSettings)
+        assertEquals(Color.Gray, atEdge.color)
+    }
+
+    @Test
+    fun interpolatePickerTextStyle_handlesUnspecifiedUnitsSafely() {
+        val style = interpolatePickerTextStyle(
+            selectedTextStyle = TextStyle(fontSize = TextUnit.Unspecified, letterSpacing = TextUnit.Unspecified),
+            textStyle = TextStyle(fontSize = 16.sp, letterSpacing = 0.5.sp),
+            contentColor = Color.Black,
+            fraction = 0.5f
+        )
+        assertEquals(Color.Black, style.color)
     }
 }
