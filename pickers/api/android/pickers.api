@@ -307,7 +307,9 @@ public final class io/github/kezlab/compose/pickers/PickerDefaults {
 	public static final field NextItemActionLabel Ljava/lang/String;
 	public static final field PreviousItemActionLabel Ljava/lang/String;
 	public static final field VisibleItemsCount I
+	public static final field WheelCurvature F
 	public final fun colors-oq7We08 (JJJJJJJJLandroidx/compose/runtime/Composer;II)Lio/github/kezlab/compose/pickers/PickerColors;
+	public final fun cupertinoStyle (ILio/github/kezlab/compose/pickers/PickerColors;Lio/github/kezlab/compose/pickers/PickerTextStyles;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/ui/graphics/Brush;Landroidx/compose/ui/Alignment$Horizontal;ZZFLandroidx/compose/runtime/Composer;III)Lio/github/kezlab/compose/pickers/PickerStyle;
 	public final fun datePickerConstraints (Lkotlinx/datetime/LocalDate;Lkotlinx/datetime/LocalDate;)Lio/github/kezlab/compose/pickers/DatePickerConstraints;
 	public static synthetic fun datePickerConstraints$default (Lio/github/kezlab/compose/pickers/PickerDefaults;Lkotlinx/datetime/LocalDate;Lkotlinx/datetime/LocalDate;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/DatePickerConstraints;
 	public final fun datePickerFormat (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lio/github/kezlab/compose/pickers/DatePickerFormat;
@@ -350,12 +352,13 @@ public final class io/github/kezlab/compose/pickers/PickerDefaults {
 	public final fun getSpacingBetweenPickers-D9Ej5fM ()F
 	public final fun itemFormat (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lio/github/kezlab/compose/pickers/PickerItemFormat;
 	public static synthetic fun itemFormat$default (Lio/github/kezlab/compose/pickers/PickerDefaults;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/PickerItemFormat;
+	public final fun material3Style (ILio/github/kezlab/compose/pickers/PickerColors;Lio/github/kezlab/compose/pickers/PickerTextStyles;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/ui/graphics/Brush;Landroidx/compose/ui/Alignment$Horizontal;ZZFLandroidx/compose/runtime/Composer;III)Lio/github/kezlab/compose/pickers/PickerStyle;
 	public final fun selectionIndicator-CeB25-k (JFLandroidx/compose/ui/graphics/Shape;FZJLandroidx/compose/runtime/Composer;II)Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;
 	public final fun selectionIndicator-Wu-s0uE (Lio/github/kezlab/compose/pickers/PickerStyle;JFLandroidx/compose/ui/graphics/Shape;FZJ)Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;
 	public static synthetic fun selectionIndicator-Wu-s0uE$default (Lio/github/kezlab/compose/pickers/PickerDefaults;Lio/github/kezlab/compose/pickers/PickerStyle;JFLandroidx/compose/ui/graphics/Shape;FZJILjava/lang/Object;)Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;
 	public final fun semantics (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/kezlab/compose/pickers/PickerSemantics;
 	public static synthetic fun semantics$default (Lio/github/kezlab/compose/pickers/PickerDefaults;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/PickerSemantics;
-	public final fun style-k3FuEkE (ILio/github/kezlab/compose/pickers/PickerColors;Lio/github/kezlab/compose/pickers/PickerTextStyles;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/ui/graphics/Brush;Landroidx/compose/ui/Alignment$Horizontal;FLandroidx/compose/ui/graphics/Shape;Lio/github/kezlab/compose/pickers/PickerDividerWidth;ZZLandroidx/compose/runtime/Composer;III)Lio/github/kezlab/compose/pickers/PickerStyle;
+	public final fun style-xKBSf-U (ILio/github/kezlab/compose/pickers/PickerColors;Lio/github/kezlab/compose/pickers/PickerTextStyles;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/ui/graphics/Brush;Landroidx/compose/ui/Alignment$Horizontal;FLandroidx/compose/ui/graphics/Shape;Lio/github/kezlab/compose/pickers/PickerDividerWidth;ZZFLandroidx/compose/runtime/Composer;III)Lio/github/kezlab/compose/pickers/PickerStyle;
 	public final fun textStyles (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/runtime/Composer;II)Lio/github/kezlab/compose/pickers/PickerTextStyles;
 	public final fun timePickerConstraints (Lkotlinx/datetime/LocalTime;Lkotlinx/datetime/LocalTime;)Lio/github/kezlab/compose/pickers/TimePickerConstraints;
 	public static synthetic fun timePickerConstraints$default (Lio/github/kezlab/compose/pickers/PickerDefaults;Lkotlinx/datetime/LocalTime;Lkotlinx/datetime/LocalTime;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/TimePickerConstraints;
@@ -475,10 +478,10 @@ public final class io/github/kezlab/compose/pickers/PickerSemantics {
 
 public final class io/github/kezlab/compose/pickers/PickerStyle {
 	public static final field $stable I
-	public synthetic fun <init> (ILio/github/kezlab/compose/pickers/PickerColors;Lio/github/kezlab/compose/pickers/PickerTextStyles;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/ui/graphics/Brush;Landroidx/compose/ui/Alignment$Horizontal;FLandroidx/compose/ui/graphics/Shape;Lio/github/kezlab/compose/pickers/PickerDividerWidth;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (ILio/github/kezlab/compose/pickers/PickerColors;Lio/github/kezlab/compose/pickers/PickerTextStyles;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/ui/graphics/Brush;Landroidx/compose/ui/Alignment$Horizontal;FLandroidx/compose/ui/graphics/Shape;Lio/github/kezlab/compose/pickers/PickerDividerWidth;ZZLkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun copy-gMrHQkA (ILio/github/kezlab/compose/pickers/PickerColors;Lio/github/kezlab/compose/pickers/PickerTextStyles;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/ui/graphics/Brush;Landroidx/compose/ui/Alignment$Horizontal;FLandroidx/compose/ui/graphics/Shape;Lio/github/kezlab/compose/pickers/PickerDividerWidth;ZZ)Lio/github/kezlab/compose/pickers/PickerStyle;
-	public static synthetic fun copy-gMrHQkA$default (Lio/github/kezlab/compose/pickers/PickerStyle;ILio/github/kezlab/compose/pickers/PickerColors;Lio/github/kezlab/compose/pickers/PickerTextStyles;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/ui/graphics/Brush;Landroidx/compose/ui/Alignment$Horizontal;FLandroidx/compose/ui/graphics/Shape;Lio/github/kezlab/compose/pickers/PickerDividerWidth;ZZILjava/lang/Object;)Lio/github/kezlab/compose/pickers/PickerStyle;
+	public synthetic fun <init> (ILio/github/kezlab/compose/pickers/PickerColors;Lio/github/kezlab/compose/pickers/PickerTextStyles;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/ui/graphics/Brush;Landroidx/compose/ui/Alignment$Horizontal;FLandroidx/compose/ui/graphics/Shape;Lio/github/kezlab/compose/pickers/PickerDividerWidth;ZZFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (ILio/github/kezlab/compose/pickers/PickerColors;Lio/github/kezlab/compose/pickers/PickerTextStyles;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/ui/graphics/Brush;Landroidx/compose/ui/Alignment$Horizontal;FLandroidx/compose/ui/graphics/Shape;Lio/github/kezlab/compose/pickers/PickerDividerWidth;ZZFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-f8-ukHw (ILio/github/kezlab/compose/pickers/PickerColors;Lio/github/kezlab/compose/pickers/PickerTextStyles;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/ui/graphics/Brush;Landroidx/compose/ui/Alignment$Horizontal;FLandroidx/compose/ui/graphics/Shape;Lio/github/kezlab/compose/pickers/PickerDividerWidth;ZZF)Lio/github/kezlab/compose/pickers/PickerStyle;
+	public static synthetic fun copy-f8-ukHw$default (Lio/github/kezlab/compose/pickers/PickerStyle;ILio/github/kezlab/compose/pickers/PickerColors;Lio/github/kezlab/compose/pickers/PickerTextStyles;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/ui/graphics/Brush;Landroidx/compose/ui/Alignment$Horizontal;FLandroidx/compose/ui/graphics/Shape;Lio/github/kezlab/compose/pickers/PickerDividerWidth;ZZFILjava/lang/Object;)Lio/github/kezlab/compose/pickers/PickerStyle;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getColors ()Lio/github/kezlab/compose/pickers/PickerColors;
 	public final fun getDividerShape ()Landroidx/compose/ui/graphics/Shape;
@@ -491,6 +494,7 @@ public final class io/github/kezlab/compose/pickers/PickerStyle {
 	public final fun getSelectedItemBackgroundShape ()Landroidx/compose/ui/graphics/Shape;
 	public final fun getTextStyles ()Lio/github/kezlab/compose/pickers/PickerTextStyles;
 	public final fun getVisibleItemsCount ()I
+	public final fun getWheelCurvature ()F
 	public fun hashCode ()I
 	public final fun isDividerVisible ()Z
 	public fun toString ()Ljava/lang/String;

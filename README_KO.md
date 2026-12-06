@@ -660,6 +660,36 @@ fun BottomSheetPickerExample() {
 위 예제는 Android Activity 재생성에도 보존하기 쉽도록 primitive 값인 hour/minute를
 `rememberSaveable`로 저장하고, draft picker state를 만들기 전에 `LocalTime`을 다시 생성합니다.
 
+### 스타일 프리셋과 3D 휠 곡률
+
+`PickerDefaults`의 내장 프리셋으로 iOS/Cupertino 또는 Material 3 스타일을 한 줄로 적용하거나,
+원하는 `PickerStyle`에 3D 휠 원근 곡률(`wheelCurvature`, `0f..1f`)을 선택적으로 켤 수 있습니다.
+
+```kotlin
+// iOS/Cupertino 스타일: 둥근 선택 하이라이트 바, 5개 행 표시, 은은한 3D 휠 곡률
+DatePicker(
+    state = dateState,
+    style = PickerDefaults.cupertinoStyle()
+)
+
+// Material 3 토널 컨테이너 스타일: 호스트 MaterialTheme 색상/타이포그래피 자동 반영(라이트/다크)
+TimePicker(
+    state = timeState,
+    style = PickerDefaults.material3Style()
+)
+
+// 곡률 커스터마이징 또는 프리셋 파라미터 오버라이드(.copy(...) 포함)
+WheelPicker(
+    items = items,
+    selectedItem = selected,
+    onSelectedItemChange = { selected = it },
+    style = PickerDefaults.style(wheelCurvature = 0.4f)
+)
+```
+
+`PickerStyle.wheelCurvature` 기본값은 `0f`(평면)이며 `0f..1f` 범위의 유한한 값이어야 합니다
+(범위를 벗어나면 `IllegalArgumentException`이 발생합니다).
+
 ## API 레퍼런스
 
 공개 state API는 해당 컴포넌트 패키지에 함께 둡니다. `TimePicker`, `TimePickerState`,

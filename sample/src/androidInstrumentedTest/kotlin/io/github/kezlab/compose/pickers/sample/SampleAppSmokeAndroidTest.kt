@@ -349,6 +349,7 @@ private val sampleMenuTags = listOf(
     "sample-menu-date-picker",
     "sample-menu-date-range-picker",
     "sample-menu-bottom-sheet",
+    "sample-menu-style-presets",
     "sample-menu-background-style"
 )
 

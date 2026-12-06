@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
@@ -11,6 +12,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -115,6 +117,11 @@ public object PickerDefaults {
     public val SelectionIndicatorHorizontalInset: Dp = 0.dp
 
     /**
+     * Default wheel curvature factor (`0f` = flat, `1f` = maximum 3D perspective curvature).
+     */
+    public const val WheelCurvature: Float = 0f
+
+    /**
      * Creates a [PickerColors] with the provided colors.
      *
      * @param dividerColor The color of the dividers.
@@ -186,7 +193,11 @@ public object PickerDefaults {
      * @param isDividerVisible Whether selection dividers are visible.
      * @param hapticFeedbackEnabled Whether haptic tick feedback is performed when user interaction
      * moves the centered item to a different item.
+     * @param wheelCurvature Controls subtle 3D wheel perspective curvature in `0f..1f`. `0f`
+     * renders a flat wheel (default); higher values tilt and subtly scale non-centered rows as
+     * they recede along a vertical cylinder.
      * @return A [PickerStyle] instance with the specified styling.
+     * @throws IllegalArgumentException if [wheelCurvature] is not a finite value in `0f..1f`.
      */
     @Composable
     public fun style(
@@ -201,7 +212,8 @@ public object PickerDefaults {
         dividerShape: Shape = DividerShape,
         dividerWidth: PickerDividerWidth = DividerWidth,
         isDividerVisible: Boolean = true,
-        hapticFeedbackEnabled: Boolean = true
+        hapticFeedbackEnabled: Boolean = true,
+        wheelCurvature: Float = WheelCurvature
     ): PickerStyle = PickerStyle(
         visibleItemsCount = visibleItemsCount,
         colors = colors,
@@ -214,7 +226,122 @@ public object PickerDefaults {
         dividerShape = dividerShape,
         dividerWidth = dividerWidth,
         isDividerVisible = isDividerVisible,
-        hapticFeedbackEnabled = hapticFeedbackEnabled
+        hapticFeedbackEnabled = hapticFeedbackEnabled,
+        wheelCurvature = wheelCurvature
+    )
+
+    /**
+     * Creates an iOS/Cupertino-inspired [PickerStyle] preset with a subtle rounded selection
+     * highlight bar, dividerless presentation, crisp typography contrast, haptic detents, and
+     * gentle 3D wheel perspective curvature.
+     *
+     * Colors adapt automatically to the host [LocalContentColor], working in both light and dark
+     * themes across Android, iOS, Desktop, and Web.
+     *
+     * @param visibleItemsCount The number of items visible at once. Defaults to `5`.
+     * @param colors The colors used by the picker. Defaults to a translucent selection pill and
+     * high-contrast centered text.
+     * @param textStyles The text styles used by the picker.
+     * @param selectedItemBackgroundShape The shape of the centered selection pill.
+     * @param itemPadding The padding around each item.
+     * @param fadingEdgeGradient The gradient used for fading edges.
+     * @param horizontalAlignment The horizontal alignment of items.
+     * @param isDividerVisible Whether selection dividers are visible. Defaults to `false`.
+     * @param hapticFeedbackEnabled Whether haptic tick feedback is enabled. Defaults to `true`.
+     * @param wheelCurvature 3D wheel perspective curvature factor in `0f..1f`. Defaults to `0.5f`.
+     * @return A Cupertino-styled [PickerStyle] instance.
+     * @throws IllegalArgumentException if [wheelCurvature] is not a finite value in `0f..1f`.
+     */
+    @Composable
+    public fun cupertinoStyle(
+        visibleItemsCount: Int = 5,
+        colors: PickerColors = colors(
+            dividerColor = Color.Transparent,
+            selectedItemBackgroundColor = LocalContentColor.current.copy(alpha = 0.10f),
+            textColor = LocalContentColor.current.copy(alpha = 0.45f),
+            selectedTextColor = LocalContentColor.current
+        ),
+        textStyles: PickerTextStyles = textStyles(
+            textStyle = LocalTextStyle.current.copy(
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Normal
+            ),
+            selectedTextStyle = LocalTextStyle.current.copy(
+                fontSize = 21.sp,
+                fontWeight = FontWeight.Medium
+            )
+        ),
+        selectedItemBackgroundShape: Shape = RoundedCornerShape(10.dp),
+        itemPadding: PaddingValues = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+        fadingEdgeGradient: Brush = fadingEdgeGradient(),
+        horizontalAlignment: Alignment.Horizontal = Alignment.CenterHorizontally,
+        isDividerVisible: Boolean = false,
+        hapticFeedbackEnabled: Boolean = true,
+        wheelCurvature: Float = 0.5f
+    ): PickerStyle = style(
+        visibleItemsCount = visibleItemsCount,
+        colors = colors,
+        textStyles = textStyles,
+        selectedItemBackgroundShape = selectedItemBackgroundShape,
+        itemPadding = itemPadding,
+        fadingEdgeGradient = fadingEdgeGradient,
+        horizontalAlignment = horizontalAlignment,
+        isDividerVisible = isDividerVisible,
+        hapticFeedbackEnabled = hapticFeedbackEnabled,
+        wheelCurvature = wheelCurvature
+    )
+
+    /**
+     * Creates a Material 3 [PickerStyle] preset using the host [MaterialTheme.colorScheme] and
+     * [MaterialTheme.typography], with a tonal `primaryContainer` selection highlight and clean
+     * contrast in both light and dark themes.
+     *
+     * @param visibleItemsCount The number of items visible at once. Defaults to [VisibleItemsCount].
+     * @param colors The colors used by the picker. Defaults to `primaryContainer` selection
+     * highlight with `onPrimaryContainer` selected text and `onSurfaceVariant` unselected text.
+     * @param textStyles The text styles used by the picker. Defaults to `titleMedium` for
+     * unselected items and `titleLarge` for the selected item.
+     * @param selectedItemBackgroundShape The shape of the tonal selection container.
+     * @param itemPadding The padding around each item.
+     * @param fadingEdgeGradient The gradient used for fading edges.
+     * @param horizontalAlignment The horizontal alignment of items.
+     * @param isDividerVisible Whether selection dividers are visible. Defaults to `false`.
+     * @param hapticFeedbackEnabled Whether haptic tick feedback is enabled. Defaults to `true`.
+     * @param wheelCurvature 3D wheel perspective curvature factor in `0f..1f`. Defaults to `0f`.
+     * @return A Material 3 styled [PickerStyle] instance.
+     * @throws IllegalArgumentException if [wheelCurvature] is not a finite value in `0f..1f`.
+     */
+    @Composable
+    public fun material3Style(
+        visibleItemsCount: Int = VisibleItemsCount,
+        colors: PickerColors = colors(
+            dividerColor = MaterialTheme.colorScheme.outlineVariant,
+            selectedItemBackgroundColor = MaterialTheme.colorScheme.primaryContainer,
+            textColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            selectedTextColor = MaterialTheme.colorScheme.onPrimaryContainer
+        ),
+        textStyles: PickerTextStyles = textStyles(
+            textStyle = MaterialTheme.typography.titleMedium,
+            selectedTextStyle = MaterialTheme.typography.titleLarge
+        ),
+        selectedItemBackgroundShape: Shape = RoundedCornerShape(16.dp),
+        itemPadding: PaddingValues = PaddingValues(horizontal = 12.dp, vertical = 12.dp),
+        fadingEdgeGradient: Brush = fadingEdgeGradient(),
+        horizontalAlignment: Alignment.Horizontal = Alignment.CenterHorizontally,
+        isDividerVisible: Boolean = false,
+        hapticFeedbackEnabled: Boolean = true,
+        wheelCurvature: Float = WheelCurvature
+    ): PickerStyle = style(
+        visibleItemsCount = visibleItemsCount,
+        colors = colors,
+        textStyles = textStyles,
+        selectedItemBackgroundShape = selectedItemBackgroundShape,
+        itemPadding = itemPadding,
+        fadingEdgeGradient = fadingEdgeGradient,
+        horizontalAlignment = horizontalAlignment,
+        isDividerVisible = isDividerVisible,
+        hapticFeedbackEnabled = hapticFeedbackEnabled,
+        wheelCurvature = wheelCurvature
     )
 
     /**
@@ -1184,7 +1311,11 @@ public class PickerTextStyles(
  * @param isDividerVisible Whether selection dividers are visible.
  * @param hapticFeedbackEnabled Whether haptic tick feedback is performed when user interaction
  * moves the centered item to a different item.
+ * @param wheelCurvature Controls subtle 3D wheel perspective curvature in `0f..1f`. `0f` renders a
+ * flat wheel; higher values tilt and subtly scale non-centered items.
  * @see PickerDefaults.style
+ * @see PickerDefaults.cupertinoStyle
+ * @see PickerDefaults.material3Style
  */
 @Immutable
 public class PickerStyle(
@@ -1199,8 +1330,15 @@ public class PickerStyle(
     public val dividerShape: Shape,
     public val dividerWidth: PickerDividerWidth,
     public val isDividerVisible: Boolean,
-    public val hapticFeedbackEnabled: Boolean = true
+    public val hapticFeedbackEnabled: Boolean = true,
+    public val wheelCurvature: Float = PickerDefaults.WheelCurvature
 ) {
+    init {
+        require(wheelCurvature.isFinite() && wheelCurvature in 0f..1f) {
+            "PickerStyle.wheelCurvature must be a finite value in 0f..1f, but was $wheelCurvature."
+        }
+    }
+
     public fun copy(
         visibleItemsCount: Int = this.visibleItemsCount,
         colors: PickerColors = this.colors,
@@ -1213,7 +1351,8 @@ public class PickerStyle(
         dividerShape: Shape = this.dividerShape,
         dividerWidth: PickerDividerWidth = this.dividerWidth,
         isDividerVisible: Boolean = this.isDividerVisible,
-        hapticFeedbackEnabled: Boolean = this.hapticFeedbackEnabled
+        hapticFeedbackEnabled: Boolean = this.hapticFeedbackEnabled,
+        wheelCurvature: Float = this.wheelCurvature
     ): PickerStyle = PickerStyle(
         visibleItemsCount = visibleItemsCount,
         colors = colors,
@@ -1226,7 +1365,8 @@ public class PickerStyle(
         dividerShape = dividerShape,
         dividerWidth = dividerWidth,
         isDividerVisible = isDividerVisible,
-        hapticFeedbackEnabled = hapticFeedbackEnabled
+        hapticFeedbackEnabled = hapticFeedbackEnabled,
+        wheelCurvature = wheelCurvature
     )
 
     override fun equals(other: Any?): Boolean {
@@ -1243,7 +1383,8 @@ public class PickerStyle(
                 dividerShape == other.dividerShape &&
                 dividerWidth == other.dividerWidth &&
                 isDividerVisible == other.isDividerVisible &&
-                hapticFeedbackEnabled == other.hapticFeedbackEnabled
+                hapticFeedbackEnabled == other.hapticFeedbackEnabled &&
+                wheelCurvature == other.wheelCurvature
     }
 
     override fun hashCode(): Int {
@@ -1259,6 +1400,7 @@ public class PickerStyle(
         result = 31 * result + dividerWidth.hashCode()
         result = 31 * result + isDividerVisible.hashCode()
         result = 31 * result + hapticFeedbackEnabled.hashCode()
+        result = 31 * result + wheelCurvature.hashCode()
         return result
     }
 
@@ -1270,7 +1412,8 @@ public class PickerStyle(
                 "horizontalAlignment=$horizontalAlignment, dividerThickness=$dividerThickness, " +
                 "dividerShape=$dividerShape, dividerWidth=$dividerWidth, " +
                 "isDividerVisible=$isDividerVisible, " +
-                "hapticFeedbackEnabled=$hapticFeedbackEnabled)"
+                "hapticFeedbackEnabled=$hapticFeedbackEnabled, " +
+                "wheelCurvature=$wheelCurvature)"
 }
 
 /**

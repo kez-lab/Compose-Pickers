@@ -670,6 +670,36 @@ fun BottomSheetPickerExample() {
 The example stores hour and minute separately because primitive values work with `rememberSaveable`;
 `LocalTime` is recreated as a derived value before creating the draft picker state.
 
+### Style Presets & Wheel Curvature
+
+Use built-in presets on `PickerDefaults` for one-line iOS/Cupertino or Material 3 styling, or opt
+into subtle 3D wheel perspective curvature (`0f..1f`) on any `PickerStyle`:
+
+```kotlin
+// iOS/Cupertino feel: rounded selection pill, 5 visible rows, subtle 3D wheel curvature
+DatePicker(
+    state = dateState,
+    style = PickerDefaults.cupertinoStyle()
+)
+
+// Material 3 tonal container feel: follows MaterialTheme.colorScheme & typography (light/dark)
+TimePicker(
+    state = timeState,
+    style = PickerDefaults.material3Style()
+)
+
+// Customize curvature or override any preset parameter (or use .copy(...))
+WheelPicker(
+    items = items,
+    selectedItem = selected,
+    onSelectedItemChange = { selected = it },
+    style = PickerDefaults.style(wheelCurvature = 0.4f)
+)
+```
+
+`PickerStyle.wheelCurvature` defaults to `0f` (flat) and must be a finite value in `0f..1f`
+(throws `IllegalArgumentException` otherwise).
+
 ## API Reference
 
 Public state APIs live beside their components: `TimePicker`, `TimePickerState`, and

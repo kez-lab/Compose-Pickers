@@ -231,6 +231,76 @@ private fun DateRangePickerScreenshot() {
     }
 }
 
+@PreviewTest
+@Preview(
+    name = "date_picker_cupertino",
+    widthDp = PICKER_WIDTH_DP,
+    heightDp = PICKER_HEIGHT_DP
+)
+@Composable
+private fun DatePickerCupertinoScreenshot() {
+    PickerScreenshotTheme {
+        DatePicker(
+            state = rememberDatePickerState(initialDate = LEAP_DAY),
+            style = PickerDefaults.cupertinoStyle(),
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
+}
+
+@PreviewTest
+@Preview(
+    name = "date_picker_cupertino_dark",
+    widthDp = PICKER_WIDTH_DP,
+    heightDp = PICKER_HEIGHT_DP,
+    uiMode = Configuration.UI_MODE_NIGHT_YES
+)
+@Composable
+private fun DatePickerCupertinoDarkScreenshot() {
+    PickerScreenshotTheme {
+        DatePicker(
+            state = rememberDatePickerState(initialDate = LEAP_DAY),
+            style = PickerDefaults.cupertinoStyle(),
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
+}
+
+@PreviewTest
+@Preview(
+    name = "date_picker_material3",
+    widthDp = PICKER_WIDTH_DP,
+    heightDp = PICKER_HEIGHT_DP
+)
+@Composable
+private fun DatePickerMaterial3Screenshot() {
+    PickerScreenshotTheme {
+        DatePicker(
+            state = rememberDatePickerState(initialDate = LEAP_DAY),
+            style = PickerDefaults.material3Style(),
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
+}
+
+@PreviewTest
+@Preview(
+    name = "date_picker_material3_dark",
+    widthDp = PICKER_WIDTH_DP,
+    heightDp = PICKER_HEIGHT_DP,
+    uiMode = Configuration.UI_MODE_NIGHT_YES
+)
+@Composable
+private fun DatePickerMaterial3DarkScreenshot() {
+    PickerScreenshotTheme {
+        DatePicker(
+            state = rememberDatePickerState(initialDate = LEAP_DAY),
+            style = PickerDefaults.material3Style(),
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
+}
+
 @Composable
 private fun PickerScreenshotTheme(content: @Composable () -> Unit) {
     MaterialTheme(

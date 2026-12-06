@@ -12,5 +12,6 @@ sealed class Screen(val route: String) {
     object DatePicker : Screen("date_picker")
     object DateRangePicker : Screen("date_range_picker")
     object BottomSheet : Screen("bottom_sheet")
+    object StylePresets : Screen("style_presets")
     object BackgroundStyle : Screen("background_style")
 }
