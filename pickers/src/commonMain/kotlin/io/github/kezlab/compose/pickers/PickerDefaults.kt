@@ -877,20 +877,74 @@ public object PickerDefaults {
  * @see PickerDefaults.colors
  */
 @Immutable
-public data class PickerColors(
-    val dividerColor: Color,
-    val selectedItemBackgroundColor: Color,
-    val textColor: Color,
-    val selectedTextColor: Color,
-    val disabledDividerColor: Color = dividerColor.copy(alpha = dividerColor.alpha * DISABLED_CONTAINER_ALPHA),
-    val disabledSelectedItemBackgroundColor: Color = selectedItemBackgroundColor.copy(
+public class PickerColors(
+    public val dividerColor: Color,
+    public val selectedItemBackgroundColor: Color,
+    public val textColor: Color,
+    public val selectedTextColor: Color,
+    public val disabledDividerColor: Color = dividerColor.copy(alpha = dividerColor.alpha * DISABLED_CONTAINER_ALPHA),
+    public val disabledSelectedItemBackgroundColor: Color = selectedItemBackgroundColor.copy(
         alpha = selectedItemBackgroundColor.alpha * DISABLED_CONTAINER_ALPHA
     ),
-    val disabledTextColor: Color = textColor.copy(alpha = textColor.alpha * DISABLED_CONTENT_ALPHA),
-    val disabledSelectedTextColor: Color = selectedTextColor.copy(
+    public val disabledTextColor: Color = textColor.copy(alpha = textColor.alpha * DISABLED_CONTENT_ALPHA),
+    public val disabledSelectedTextColor: Color = selectedTextColor.copy(
         alpha = selectedTextColor.alpha * DISABLED_CONTENT_ALPHA
     )
-)
+) {
+    public fun copy(
+        dividerColor: Color = this.dividerColor,
+        selectedItemBackgroundColor: Color = this.selectedItemBackgroundColor,
+        textColor: Color = this.textColor,
+        selectedTextColor: Color = this.selectedTextColor,
+        disabledDividerColor: Color = this.disabledDividerColor,
+        disabledSelectedItemBackgroundColor: Color = this.disabledSelectedItemBackgroundColor,
+        disabledTextColor: Color = this.disabledTextColor,
+        disabledSelectedTextColor: Color = this.disabledSelectedTextColor
+    ): PickerColors = PickerColors(
+        dividerColor = dividerColor,
+        selectedItemBackgroundColor = selectedItemBackgroundColor,
+        textColor = textColor,
+        selectedTextColor = selectedTextColor,
+        disabledDividerColor = disabledDividerColor,
+        disabledSelectedItemBackgroundColor = disabledSelectedItemBackgroundColor,
+        disabledTextColor = disabledTextColor,
+        disabledSelectedTextColor = disabledSelectedTextColor
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is PickerColors) return false
+        return dividerColor == other.dividerColor &&
+                selectedItemBackgroundColor == other.selectedItemBackgroundColor &&
+                textColor == other.textColor &&
+                selectedTextColor == other.selectedTextColor &&
+                disabledDividerColor == other.disabledDividerColor &&
+                disabledSelectedItemBackgroundColor == other.disabledSelectedItemBackgroundColor &&
+                disabledTextColor == other.disabledTextColor &&
+                disabledSelectedTextColor == other.disabledSelectedTextColor
+    }
+
+    override fun hashCode(): Int {
+        var result = dividerColor.hashCode()
+        result = 31 * result + selectedItemBackgroundColor.hashCode()
+        result = 31 * result + textColor.hashCode()
+        result = 31 * result + selectedTextColor.hashCode()
+        result = 31 * result + disabledDividerColor.hashCode()
+        result = 31 * result + disabledSelectedItemBackgroundColor.hashCode()
+        result = 31 * result + disabledTextColor.hashCode()
+        result = 31 * result + disabledSelectedTextColor.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "PickerColors(dividerColor=$dividerColor, " +
+                "selectedItemBackgroundColor=$selectedItemBackgroundColor, " +
+                "textColor=$textColor, selectedTextColor=$selectedTextColor, " +
+                "disabledDividerColor=$disabledDividerColor, " +
+                "disabledSelectedItemBackgroundColor=$disabledSelectedItemBackgroundColor, " +
+                "disabledTextColor=$disabledTextColor, " +
+                "disabledSelectedTextColor=$disabledSelectedTextColor)"
+}
 
 /**
  * Represents the text styles used by [Picker] and related components.
@@ -900,10 +954,34 @@ public data class PickerColors(
  * @see PickerDefaults.textStyles
  */
 @Immutable
-public data class PickerTextStyles(
-    val textStyle: TextStyle,
-    val selectedTextStyle: TextStyle
-)
+public class PickerTextStyles(
+    public val textStyle: TextStyle,
+    public val selectedTextStyle: TextStyle
+) {
+    public fun copy(
+        textStyle: TextStyle = this.textStyle,
+        selectedTextStyle: TextStyle = this.selectedTextStyle
+    ): PickerTextStyles = PickerTextStyles(
+        textStyle = textStyle,
+        selectedTextStyle = selectedTextStyle
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is PickerTextStyles) return false
+        return textStyle == other.textStyle &&
+                selectedTextStyle == other.selectedTextStyle
+    }
+
+    override fun hashCode(): Int {
+        var result = textStyle.hashCode()
+        result = 31 * result + selectedTextStyle.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "PickerTextStyles(textStyle=$textStyle, selectedTextStyle=$selectedTextStyle)"
+}
 
 /**
  * Represents visual and layout styling shared by [Picker] and related components.
@@ -922,19 +1000,85 @@ public data class PickerTextStyles(
  * @see PickerDefaults.style
  */
 @Immutable
-public data class PickerStyle(
-    val visibleItemsCount: Int,
-    val colors: PickerColors,
-    val textStyles: PickerTextStyles,
-    val selectedItemBackgroundShape: Shape,
-    val itemPadding: PaddingValues,
-    val fadingEdgeGradient: Brush,
-    val horizontalAlignment: Alignment.Horizontal,
-    val dividerThickness: Dp,
-    val dividerShape: Shape,
-    val dividerWidth: PickerDividerWidth,
-    val isDividerVisible: Boolean
-)
+public class PickerStyle(
+    public val visibleItemsCount: Int,
+    public val colors: PickerColors,
+    public val textStyles: PickerTextStyles,
+    public val selectedItemBackgroundShape: Shape,
+    public val itemPadding: PaddingValues,
+    public val fadingEdgeGradient: Brush,
+    public val horizontalAlignment: Alignment.Horizontal,
+    public val dividerThickness: Dp,
+    public val dividerShape: Shape,
+    public val dividerWidth: PickerDividerWidth,
+    public val isDividerVisible: Boolean
+) {
+    public fun copy(
+        visibleItemsCount: Int = this.visibleItemsCount,
+        colors: PickerColors = this.colors,
+        textStyles: PickerTextStyles = this.textStyles,
+        selectedItemBackgroundShape: Shape = this.selectedItemBackgroundShape,
+        itemPadding: PaddingValues = this.itemPadding,
+        fadingEdgeGradient: Brush = this.fadingEdgeGradient,
+        horizontalAlignment: Alignment.Horizontal = this.horizontalAlignment,
+        dividerThickness: Dp = this.dividerThickness,
+        dividerShape: Shape = this.dividerShape,
+        dividerWidth: PickerDividerWidth = this.dividerWidth,
+        isDividerVisible: Boolean = this.isDividerVisible
+    ): PickerStyle = PickerStyle(
+        visibleItemsCount = visibleItemsCount,
+        colors = colors,
+        textStyles = textStyles,
+        selectedItemBackgroundShape = selectedItemBackgroundShape,
+        itemPadding = itemPadding,
+        fadingEdgeGradient = fadingEdgeGradient,
+        horizontalAlignment = horizontalAlignment,
+        dividerThickness = dividerThickness,
+        dividerShape = dividerShape,
+        dividerWidth = dividerWidth,
+        isDividerVisible = isDividerVisible
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is PickerStyle) return false
+        return visibleItemsCount == other.visibleItemsCount &&
+                colors == other.colors &&
+                textStyles == other.textStyles &&
+                selectedItemBackgroundShape == other.selectedItemBackgroundShape &&
+                itemPadding == other.itemPadding &&
+                fadingEdgeGradient == other.fadingEdgeGradient &&
+                horizontalAlignment == other.horizontalAlignment &&
+                dividerThickness == other.dividerThickness &&
+                dividerShape == other.dividerShape &&
+                dividerWidth == other.dividerWidth &&
+                isDividerVisible == other.isDividerVisible
+    }
+
+    override fun hashCode(): Int {
+        var result = visibleItemsCount
+        result = 31 * result + colors.hashCode()
+        result = 31 * result + textStyles.hashCode()
+        result = 31 * result + selectedItemBackgroundShape.hashCode()
+        result = 31 * result + itemPadding.hashCode()
+        result = 31 * result + fadingEdgeGradient.hashCode()
+        result = 31 * result + horizontalAlignment.hashCode()
+        result = 31 * result + dividerThickness.hashCode()
+        result = 31 * result + dividerShape.hashCode()
+        result = 31 * result + dividerWidth.hashCode()
+        result = 31 * result + isDividerVisible.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "PickerStyle(visibleItemsCount=$visibleItemsCount, colors=$colors, " +
+                "textStyles=$textStyles, " +
+                "selectedItemBackgroundShape=$selectedItemBackgroundShape, " +
+                "itemPadding=$itemPadding, fadingEdgeGradient=$fadingEdgeGradient, " +
+                "horizontalAlignment=$horizontalAlignment, dividerThickness=$dividerThickness, " +
+                "dividerShape=$dividerShape, dividerWidth=$dividerWidth, " +
+                "isDividerVisible=$isDividerVisible)"
+}
 
 /**
  * Describes how wide the selection dividers of a [Picker] should be rendered.
@@ -954,12 +1098,24 @@ public sealed interface PickerDividerWidth {
      * @param fraction The portion of the column width to occupy, in `0f..1f`.
      */
     @Immutable
-    public data class Fraction(val fraction: Float) : PickerDividerWidth {
+    public class Fraction(public val fraction: Float) : PickerDividerWidth {
         init {
             require(fraction in 0f..1f) {
                 "PickerDividerWidth.Fraction.fraction must be in 0f..1f, but was $fraction."
             }
         }
+
+        public fun copy(fraction: Float = this.fraction): Fraction = Fraction(fraction = fraction)
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) return true
+            if (other !is Fraction) return false
+            return fraction == other.fraction
+        }
+
+        override fun hashCode(): Int = fraction.hashCode()
+
+        override fun toString(): String = "Fraction(fraction=$fraction)"
     }
 
     /**
@@ -968,10 +1124,22 @@ public sealed interface PickerDividerWidth {
      * @param width The absolute divider width. Must be finite and non-negative.
      */
     @Immutable
-    public data class Fixed(val width: Dp) : PickerDividerWidth {
+    public class Fixed(public val width: Dp) : PickerDividerWidth {
         init {
             width.requireFiniteNonNegative(name = "PickerDividerWidth.Fixed.width")
         }
+
+        public fun copy(width: Dp = this.width): Fixed = Fixed(width = width)
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) return true
+            if (other !is Fixed) return false
+            return width == other.width
+        }
+
+        override fun hashCode(): Int = width.hashCode()
+
+        override fun toString(): String = "Fixed(width=$width)"
     }
 }
 
@@ -991,18 +1159,60 @@ public sealed interface PickerDividerWidth {
  * @see PickerDefaults.selectionIndicator
  */
 @Immutable
-public data class PickerSelectionIndicator(
-    val color: Color,
-    val thickness: Dp,
-    val shape: Shape,
-    val horizontalInset: Dp,
-    val isVisible: Boolean,
-    val disabledColor: Color = color.copy(alpha = color.alpha * DISABLED_CONTAINER_ALPHA)
+public class PickerSelectionIndicator(
+    public val color: Color,
+    public val thickness: Dp,
+    public val shape: Shape,
+    public val horizontalInset: Dp,
+    public val isVisible: Boolean,
+    public val disabledColor: Color = color.copy(alpha = color.alpha * DISABLED_CONTAINER_ALPHA)
 ) {
     init {
         thickness.requireFiniteNonNegative(name = "PickerSelectionIndicator.thickness")
         horizontalInset.requireFiniteNonNegative(name = "PickerSelectionIndicator.horizontalInset")
     }
+
+    public fun copy(
+        color: Color = this.color,
+        thickness: Dp = this.thickness,
+        shape: Shape = this.shape,
+        horizontalInset: Dp = this.horizontalInset,
+        isVisible: Boolean = this.isVisible,
+        disabledColor: Color = this.disabledColor
+    ): PickerSelectionIndicator = PickerSelectionIndicator(
+        color = color,
+        thickness = thickness,
+        shape = shape,
+        horizontalInset = horizontalInset,
+        isVisible = isVisible,
+        disabledColor = disabledColor
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is PickerSelectionIndicator) return false
+        return color == other.color &&
+                thickness == other.thickness &&
+                shape == other.shape &&
+                horizontalInset == other.horizontalInset &&
+                isVisible == other.isVisible &&
+                disabledColor == other.disabledColor
+    }
+
+    override fun hashCode(): Int {
+        var result = color.hashCode()
+        result = 31 * result + thickness.hashCode()
+        result = 31 * result + shape.hashCode()
+        result = 31 * result + horizontalInset.hashCode()
+        result = 31 * result + isVisible.hashCode()
+        result = 31 * result + disabledColor.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "PickerSelectionIndicator(color=$color, thickness=$thickness, shape=$shape, " +
+                "horizontalInset=$horizontalInset, isVisible=$isVisible, " +
+                "disabledColor=$disabledColor)"
 }
 
 private fun Dp.requireFiniteNonNegative(name: String) {
@@ -1080,11 +1290,11 @@ public enum class YearMonthPickerColumn {
  * @see PickerDefaults.timePickerLayout
  */
 @Immutable
-public data class TimePickerLayout(
-    val periodWeight: Float?,
-    val hourWeight: Float?,
-    val minuteWeight: Float?,
-    val columnOrder: ImmutableList<TimePickerColumn> = persistentListOf(
+public class TimePickerLayout(
+    public val periodWeight: Float?,
+    public val hourWeight: Float?,
+    public val minuteWeight: Float?,
+    public val columnOrder: ImmutableList<TimePickerColumn> = persistentListOf(
         TimePickerColumn.PERIOD,
         TimePickerColumn.HOUR,
         TimePickerColumn.MINUTE
@@ -1100,6 +1310,39 @@ public data class TimePickerLayout(
             expectedColumns = TimePickerColumn.entries
         )
     }
+
+    public fun copy(
+        periodWeight: Float? = this.periodWeight,
+        hourWeight: Float? = this.hourWeight,
+        minuteWeight: Float? = this.minuteWeight,
+        columnOrder: ImmutableList<TimePickerColumn> = this.columnOrder
+    ): TimePickerLayout = TimePickerLayout(
+        periodWeight = periodWeight,
+        hourWeight = hourWeight,
+        minuteWeight = minuteWeight,
+        columnOrder = columnOrder
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is TimePickerLayout) return false
+        return periodWeight == other.periodWeight &&
+                hourWeight == other.hourWeight &&
+                minuteWeight == other.minuteWeight &&
+                columnOrder == other.columnOrder
+    }
+
+    override fun hashCode(): Int {
+        var result = periodWeight?.hashCode() ?: 0
+        result = 31 * result + (hourWeight?.hashCode() ?: 0)
+        result = 31 * result + (minuteWeight?.hashCode() ?: 0)
+        result = 31 * result + columnOrder.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "TimePickerLayout(periodWeight=$periodWeight, hourWeight=$hourWeight, " +
+                "minuteWeight=$minuteWeight, columnOrder=$columnOrder)"
 }
 
 /**
@@ -1115,11 +1358,11 @@ public data class TimePickerLayout(
  * @see PickerDefaults.datePickerLayout
  */
 @Immutable
-public data class DatePickerLayout(
-    val yearWeight: Float?,
-    val monthWeight: Float?,
-    val dayWeight: Float?,
-    val columnOrder: ImmutableList<DatePickerColumn> = persistentListOf(
+public class DatePickerLayout(
+    public val yearWeight: Float?,
+    public val monthWeight: Float?,
+    public val dayWeight: Float?,
+    public val columnOrder: ImmutableList<DatePickerColumn> = persistentListOf(
         DatePickerColumn.YEAR,
         DatePickerColumn.MONTH,
         DatePickerColumn.DAY
@@ -1135,6 +1378,39 @@ public data class DatePickerLayout(
             expectedColumns = DatePickerColumn.entries
         )
     }
+
+    public fun copy(
+        yearWeight: Float? = this.yearWeight,
+        monthWeight: Float? = this.monthWeight,
+        dayWeight: Float? = this.dayWeight,
+        columnOrder: ImmutableList<DatePickerColumn> = this.columnOrder
+    ): DatePickerLayout = DatePickerLayout(
+        yearWeight = yearWeight,
+        monthWeight = monthWeight,
+        dayWeight = dayWeight,
+        columnOrder = columnOrder
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is DatePickerLayout) return false
+        return yearWeight == other.yearWeight &&
+                monthWeight == other.monthWeight &&
+                dayWeight == other.dayWeight &&
+                columnOrder == other.columnOrder
+    }
+
+    override fun hashCode(): Int {
+        var result = yearWeight?.hashCode() ?: 0
+        result = 31 * result + (monthWeight?.hashCode() ?: 0)
+        result = 31 * result + (dayWeight?.hashCode() ?: 0)
+        result = 31 * result + columnOrder.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "DatePickerLayout(yearWeight=$yearWeight, monthWeight=$monthWeight, " +
+                "dayWeight=$dayWeight, columnOrder=$columnOrder)"
 }
 
 /**
@@ -1149,10 +1425,10 @@ public data class DatePickerLayout(
  * @see PickerDefaults.yearMonthPickerLayout
  */
 @Immutable
-public data class YearMonthPickerLayout(
-    val yearWeight: Float?,
-    val monthWeight: Float?,
-    val columnOrder: ImmutableList<YearMonthPickerColumn> = persistentListOf(
+public class YearMonthPickerLayout(
+    public val yearWeight: Float?,
+    public val monthWeight: Float?,
+    public val columnOrder: ImmutableList<YearMonthPickerColumn> = persistentListOf(
         YearMonthPickerColumn.YEAR,
         YearMonthPickerColumn.MONTH
     )
@@ -1166,6 +1442,35 @@ public data class YearMonthPickerLayout(
             expectedColumns = YearMonthPickerColumn.entries
         )
     }
+
+    public fun copy(
+        yearWeight: Float? = this.yearWeight,
+        monthWeight: Float? = this.monthWeight,
+        columnOrder: ImmutableList<YearMonthPickerColumn> = this.columnOrder
+    ): YearMonthPickerLayout = YearMonthPickerLayout(
+        yearWeight = yearWeight,
+        monthWeight = monthWeight,
+        columnOrder = columnOrder
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is YearMonthPickerLayout) return false
+        return yearWeight == other.yearWeight &&
+                monthWeight == other.monthWeight &&
+                columnOrder == other.columnOrder
+    }
+
+    override fun hashCode(): Int {
+        var result = yearWeight?.hashCode() ?: 0
+        result = 31 * result + (monthWeight?.hashCode() ?: 0)
+        result = 31 * result + columnOrder.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "YearMonthPickerLayout(yearWeight=$yearWeight, monthWeight=$monthWeight, " +
+                "columnOrder=$columnOrder)"
 }
 
 private fun requirePickerWeight(name: String, weight: Float?) {

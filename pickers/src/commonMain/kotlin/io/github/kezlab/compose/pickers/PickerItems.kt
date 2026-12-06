@@ -1,5 +1,6 @@
 package io.github.kezlab.compose.pickers
 
+import androidx.compose.runtime.Immutable
 import io.github.kezlab.compose.pickers.date.DateRange
 import io.github.kezlab.compose.pickers.date.daysInMonth
 import io.github.kezlab.compose.pickers.time.TimeFormat
@@ -19,9 +20,10 @@ import kotlin.math.abs
  * @param minTime The earliest selectable time, inclusive. Pass null to omit the lower bound.
  * @param maxTime The latest selectable time, inclusive. Pass null to omit the upper bound.
  */
-public data class TimePickerConstraints(
-    val minTime: LocalTime? = null,
-    val maxTime: LocalTime? = null
+@Immutable
+public class TimePickerConstraints(
+    public val minTime: LocalTime? = null,
+    public val maxTime: LocalTime? = null
 ) {
     init {
         if (minTime != null && maxTime != null) {
@@ -39,6 +41,30 @@ public data class TimePickerConstraints(
     public fun contains(time: LocalTime): Boolean =
         (minTime == null || time >= minTime) &&
                 (maxTime == null || time <= maxTime)
+
+    public fun copy(
+        minTime: LocalTime? = this.minTime,
+        maxTime: LocalTime? = this.maxTime
+    ): TimePickerConstraints = TimePickerConstraints(
+        minTime = minTime,
+        maxTime = maxTime
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is TimePickerConstraints) return false
+        return minTime == other.minTime &&
+                maxTime == other.maxTime
+    }
+
+    override fun hashCode(): Int {
+        var result = minTime?.hashCode() ?: 0
+        result = 31 * result + (maxTime?.hashCode() ?: 0)
+        return result
+    }
+
+    override fun toString(): String =
+        "TimePickerConstraints(minTime=$minTime, maxTime=$maxTime)"
 }
 
 /**
@@ -56,12 +82,13 @@ public data class TimePickerConstraints(
  * @param constraints Inclusive time bounds applied after the hour, minute, and period item lists.
  * @see PickerDefaults.timePickerItems
  */
-public data class TimePickerItems(
-    val minuteItems: List<Int>,
-    val hour24Items: List<Int>,
-    val hour12Items: List<Int>,
-    val periodItems: List<TimePeriod>,
-    val constraints: TimePickerConstraints = TimePickerConstraints()
+@Immutable
+public class TimePickerItems(
+    public val minuteItems: List<Int>,
+    public val hour24Items: List<Int>,
+    public val hour12Items: List<Int>,
+    public val periodItems: List<TimePeriod>,
+    public val constraints: TimePickerConstraints = TimePickerConstraints()
 ) {
     /**
      * Returns whether [time] is directly selectable under [timeFormat].
@@ -247,6 +274,43 @@ public data class TimePickerItems(
                     "inside the allowed range."
         }
     }
+
+    public fun copy(
+        minuteItems: List<Int> = this.minuteItems,
+        hour24Items: List<Int> = this.hour24Items,
+        hour12Items: List<Int> = this.hour12Items,
+        periodItems: List<TimePeriod> = this.periodItems,
+        constraints: TimePickerConstraints = this.constraints
+    ): TimePickerItems = TimePickerItems(
+        minuteItems = minuteItems,
+        hour24Items = hour24Items,
+        hour12Items = hour12Items,
+        periodItems = periodItems,
+        constraints = constraints
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is TimePickerItems) return false
+        return minuteItems == other.minuteItems &&
+                hour24Items == other.hour24Items &&
+                hour12Items == other.hour12Items &&
+                periodItems == other.periodItems &&
+                constraints == other.constraints
+    }
+
+    override fun hashCode(): Int {
+        var result = minuteItems.hashCode()
+        result = 31 * result + hour24Items.hashCode()
+        result = 31 * result + hour12Items.hashCode()
+        result = 31 * result + periodItems.hashCode()
+        result = 31 * result + constraints.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "TimePickerItems(minuteItems=$minuteItems, hour24Items=$hour24Items, " +
+                "hour12Items=$hour12Items, periodItems=$periodItems, constraints=$constraints)"
 }
 
 /**
@@ -255,9 +319,10 @@ public data class TimePickerItems(
  * @param minDate The earliest selectable date, inclusive. Pass null to omit the lower bound.
  * @param maxDate The latest selectable date, inclusive. Pass null to omit the upper bound.
  */
-public data class DatePickerConstraints(
-    val minDate: LocalDate? = null,
-    val maxDate: LocalDate? = null
+@Immutable
+public class DatePickerConstraints(
+    public val minDate: LocalDate? = null,
+    public val maxDate: LocalDate? = null
 ) {
     init {
         if (minDate != null && maxDate != null) {
@@ -278,6 +343,30 @@ public data class DatePickerConstraints(
 
     internal val isUnbounded: Boolean
         get() = minDate == null && maxDate == null
+
+    public fun copy(
+        minDate: LocalDate? = this.minDate,
+        maxDate: LocalDate? = this.maxDate
+    ): DatePickerConstraints = DatePickerConstraints(
+        minDate = minDate,
+        maxDate = maxDate
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is DatePickerConstraints) return false
+        return minDate == other.minDate &&
+                maxDate == other.maxDate
+    }
+
+    override fun hashCode(): Int {
+        var result = minDate?.hashCode() ?: 0
+        result = 31 * result + (maxDate?.hashCode() ?: 0)
+        return result
+    }
+
+    override fun toString(): String =
+        "DatePickerConstraints(minDate=$minDate, maxDate=$maxDate)"
 }
 
 /**
@@ -294,11 +383,12 @@ public data class DatePickerConstraints(
  * @param constraints Inclusive date bounds applied after the year, month, and day item lists.
  * @see PickerDefaults.datePickerItems
  */
-public data class DatePickerItems(
-    val yearItems: List<Int>,
-    val monthItems: List<Int>,
-    val dayItems: List<Int>,
-    val constraints: DatePickerConstraints = DatePickerConstraints()
+@Immutable
+public class DatePickerItems(
+    public val yearItems: List<Int>,
+    public val monthItems: List<Int>,
+    public val dayItems: List<Int>,
+    public val constraints: DatePickerConstraints = DatePickerConstraints()
 ) {
     /**
      * Returns whether [date] is directly selectable.
@@ -538,6 +628,39 @@ public data class DatePickerItems(
                     "inside the allowed range."
         }
     }
+
+    public fun copy(
+        yearItems: List<Int> = this.yearItems,
+        monthItems: List<Int> = this.monthItems,
+        dayItems: List<Int> = this.dayItems,
+        constraints: DatePickerConstraints = this.constraints
+    ): DatePickerItems = DatePickerItems(
+        yearItems = yearItems,
+        monthItems = monthItems,
+        dayItems = dayItems,
+        constraints = constraints
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is DatePickerItems) return false
+        return yearItems == other.yearItems &&
+                monthItems == other.monthItems &&
+                dayItems == other.dayItems &&
+                constraints == other.constraints
+    }
+
+    override fun hashCode(): Int {
+        var result = yearItems.hashCode()
+        result = 31 * result + monthItems.hashCode()
+        result = 31 * result + dayItems.hashCode()
+        result = 31 * result + constraints.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "DatePickerItems(yearItems=$yearItems, monthItems=$monthItems, dayItems=$dayItems, " +
+                "constraints=$constraints)"
 }
 
 /**
@@ -550,9 +673,10 @@ public data class DatePickerItems(
  * @throws IllegalArgumentException if a bound is outside the supported year range or
  * [minYearMonth] is after [maxYearMonth].
  */
-public data class YearMonthPickerConstraints(
-    val minYearMonth: YearMonth? = null,
-    val maxYearMonth: YearMonth? = null
+@Immutable
+public class YearMonthPickerConstraints(
+    public val minYearMonth: YearMonth? = null,
+    public val maxYearMonth: YearMonth? = null
 ) {
     init {
         minYearMonth?.requireSupportedYear("minYearMonth")
@@ -573,6 +697,30 @@ public data class YearMonthPickerConstraints(
     public fun contains(yearMonth: YearMonth): Boolean =
         (minYearMonth == null || yearMonth >= minYearMonth) &&
                 (maxYearMonth == null || yearMonth <= maxYearMonth)
+
+    public fun copy(
+        minYearMonth: YearMonth? = this.minYearMonth,
+        maxYearMonth: YearMonth? = this.maxYearMonth
+    ): YearMonthPickerConstraints = YearMonthPickerConstraints(
+        minYearMonth = minYearMonth,
+        maxYearMonth = maxYearMonth
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is YearMonthPickerConstraints) return false
+        return minYearMonth == other.minYearMonth &&
+                maxYearMonth == other.maxYearMonth
+    }
+
+    override fun hashCode(): Int {
+        var result = minYearMonth?.hashCode() ?: 0
+        result = 31 * result + (maxYearMonth?.hashCode() ?: 0)
+        return result
+    }
+
+    override fun toString(): String =
+        "YearMonthPickerConstraints(minYearMonth=$minYearMonth, maxYearMonth=$maxYearMonth)"
 }
 
 /**
@@ -588,10 +736,11 @@ public data class YearMonthPickerConstraints(
  * @param constraints Inclusive year/month bounds applied after the year and month item lists.
  * @see PickerDefaults.yearMonthPickerItems
  */
-public data class YearMonthPickerItems(
-    val yearItems: List<Int>,
-    val monthItems: List<Int>,
-    val constraints: YearMonthPickerConstraints = YearMonthPickerConstraints()
+@Immutable
+public class YearMonthPickerItems(
+    public val yearItems: List<Int>,
+    public val monthItems: List<Int>,
+    public val constraints: YearMonthPickerConstraints = YearMonthPickerConstraints()
 ) {
     /**
      * Returns whether [yearMonth] is directly selectable.
@@ -687,6 +836,35 @@ public data class YearMonthPickerItems(
                     "year/month item pair inside the allowed range."
         }
     }
+
+    public fun copy(
+        yearItems: List<Int> = this.yearItems,
+        monthItems: List<Int> = this.monthItems,
+        constraints: YearMonthPickerConstraints = this.constraints
+    ): YearMonthPickerItems = YearMonthPickerItems(
+        yearItems = yearItems,
+        monthItems = monthItems,
+        constraints = constraints
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is YearMonthPickerItems) return false
+        return yearItems == other.yearItems &&
+                monthItems == other.monthItems &&
+                constraints == other.constraints
+    }
+
+    override fun hashCode(): Int {
+        var result = yearItems.hashCode()
+        result = 31 * result + monthItems.hashCode()
+        result = 31 * result + constraints.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "YearMonthPickerItems(yearItems=$yearItems, monthItems=$monthItems, " +
+                "constraints=$constraints)"
 }
 
 private fun YearMonth.requireSupportedYear(name: String) {

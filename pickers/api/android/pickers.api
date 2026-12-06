@@ -12,8 +12,6 @@ public final class io/github/kezlab/compose/pickers/DatePickerConstraints {
 	public fun <init> ()V
 	public fun <init> (Lkotlinx/datetime/LocalDate;Lkotlinx/datetime/LocalDate;)V
 	public synthetic fun <init> (Lkotlinx/datetime/LocalDate;Lkotlinx/datetime/LocalDate;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lkotlinx/datetime/LocalDate;
-	public final fun component2 ()Lkotlinx/datetime/LocalDate;
 	public final fun contains (Lkotlinx/datetime/LocalDate;)Z
 	public final fun copy (Lkotlinx/datetime/LocalDate;Lkotlinx/datetime/LocalDate;)Lio/github/kezlab/compose/pickers/DatePickerConstraints;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/DatePickerConstraints;Lkotlinx/datetime/LocalDate;Lkotlinx/datetime/LocalDate;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/DatePickerConstraints;
@@ -27,9 +25,6 @@ public final class io/github/kezlab/compose/pickers/DatePickerConstraints {
 public final class io/github/kezlab/compose/pickers/DatePickerFormat {
 	public static final field $stable I
 	public fun <init> (Lio/github/kezlab/compose/pickers/PickerItemFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;)V
-	public final fun component1 ()Lio/github/kezlab/compose/pickers/PickerItemFormat;
-	public final fun component2 ()Lio/github/kezlab/compose/pickers/PickerItemFormat;
-	public final fun component3 ()Lio/github/kezlab/compose/pickers/PickerItemFormat;
 	public final fun copy (Lio/github/kezlab/compose/pickers/PickerItemFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;)Lio/github/kezlab/compose/pickers/DatePickerFormat;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/DatePickerFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/DatePickerFormat;
 	public fun equals (Ljava/lang/Object;)Z
@@ -49,10 +44,6 @@ public final class io/github/kezlab/compose/pickers/DatePickerItems {
 	public final fun coerceDateRange (IIIIII)Lio/github/kezlab/compose/pickers/date/DateRange;
 	public final fun coerceDateRange (Lio/github/kezlab/compose/pickers/date/DateRange;)Lio/github/kezlab/compose/pickers/date/DateRange;
 	public final fun coerceDateRange (Lkotlinx/datetime/LocalDate;Lkotlinx/datetime/LocalDate;)Lio/github/kezlab/compose/pickers/date/DateRange;
-	public final fun component1 ()Ljava/util/List;
-	public final fun component2 ()Ljava/util/List;
-	public final fun component3 ()Ljava/util/List;
-	public final fun component4 ()Lio/github/kezlab/compose/pickers/DatePickerConstraints;
 	public final fun contains (III)Z
 	public final fun contains (IIIIII)Z
 	public final fun contains (Lio/github/kezlab/compose/pickers/date/DateRange;)Z
@@ -73,10 +64,6 @@ public final class io/github/kezlab/compose/pickers/DatePickerLayout {
 	public static final field $stable I
 	public fun <init> (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Lkotlinx/collections/immutable/ImmutableList;)V
 	public synthetic fun <init> (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Lkotlinx/collections/immutable/ImmutableList;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Ljava/lang/Float;
-	public final fun component2 ()Ljava/lang/Float;
-	public final fun component3 ()Ljava/lang/Float;
-	public final fun component4 ()Lkotlinx/collections/immutable/ImmutableList;
 	public final fun copy (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Lkotlinx/collections/immutable/ImmutableList;)Lio/github/kezlab/compose/pickers/DatePickerLayout;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/DatePickerLayout;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Lkotlinx/collections/immutable/ImmutableList;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/DatePickerLayout;
 	public fun equals (Ljava/lang/Object;)Z
@@ -91,9 +78,6 @@ public final class io/github/kezlab/compose/pickers/DatePickerLayout {
 public final class io/github/kezlab/compose/pickers/DatePickerSemantics {
 	public static final field $stable I
 	public fun <init> (Lio/github/kezlab/compose/pickers/PickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;)V
-	public final fun component1 ()Lio/github/kezlab/compose/pickers/PickerSemantics;
-	public final fun component2 ()Lio/github/kezlab/compose/pickers/PickerSemantics;
-	public final fun component3 ()Lio/github/kezlab/compose/pickers/PickerSemantics;
 	public final fun copy (Lio/github/kezlab/compose/pickers/PickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;)Lio/github/kezlab/compose/pickers/DatePickerSemantics;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/DatePickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/DatePickerSemantics;
 	public fun equals (Ljava/lang/Object;)Z
@@ -107,8 +91,6 @@ public final class io/github/kezlab/compose/pickers/DatePickerSemantics {
 public final class io/github/kezlab/compose/pickers/DateRangePickerSemantics {
 	public static final field $stable I
 	public fun <init> (Lio/github/kezlab/compose/pickers/DatePickerSemantics;Lio/github/kezlab/compose/pickers/DatePickerSemantics;)V
-	public final fun component1 ()Lio/github/kezlab/compose/pickers/DatePickerSemantics;
-	public final fun component2 ()Lio/github/kezlab/compose/pickers/DatePickerSemantics;
 	public final fun copy (Lio/github/kezlab/compose/pickers/DatePickerSemantics;Lio/github/kezlab/compose/pickers/DatePickerSemantics;)Lio/github/kezlab/compose/pickers/DateRangePickerSemantics;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/DateRangePickerSemantics;Lio/github/kezlab/compose/pickers/DatePickerSemantics;Lio/github/kezlab/compose/pickers/DatePickerSemantics;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/DateRangePickerSemantics;
 	public fun equals (Ljava/lang/Object;)Z
@@ -130,8 +112,6 @@ public final class io/github/kezlab/compose/pickers/DurationPickerConstraints {
 	public static final field $stable I
 	public synthetic fun <init> (Lkotlin/time/Duration;Lkotlin/time/Duration;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public synthetic fun <init> (Lkotlin/time/Duration;Lkotlin/time/Duration;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1-FghU774 ()Lkotlin/time/Duration;
-	public final fun component2-FghU774 ()Lkotlin/time/Duration;
 	public final fun contains-LRDsOJo (J)Z
 	public final fun copy-NKUU228 (Lkotlin/time/Duration;Lkotlin/time/Duration;)Lio/github/kezlab/compose/pickers/DurationPickerConstraints;
 	public static synthetic fun copy-NKUU228$default (Lio/github/kezlab/compose/pickers/DurationPickerConstraints;Lkotlin/time/Duration;Lkotlin/time/Duration;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/DurationPickerConstraints;
@@ -145,8 +125,6 @@ public final class io/github/kezlab/compose/pickers/DurationPickerConstraints {
 public final class io/github/kezlab/compose/pickers/DurationPickerFormat {
 	public static final field $stable I
 	public fun <init> (Lio/github/kezlab/compose/pickers/PickerItemFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;)V
-	public final fun component1 ()Lio/github/kezlab/compose/pickers/PickerItemFormat;
-	public final fun component2 ()Lio/github/kezlab/compose/pickers/PickerItemFormat;
 	public final fun copy (Lio/github/kezlab/compose/pickers/PickerItemFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;)Lio/github/kezlab/compose/pickers/DurationPickerFormat;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/DurationPickerFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/DurationPickerFormat;
 	public fun equals (Ljava/lang/Object;)Z
@@ -162,9 +140,6 @@ public final class io/github/kezlab/compose/pickers/DurationPickerItems {
 	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Lio/github/kezlab/compose/pickers/DurationPickerConstraints;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun coerceDuration-3nIYWDw (II)J
 	public final fun coerceDuration-wmV0flA (J)J
-	public final fun component1 ()Ljava/util/List;
-	public final fun component2 ()Ljava/util/List;
-	public final fun component3 ()Lio/github/kezlab/compose/pickers/DurationPickerConstraints;
 	public final fun contains (II)Z
 	public final fun contains-LRDsOJo (J)Z
 	public final fun copy (Ljava/util/List;Ljava/util/List;Lio/github/kezlab/compose/pickers/DurationPickerConstraints;)Lio/github/kezlab/compose/pickers/DurationPickerItems;
@@ -181,9 +156,6 @@ public final class io/github/kezlab/compose/pickers/DurationPickerLayout {
 	public static final field $stable I
 	public fun <init> (Ljava/lang/Float;Ljava/lang/Float;Lkotlinx/collections/immutable/ImmutableList;)V
 	public synthetic fun <init> (Ljava/lang/Float;Ljava/lang/Float;Lkotlinx/collections/immutable/ImmutableList;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Ljava/lang/Float;
-	public final fun component2 ()Ljava/lang/Float;
-	public final fun component3 ()Lkotlinx/collections/immutable/ImmutableList;
 	public final fun copy (Ljava/lang/Float;Ljava/lang/Float;Lkotlinx/collections/immutable/ImmutableList;)Lio/github/kezlab/compose/pickers/DurationPickerLayout;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/DurationPickerLayout;Ljava/lang/Float;Ljava/lang/Float;Lkotlinx/collections/immutable/ImmutableList;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/DurationPickerLayout;
 	public fun equals (Ljava/lang/Object;)Z
@@ -197,8 +169,6 @@ public final class io/github/kezlab/compose/pickers/DurationPickerLayout {
 public final class io/github/kezlab/compose/pickers/DurationPickerSemantics {
 	public static final field $stable I
 	public fun <init> (Lio/github/kezlab/compose/pickers/PickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;)V
-	public final fun component1 ()Lio/github/kezlab/compose/pickers/PickerSemantics;
-	public final fun component2 ()Lio/github/kezlab/compose/pickers/PickerSemantics;
 	public final fun copy (Lio/github/kezlab/compose/pickers/PickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;)Lio/github/kezlab/compose/pickers/DurationPickerSemantics;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/DurationPickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/DurationPickerSemantics;
 	public fun equals (Ljava/lang/Object;)Z
@@ -222,14 +192,6 @@ public final class io/github/kezlab/compose/pickers/PickerColors {
 	public static final field $stable I
 	public synthetic fun <init> (JJJJJJJJILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public synthetic fun <init> (JJJJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1-0d7_KjU ()J
-	public final fun component2-0d7_KjU ()J
-	public final fun component3-0d7_KjU ()J
-	public final fun component4-0d7_KjU ()J
-	public final fun component5-0d7_KjU ()J
-	public final fun component6-0d7_KjU ()J
-	public final fun component7-0d7_KjU ()J
-	public final fun component8-0d7_KjU ()J
 	public final fun copy-FD3wquc (JJJJJJJJ)Lio/github/kezlab/compose/pickers/PickerColors;
 	public static synthetic fun copy-FD3wquc$default (Lio/github/kezlab/compose/pickers/PickerColors;JJJJJJJJILjava/lang/Object;)Lio/github/kezlab/compose/pickers/PickerColors;
 	public fun equals (Ljava/lang/Object;)Z
@@ -327,7 +289,6 @@ public final class io/github/kezlab/compose/pickers/PickerDividerWidth$Fill : io
 public final class io/github/kezlab/compose/pickers/PickerDividerWidth$Fixed : io/github/kezlab/compose/pickers/PickerDividerWidth {
 	public static final field $stable I
 	public synthetic fun <init> (FLkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1-D9Ej5fM ()F
 	public final fun copy-0680j_4 (F)Lio/github/kezlab/compose/pickers/PickerDividerWidth$Fixed;
 	public static synthetic fun copy-0680j_4$default (Lio/github/kezlab/compose/pickers/PickerDividerWidth$Fixed;FILjava/lang/Object;)Lio/github/kezlab/compose/pickers/PickerDividerWidth$Fixed;
 	public fun equals (Ljava/lang/Object;)Z
@@ -339,7 +300,6 @@ public final class io/github/kezlab/compose/pickers/PickerDividerWidth$Fixed : i
 public final class io/github/kezlab/compose/pickers/PickerDividerWidth$Fraction : io/github/kezlab/compose/pickers/PickerDividerWidth {
 	public static final field $stable I
 	public fun <init> (F)V
-	public final fun component1 ()F
 	public final fun copy (F)Lio/github/kezlab/compose/pickers/PickerDividerWidth$Fraction;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/PickerDividerWidth$Fraction;FILjava/lang/Object;)Lio/github/kezlab/compose/pickers/PickerDividerWidth$Fraction;
 	public fun equals (Ljava/lang/Object;)Z
@@ -353,8 +313,6 @@ public final class io/github/kezlab/compose/pickers/PickerItemFormat {
 	public fun <init> ()V
 	public fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
 	public synthetic fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lkotlin/jvm/functions/Function1;
-	public final fun component2 ()Lkotlin/jvm/functions/Function1;
 	public final fun copy (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lio/github/kezlab/compose/pickers/PickerItemFormat;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/PickerItemFormat;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/PickerItemFormat;
 	public fun equals (Ljava/lang/Object;)Z
@@ -383,12 +341,6 @@ public final class io/github/kezlab/compose/pickers/PickerSelectionIndicator {
 	public static final field $stable I
 	public synthetic fun <init> (JFLandroidx/compose/ui/graphics/Shape;FZJILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public synthetic fun <init> (JFLandroidx/compose/ui/graphics/Shape;FZJLkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1-0d7_KjU ()J
-	public final fun component2-D9Ej5fM ()F
-	public final fun component3 ()Landroidx/compose/ui/graphics/Shape;
-	public final fun component4-D9Ej5fM ()F
-	public final fun component5 ()Z
-	public final fun component6-0d7_KjU ()J
 	public final fun copy-3xVzxCo (JFLandroidx/compose/ui/graphics/Shape;FZJ)Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;
 	public static synthetic fun copy-3xVzxCo$default (Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;JFLandroidx/compose/ui/graphics/Shape;FZJILjava/lang/Object;)Lio/github/kezlab/compose/pickers/PickerSelectionIndicator;
 	public fun equals (Ljava/lang/Object;)Z
@@ -407,9 +359,6 @@ public final class io/github/kezlab/compose/pickers/PickerSemantics {
 	public fun <init> ()V
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Ljava/lang/String;
-	public final fun component2 ()Ljava/lang/String;
-	public final fun component3 ()Ljava/lang/String;
 	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/kezlab/compose/pickers/PickerSemantics;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/PickerSemantics;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/PickerSemantics;
 	public fun equals (Ljava/lang/Object;)Z
@@ -423,17 +372,6 @@ public final class io/github/kezlab/compose/pickers/PickerSemantics {
 public final class io/github/kezlab/compose/pickers/PickerStyle {
 	public static final field $stable I
 	public synthetic fun <init> (ILio/github/kezlab/compose/pickers/PickerColors;Lio/github/kezlab/compose/pickers/PickerTextStyles;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/ui/graphics/Brush;Landroidx/compose/ui/Alignment$Horizontal;FLandroidx/compose/ui/graphics/Shape;Lio/github/kezlab/compose/pickers/PickerDividerWidth;ZLkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()I
-	public final fun component10 ()Lio/github/kezlab/compose/pickers/PickerDividerWidth;
-	public final fun component11 ()Z
-	public final fun component2 ()Lio/github/kezlab/compose/pickers/PickerColors;
-	public final fun component3 ()Lio/github/kezlab/compose/pickers/PickerTextStyles;
-	public final fun component4 ()Landroidx/compose/ui/graphics/Shape;
-	public final fun component5 ()Landroidx/compose/foundation/layout/PaddingValues;
-	public final fun component6 ()Landroidx/compose/ui/graphics/Brush;
-	public final fun component7 ()Landroidx/compose/ui/Alignment$Horizontal;
-	public final fun component8-D9Ej5fM ()F
-	public final fun component9 ()Landroidx/compose/ui/graphics/Shape;
 	public final fun copy-egy_3UM (ILio/github/kezlab/compose/pickers/PickerColors;Lio/github/kezlab/compose/pickers/PickerTextStyles;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/ui/graphics/Brush;Landroidx/compose/ui/Alignment$Horizontal;FLandroidx/compose/ui/graphics/Shape;Lio/github/kezlab/compose/pickers/PickerDividerWidth;Z)Lio/github/kezlab/compose/pickers/PickerStyle;
 	public static synthetic fun copy-egy_3UM$default (Lio/github/kezlab/compose/pickers/PickerStyle;ILio/github/kezlab/compose/pickers/PickerColors;Lio/github/kezlab/compose/pickers/PickerTextStyles;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/ui/graphics/Brush;Landroidx/compose/ui/Alignment$Horizontal;FLandroidx/compose/ui/graphics/Shape;Lio/github/kezlab/compose/pickers/PickerDividerWidth;ZILjava/lang/Object;)Lio/github/kezlab/compose/pickers/PickerStyle;
 	public fun equals (Ljava/lang/Object;)Z
@@ -455,8 +393,6 @@ public final class io/github/kezlab/compose/pickers/PickerStyle {
 public final class io/github/kezlab/compose/pickers/PickerTextStyles {
 	public static final field $stable I
 	public fun <init> (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;)V
-	public final fun component1 ()Landroidx/compose/ui/text/TextStyle;
-	public final fun component2 ()Landroidx/compose/ui/text/TextStyle;
 	public final fun copy (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;)Lio/github/kezlab/compose/pickers/PickerTextStyles;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/PickerTextStyles;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/PickerTextStyles;
 	public fun equals (Ljava/lang/Object;)Z
@@ -480,8 +416,6 @@ public final class io/github/kezlab/compose/pickers/TimePickerConstraints {
 	public fun <init> ()V
 	public fun <init> (Lkotlinx/datetime/LocalTime;Lkotlinx/datetime/LocalTime;)V
 	public synthetic fun <init> (Lkotlinx/datetime/LocalTime;Lkotlinx/datetime/LocalTime;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lkotlinx/datetime/LocalTime;
-	public final fun component2 ()Lkotlinx/datetime/LocalTime;
 	public final fun contains (Lkotlinx/datetime/LocalTime;)Z
 	public final fun copy (Lkotlinx/datetime/LocalTime;Lkotlinx/datetime/LocalTime;)Lio/github/kezlab/compose/pickers/TimePickerConstraints;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/TimePickerConstraints;Lkotlinx/datetime/LocalTime;Lkotlinx/datetime/LocalTime;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/TimePickerConstraints;
@@ -495,9 +429,6 @@ public final class io/github/kezlab/compose/pickers/TimePickerConstraints {
 public final class io/github/kezlab/compose/pickers/TimePickerFormat {
 	public static final field $stable I
 	public fun <init> (Lio/github/kezlab/compose/pickers/PickerItemFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;)V
-	public final fun component1 ()Lio/github/kezlab/compose/pickers/PickerItemFormat;
-	public final fun component2 ()Lio/github/kezlab/compose/pickers/PickerItemFormat;
-	public final fun component3 ()Lio/github/kezlab/compose/pickers/PickerItemFormat;
 	public final fun copy (Lio/github/kezlab/compose/pickers/PickerItemFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;)Lio/github/kezlab/compose/pickers/TimePickerFormat;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/TimePickerFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/TimePickerFormat;
 	public fun equals (Ljava/lang/Object;)Z
@@ -517,11 +448,6 @@ public final class io/github/kezlab/compose/pickers/TimePickerItems {
 	public final fun coerceTime (Lkotlinx/datetime/LocalTime;Lio/github/kezlab/compose/pickers/time/TimeFormat;)Lkotlinx/datetime/LocalTime;
 	public static synthetic fun coerceTime$default (Lio/github/kezlab/compose/pickers/TimePickerItems;IILio/github/kezlab/compose/pickers/time/TimeFormat;ILjava/lang/Object;)Lkotlinx/datetime/LocalTime;
 	public static synthetic fun coerceTime$default (Lio/github/kezlab/compose/pickers/TimePickerItems;Lkotlinx/datetime/LocalTime;Lio/github/kezlab/compose/pickers/time/TimeFormat;ILjava/lang/Object;)Lkotlinx/datetime/LocalTime;
-	public final fun component1 ()Ljava/util/List;
-	public final fun component2 ()Ljava/util/List;
-	public final fun component3 ()Ljava/util/List;
-	public final fun component4 ()Ljava/util/List;
-	public final fun component5 ()Lio/github/kezlab/compose/pickers/TimePickerConstraints;
 	public final fun contains (IILio/github/kezlab/compose/pickers/time/TimeFormat;)Z
 	public final fun contains (IILio/github/kezlab/compose/pickers/time/TimePeriod;)Z
 	public final fun contains (Lkotlinx/datetime/LocalTime;Lio/github/kezlab/compose/pickers/time/TimeFormat;)Z
@@ -543,10 +469,6 @@ public final class io/github/kezlab/compose/pickers/TimePickerLayout {
 	public static final field $stable I
 	public fun <init> (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Lkotlinx/collections/immutable/ImmutableList;)V
 	public synthetic fun <init> (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Lkotlinx/collections/immutable/ImmutableList;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Ljava/lang/Float;
-	public final fun component2 ()Ljava/lang/Float;
-	public final fun component3 ()Ljava/lang/Float;
-	public final fun component4 ()Lkotlinx/collections/immutable/ImmutableList;
 	public final fun copy (Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Lkotlinx/collections/immutable/ImmutableList;)Lio/github/kezlab/compose/pickers/TimePickerLayout;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/TimePickerLayout;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;Lkotlinx/collections/immutable/ImmutableList;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/TimePickerLayout;
 	public fun equals (Ljava/lang/Object;)Z
@@ -561,9 +483,6 @@ public final class io/github/kezlab/compose/pickers/TimePickerLayout {
 public final class io/github/kezlab/compose/pickers/TimePickerSemantics {
 	public static final field $stable I
 	public fun <init> (Lio/github/kezlab/compose/pickers/PickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;)V
-	public final fun component1 ()Lio/github/kezlab/compose/pickers/PickerSemantics;
-	public final fun component2 ()Lio/github/kezlab/compose/pickers/PickerSemantics;
-	public final fun component3 ()Lio/github/kezlab/compose/pickers/PickerSemantics;
 	public final fun copy (Lio/github/kezlab/compose/pickers/PickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;)Lio/github/kezlab/compose/pickers/TimePickerSemantics;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/TimePickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/TimePickerSemantics;
 	public fun equals (Ljava/lang/Object;)Z
@@ -587,8 +506,6 @@ public final class io/github/kezlab/compose/pickers/YearMonthPickerConstraints {
 	public fun <init> ()V
 	public fun <init> (Lkotlinx/datetime/YearMonth;Lkotlinx/datetime/YearMonth;)V
 	public synthetic fun <init> (Lkotlinx/datetime/YearMonth;Lkotlinx/datetime/YearMonth;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lkotlinx/datetime/YearMonth;
-	public final fun component2 ()Lkotlinx/datetime/YearMonth;
 	public final fun contains (Lkotlinx/datetime/YearMonth;)Z
 	public final fun copy (Lkotlinx/datetime/YearMonth;Lkotlinx/datetime/YearMonth;)Lio/github/kezlab/compose/pickers/YearMonthPickerConstraints;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/YearMonthPickerConstraints;Lkotlinx/datetime/YearMonth;Lkotlinx/datetime/YearMonth;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/YearMonthPickerConstraints;
@@ -602,8 +519,6 @@ public final class io/github/kezlab/compose/pickers/YearMonthPickerConstraints {
 public final class io/github/kezlab/compose/pickers/YearMonthPickerFormat {
 	public static final field $stable I
 	public fun <init> (Lio/github/kezlab/compose/pickers/PickerItemFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;)V
-	public final fun component1 ()Lio/github/kezlab/compose/pickers/PickerItemFormat;
-	public final fun component2 ()Lio/github/kezlab/compose/pickers/PickerItemFormat;
 	public final fun copy (Lio/github/kezlab/compose/pickers/PickerItemFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;)Lio/github/kezlab/compose/pickers/YearMonthPickerFormat;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/YearMonthPickerFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;Lio/github/kezlab/compose/pickers/PickerItemFormat;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/YearMonthPickerFormat;
 	public fun equals (Ljava/lang/Object;)Z
@@ -620,9 +535,6 @@ public final class io/github/kezlab/compose/pickers/YearMonthPickerItems {
 	public final fun coerceDate (Lkotlinx/datetime/LocalDate;)Lkotlinx/datetime/LocalDate;
 	public final fun coerceYearMonth (II)Lkotlinx/datetime/YearMonth;
 	public final fun coerceYearMonth (Lkotlinx/datetime/YearMonth;)Lkotlinx/datetime/YearMonth;
-	public final fun component1 ()Ljava/util/List;
-	public final fun component2 ()Ljava/util/List;
-	public final fun component3 ()Lio/github/kezlab/compose/pickers/YearMonthPickerConstraints;
 	public final fun contains (II)Z
 	public final fun contains (Lkotlinx/datetime/LocalDate;)Z
 	public final fun contains (Lkotlinx/datetime/YearMonth;)Z
@@ -640,9 +552,6 @@ public final class io/github/kezlab/compose/pickers/YearMonthPickerLayout {
 	public static final field $stable I
 	public fun <init> (Ljava/lang/Float;Ljava/lang/Float;Lkotlinx/collections/immutable/ImmutableList;)V
 	public synthetic fun <init> (Ljava/lang/Float;Ljava/lang/Float;Lkotlinx/collections/immutable/ImmutableList;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Ljava/lang/Float;
-	public final fun component2 ()Ljava/lang/Float;
-	public final fun component3 ()Lkotlinx/collections/immutable/ImmutableList;
 	public final fun copy (Ljava/lang/Float;Ljava/lang/Float;Lkotlinx/collections/immutable/ImmutableList;)Lio/github/kezlab/compose/pickers/YearMonthPickerLayout;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/YearMonthPickerLayout;Ljava/lang/Float;Ljava/lang/Float;Lkotlinx/collections/immutable/ImmutableList;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/YearMonthPickerLayout;
 	public fun equals (Ljava/lang/Object;)Z
@@ -656,8 +565,6 @@ public final class io/github/kezlab/compose/pickers/YearMonthPickerLayout {
 public final class io/github/kezlab/compose/pickers/YearMonthPickerSemantics {
 	public static final field $stable I
 	public fun <init> (Lio/github/kezlab/compose/pickers/PickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;)V
-	public final fun component1 ()Lio/github/kezlab/compose/pickers/PickerSemantics;
-	public final fun component2 ()Lio/github/kezlab/compose/pickers/PickerSemantics;
 	public final fun copy (Lio/github/kezlab/compose/pickers/PickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;)Lio/github/kezlab/compose/pickers/YearMonthPickerSemantics;
 	public static synthetic fun copy$default (Lio/github/kezlab/compose/pickers/YearMonthPickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;Lio/github/kezlab/compose/pickers/PickerSemantics;ILjava/lang/Object;)Lio/github/kezlab/compose/pickers/YearMonthPickerSemantics;
 	public fun equals (Ljava/lang/Object;)Z
@@ -711,8 +618,6 @@ public final class io/github/kezlab/compose/pickers/date/DateRange {
 	public fun <init> (IIIIII)V
 	public synthetic fun <init> (IIIIIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun <init> (Lkotlinx/datetime/LocalDate;Lkotlinx/datetime/LocalDate;)V
-	public final fun component1 ()Lkotlinx/datetime/LocalDate;
-	public final fun component2 ()Lkotlinx/datetime/LocalDate;
 	public final fun contains (III)Z
 	public final fun contains (Lio/github/kezlab/compose/pickers/date/DateRange;)Z
 	public final fun contains (Lkotlinx/datetime/LocalDate;)Z

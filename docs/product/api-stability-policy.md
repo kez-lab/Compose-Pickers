@@ -86,7 +86,7 @@ tag는 `v` 접두사 없이 같은 문자열을 쓴다.
 | 의존성 | 현재 버전 | 공개 API 노출 근거 |
 | :--- | :--- | :--- |
 | `org.jetbrains.kotlinx:kotlinx-datetime` | `0.8.0` | `LocalDate`, `LocalTime`, `YearMonth`(`0.9.0`부터)가 picker 상태·제약·콜백 시그니처에 직접 등장한다. |
-| `org.jetbrains.kotlinx:kotlinx-collections-immutable` | `0.5.1` | `ImmutableList`가 `DatePickerLayout`, `DurationPickerLayout`, `TimePickerLayout`, `YearMonthPickerLayout`의 생성자·프로퍼티·`copy`/`component*` 시그니처에 직접 등장한다 (`pickers/api/desktop/pickers.api` 확인). |
+| `org.jetbrains.kotlinx:kotlinx-collections-immutable` | `0.5.1` | `ImmutableList`가 `DatePickerLayout`, `DurationPickerLayout`, `TimePickerLayout`, `YearMonthPickerLayout`의 생성자·프로퍼티·`copy` 시그니처에 직접 등장한다 (`pickers/api/desktop/pickers.api` 확인). |
 
 두 의존성 모두 공개 ABI에 실제 타입이 노출되므로 `implementation`으로 내릴 수 없다.
 

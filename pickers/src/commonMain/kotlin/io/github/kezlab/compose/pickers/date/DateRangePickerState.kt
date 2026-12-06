@@ -1,6 +1,7 @@
 package io.github.kezlab.compose.pickers.date
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.Saver
@@ -19,9 +20,10 @@ import kotlinx.datetime.number
  * @param endDate The last selected date.
  * @throws IllegalArgumentException if [startDate] is after [endDate].
  */
-public data class DateRange(
-    val startDate: LocalDate,
-    val endDate: LocalDate
+@Immutable
+public class DateRange(
+    public val startDate: LocalDate,
+    public val endDate: LocalDate
 ) {
     /**
      * Creates a [DateRange] with explicit start and end date parts.
@@ -61,13 +63,13 @@ public data class DateRange(
      *
      * A range whose [startDate] and [endDate] are the same has a [dayCount] of 1.
      */
-    val dayCount: Int
+    public val dayCount: Int
         get() = (endDate.toEpochDays() - startDate.toEpochDays() + 1).toInt()
 
     /**
      * Returns whether this range selects exactly one calendar day.
      */
-    val isSingleDay: Boolean
+    public val isSingleDay: Boolean
         get() = startDate == endDate
 
     /**
@@ -113,6 +115,32 @@ public data class DateRange(
             null
         }
     }
+
+    /**
+     * Returns a copy of this [DateRange] with the given start and/or end dates replaced.
+     */
+    public fun copy(
+        startDate: LocalDate = this.startDate,
+        endDate: LocalDate = this.endDate
+    ): DateRange = DateRange(
+        startDate = startDate,
+        endDate = endDate
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is DateRange) return false
+        return startDate == other.startDate && endDate == other.endDate
+    }
+
+    override fun hashCode(): Int {
+        var result = startDate.hashCode()
+        result = 31 * result + endDate.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "DateRange(startDate=$startDate, endDate=$endDate)"
 
     public companion object {
         /**

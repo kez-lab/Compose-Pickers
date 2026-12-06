@@ -16,10 +16,34 @@ import io.github.kezlab.compose.pickers.time.TimePeriod
  * @see PickerDefaults.itemFormat
  */
 @Immutable
-public data class PickerItemFormat<T : Any>(
-    val itemText: (T) -> String = { it.toString() },
-    val itemContentDescription: ((T) -> String)? = null
-)
+public class PickerItemFormat<T : Any>(
+    public val itemText: (T) -> String = { it.toString() },
+    public val itemContentDescription: ((T) -> String)? = null
+) {
+    public fun copy(
+        itemText: (T) -> String = this.itemText,
+        itemContentDescription: ((T) -> String)? = this.itemContentDescription
+    ): PickerItemFormat<T> = PickerItemFormat(
+        itemText = itemText,
+        itemContentDescription = itemContentDescription
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is PickerItemFormat<*>) return false
+        return itemText == other.itemText &&
+                itemContentDescription == other.itemContentDescription
+    }
+
+    override fun hashCode(): Int {
+        var result = itemText.hashCode()
+        result = 31 * result + (itemContentDescription?.hashCode() ?: 0)
+        return result
+    }
+
+    override fun toString(): String =
+        "PickerItemFormat(itemText=$itemText, itemContentDescription=$itemContentDescription)"
+}
 
 /**
  * Value formatting for [io.github.kezlab.compose.pickers.time.TimePicker].
@@ -30,11 +54,39 @@ public data class PickerItemFormat<T : Any>(
  * @see PickerDefaults.timePickerFormat
  */
 @Immutable
-public data class TimePickerFormat(
-    val hour: PickerItemFormat<Int>,
-    val minute: PickerItemFormat<Int>,
-    val period: PickerItemFormat<TimePeriod>
-)
+public class TimePickerFormat(
+    public val hour: PickerItemFormat<Int>,
+    public val minute: PickerItemFormat<Int>,
+    public val period: PickerItemFormat<TimePeriod>
+) {
+    public fun copy(
+        hour: PickerItemFormat<Int> = this.hour,
+        minute: PickerItemFormat<Int> = this.minute,
+        period: PickerItemFormat<TimePeriod> = this.period
+    ): TimePickerFormat = TimePickerFormat(
+        hour = hour,
+        minute = minute,
+        period = period
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is TimePickerFormat) return false
+        return hour == other.hour &&
+                minute == other.minute &&
+                period == other.period
+    }
+
+    override fun hashCode(): Int {
+        var result = hour.hashCode()
+        result = 31 * result + minute.hashCode()
+        result = 31 * result + period.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "TimePickerFormat(hour=$hour, minute=$minute, period=$period)"
+}
 
 /**
  * Value formatting for [io.github.kezlab.compose.pickers.date.DatePicker].
@@ -45,11 +97,39 @@ public data class TimePickerFormat(
  * @see PickerDefaults.datePickerFormat
  */
 @Immutable
-public data class DatePickerFormat(
-    val year: PickerItemFormat<Int>,
-    val month: PickerItemFormat<Int>,
-    val day: PickerItemFormat<Int>
-)
+public class DatePickerFormat(
+    public val year: PickerItemFormat<Int>,
+    public val month: PickerItemFormat<Int>,
+    public val day: PickerItemFormat<Int>
+) {
+    public fun copy(
+        year: PickerItemFormat<Int> = this.year,
+        month: PickerItemFormat<Int> = this.month,
+        day: PickerItemFormat<Int> = this.day
+    ): DatePickerFormat = DatePickerFormat(
+        year = year,
+        month = month,
+        day = day
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is DatePickerFormat) return false
+        return year == other.year &&
+                month == other.month &&
+                day == other.day
+    }
+
+    override fun hashCode(): Int {
+        var result = year.hashCode()
+        result = 31 * result + month.hashCode()
+        result = 31 * result + day.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "DatePickerFormat(year=$year, month=$month, day=$day)"
+}
 
 /**
  * Value formatting for [io.github.kezlab.compose.pickers.date.YearMonthPicker].
@@ -59,7 +139,31 @@ public data class DatePickerFormat(
  * @see PickerDefaults.yearMonthPickerFormat
  */
 @Immutable
-public data class YearMonthPickerFormat(
-    val year: PickerItemFormat<Int>,
-    val month: PickerItemFormat<Int>
-)
+public class YearMonthPickerFormat(
+    public val year: PickerItemFormat<Int>,
+    public val month: PickerItemFormat<Int>
+) {
+    public fun copy(
+        year: PickerItemFormat<Int> = this.year,
+        month: PickerItemFormat<Int> = this.month
+    ): YearMonthPickerFormat = YearMonthPickerFormat(
+        year = year,
+        month = month
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is YearMonthPickerFormat) return false
+        return year == other.year &&
+                month == other.month
+    }
+
+    override fun hashCode(): Int {
+        var result = year.hashCode()
+        result = 31 * result + month.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "YearMonthPickerFormat(year=$year, month=$month)"
+}
