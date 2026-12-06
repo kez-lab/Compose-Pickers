@@ -41,7 +41,7 @@ jobs:
 
   abi-check:
     name: macOS • Kotlin ABI Check
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -49,22 +49,31 @@ jobs:
       - uses: gradle/actions/wrapper-validation@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android build tools
+      - name: Install Android SDK packages
         run: |
-          sdkmanager "platform-tools" \
-                     "platforms;android-37.0" \
-                     "build-tools;37.0.0"
-          yes | sdkmanager --licenses
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(command -v sdkmanager || find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1)"
+          fi
+          if [ -z "$SDKMANAGER" ] || [ ! -x "$SDKMANAGER" ]; then
+            echo "sdkmanager not found under ANDROID_HOME ($SDK_ROOT)" >&2
+            exit 1
+          fi
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          "$SDKMANAGER" \
+            "platform-tools" \
+            "platforms;android-37.0" \
+            "build-tools;37.0.0"
+          yes | "$SDKMANAGER" --licenses >/dev/null
 
       - name: Gradle Check • Kotlin ABI
         run: |
@@ -86,7 +95,7 @@ jobs:
       - uses: gradle/actions/wrapper-validation@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -94,20 +103,28 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       # Android Set Up
-      - name: Set up Android SDK
-        if: matrix.target == 'android'
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android build tools
+      - name: Install Android SDK packages
         if: matrix.target == 'android'
         run: |
-          sdkmanager "platform-tools" \
-                     "emulator" \
-                     "platforms;android-35" \
-                     "platforms;android-37.0" \
-                     "build-tools;37.0.0" \
-                     "system-images;android-35;aosp_atd;x86_64"
-          yes | sdkmanager --licenses
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(command -v sdkmanager || find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1)"
+          fi
+          if [ -z "$SDKMANAGER" ] || [ ! -x "$SDKMANAGER" ]; then
+            echo "sdkmanager not found under ANDROID_HOME ($SDK_ROOT)" >&2
+            exit 1
+          fi
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          "$SDKMANAGER" \
+            "platform-tools" \
+            "emulator" \
+            "platforms;android-35" \
+            "platforms;android-37.0" \
+            "build-tools;37.0.0" \
+            "system-images;android-35;aosp_atd;x86_64"
+          yes | "$SDKMANAGER" --licenses >/dev/null
 
       - name: Enable KVM permissions
         if: matrix.target == 'android'
@@ -117,6 +134,8 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       # Android Build/Unit Test
+      # Compose screenshot validation runs on macOS in screenshot-test.yml; see
+      # docs/testing/compose-screenshot-tests.md for why Linux cannot validate macOS baselines.
       - name: Gradle Build • Android
         if: matrix.target == 'android'
         run: |
@@ -125,16 +144,7 @@ jobs:
             ${{ env.LIBRARY_MODULE }}:assembleRelease \
             ${{ env.LIBRARY_MODULE }}:testDebugUnitTest \
             ${{ env.SAMPLE_MODULE }}:assembleDebug \
-            :screenshot-tests:validateDebugScreenshotTest \
             --no-daemon
-
-      - name: Upload Compose screenshot test report
-        if: matrix.target == 'android' && always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: compose-screenshot-test-report
-          path: screenshot-tests/build/reports/screenshotTest/**
-          if-no-files-found: ignore
 
       # Android Managed Device Instrumented Test
       - name: Gradle Instrumented Test • Android managed device
@@ -184,27 +194,33 @@ jobs:
 
   ios-build-and-test:
     name: macOS • iOS Simulator Test
-    runs-on: macos-14
-    timeout-minutes: 15
+    # Compose Multiplatform 1.11.x (ui-uikit) links against iOS 26 UIKit symbols
+    # (UIUtilities / UIViewLayoutRegion), so linking iosSimulatorArm64Test requires Xcode 26+.
+    runs-on: macos-26
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
       - uses: gradle/actions/wrapper-validation@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Boot iOS Simulator (iPhone 15)
+      - name: Boot iOS Simulator
         run: |
-          LATEST_IOS=$(xcrun simctl list runtimes | grep "iOS" | tail -n 1 | sed -E 's/.*iOS ([0-9]+\.[0-9]+).*/iOS \1/')
-          echo "Using iOS runtime: $LATEST_IOS"
-          xcrun simctl create "CI-iPhone15" "iPhone 15" "$LATEST_IOS" || true
-          xcrun simctl boot "CI-iPhone15" || true
+          xcodebuild -version
+          xcrun --sdk iphonesimulator --show-sdk-version
+          LATEST_IOS=$(xcrun simctl list runtimes available | grep "iOS" | tail -n 1 | sed -E 's/.*iOS ([0-9]+\.[0-9]+).*/iOS \1/')
+          DEVICE_TYPE=$(xcrun simctl list devicetypes | grep -E "iPhone (16|15|17)" | tail -n 1 | sed -E 's/ \(.*//')
+          DEVICE_TYPE="${DEVICE_TYPE:-iPhone 16}"
+          echo "Using iOS runtime: $LATEST_IOS, device: $DEVICE_TYPE"
+          xcrun simctl create "CI-iPhone" "$DEVICE_TYPE" "$LATEST_IOS" || true
+          xcrun simctl boot "CI-iPhone" || true
           xcrun simctl list | head -n 50
 
       # iOS Simulator Unit Test
