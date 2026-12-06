@@ -6,13 +6,11 @@ import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.performClick
+import io.github.kezlab.compose.pickers.DateTimePickerColumn
 import io.github.kezlab.compose.pickers.PickerDefaults
-import io.github.kezlab.compose.pickers.sample.ui.screen.datetime.DateTimePicker
-import io.github.kezlab.compose.pickers.sample.ui.screen.datetime.DateTimePickerColumn
-import io.github.kezlab.compose.pickers.sample.ui.screen.datetime.DateTimePickerLayout
-import io.github.kezlab.compose.pickers.sample.ui.screen.datetime.DateTimePickerState
-import io.github.kezlab.compose.pickers.sample.ui.screen.datetime.DefaultDateTimePickerItems
-import io.github.kezlab.compose.pickers.sample.ui.screen.datetime.rememberDateTimePickerState
+import io.github.kezlab.compose.pickers.datetime.DateTimePicker
+import io.github.kezlab.compose.pickers.datetime.DateTimePickerState
+import io.github.kezlab.compose.pickers.datetime.rememberDateTimePickerState
 import kotlinx.datetime.LocalDateTime
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -24,21 +22,27 @@ class DateTimePickerContractAndroidTest {
     @get:Rule
     val composeRule = createComposeRule()
 
+    private val crossMidnightItems = PickerDefaults.dateTimePickerItems(
+        yearItems = listOf(2026),
+        minuteItems = listOf(0, 30),
+        minDateTime = LocalDateTime(2026, 2, 28, 23, 0),
+        maxDateTime = LocalDateTime(2026, 3, 1, 1, 30)
+    )
+
     @Test
     fun programmaticSelection_cancelsInFlightStillSelectableMinuteTarget() {
         lateinit var state: DateTimePickerState
         val committedDateTimes = mutableListOf<LocalDateTime>()
-        val items = DefaultDateTimePickerItems
 
         composeRule.setContent {
             MaterialTheme {
                 state = rememberDateTimePickerState(
-                    items = items,
+                    items = crossMidnightItems,
                     initialDateTime = LocalDateTime(2026, 3, 1, 0, 0)
                 )
                 DateTimePicker(
                     state = state,
-                    items = items,
+                    items = crossMidnightItems,
                     onSelectedDateTimeChange = committedDateTimes::add,
                     style = PickerDefaults.style(visibleItemsCount = 3)
                 )
@@ -46,10 +50,10 @@ class DateTimePickerContractAndroidTest {
         }
 
         composeRule.mainClock.autoAdvance = false
-        val targetTopBefore = uniqueNodeTop("Date-time minute: 30")
-        clickUniqueNode("Date-time minute: 30")
+        val targetTopBefore = uniqueNodeTop("Minute: 30")
+        clickUniqueNode("Minute: 30")
         composeRule.mainClock.advanceTimeBy(100)
-        val targetTopDuring = uniqueNodeTop("Date-time minute: 30")
+        val targetTopDuring = uniqueNodeTop("Minute: 30")
         assertTrue(
             "The minute animation must start before programmatic selection replaces it.",
             targetTopDuring < targetTopBefore
@@ -62,15 +66,15 @@ class DateTimePickerContractAndroidTest {
         composeRule.runOnIdle {
             state.selectDateTime(
                 dateTime = LocalDateTime(2026, 3, 1, 1, 0),
-                items = items
+                items = crossMidnightItems
             )
         }
         composeRule.mainClock.advanceTimeBy(5_000)
         composeRule.mainClock.autoAdvance = true
         composeRule.waitForIdle()
 
-        waitUntilSelected("Date-time hour: 1")
-        waitUntilSelected("Date-time minute: 0")
+        waitUntilSelected("Hour: 1")
+        waitUntilSelected("Minute: 0")
         composeRule.runOnIdle {
             assertEquals(LocalDateTime(2026, 3, 1, 1, 0), state.selectedDateTime)
             assertEquals(emptyList<LocalDateTime>(), committedDateTimes)
@@ -81,19 +85,18 @@ class DateTimePickerContractAndroidTest {
     fun reversedLayout_keepsVisualOrderAndLogicalRepair() {
         lateinit var state: DateTimePickerState
         val committedDateTimes = mutableListOf<LocalDateTime>()
-        val items = DefaultDateTimePickerItems
 
         composeRule.setContent {
             MaterialTheme {
                 state = rememberDateTimePickerState(
-                    items = items,
+                    items = crossMidnightItems,
                     initialDateTime = LocalDateTime(2026, 2, 28, 23, 30)
                 )
                 DateTimePicker(
                     state = state,
-                    items = items,
+                    items = crossMidnightItems,
                     onSelectedDateTimeChange = committedDateTimes::add,
-                    layout = DateTimePickerLayout(
+                    layout = PickerDefaults.dateTimePickerLayout(
                         columnOrder = DateTimePickerColumn.entries.reversed()
                     ),
                     style = PickerDefaults.style(visibleItemsCount = 3)
@@ -102,25 +105,25 @@ class DateTimePickerContractAndroidTest {
         }
 
         val selectedNodeLefts = listOf(
-            "Date-time minute: 30",
-            "Date-time hour: 23",
-            "Date-time day: 28",
-            "Date-time month: 2",
-            "Date-time year: 2026"
+            "Minute: 30",
+            "Hour: 23",
+            "Day: 28",
+            "Month: 2",
+            "Year: 2026"
         ).map(::selectedNodeLeft)
         assertTrue(
             "The reversed layout must place minute before year without changing dependencies.",
             selectedNodeLefts.zipWithNext().all { (left, right) -> left < right }
         )
 
-        clickUniqueNode("Date-time month: 3")
-        waitUntilSelected("Date-time month: 3")
-        waitUntilSelected("Date-time day: 1")
-        waitUntilSelected("Date-time hour: 0")
-        waitUntilSelected("Date-time minute: 0")
+        clickUniqueNode("Month: 3")
+        waitUntilSelected("Month: 3")
+        waitUntilSelected("Day: 1")
+        waitUntilSelected("Hour: 1")
+        waitUntilSelected("Minute: 30")
 
         composeRule.runOnIdle {
-            val expected = LocalDateTime(2026, 3, 1, 0, 0)
+            val expected = LocalDateTime(2026, 3, 1, 1, 30)
             assertEquals(expected, state.selectedDateTime)
             assertEquals(listOf(expected), committedDateTimes)
         }
@@ -130,18 +133,17 @@ class DateTimePickerContractAndroidTest {
     fun rememberState_restoresProgrammaticSelectionWithoutUserCallback() {
         lateinit var state: DateTimePickerState
         val committedDateTimes = mutableListOf<LocalDateTime>()
-        val items = DefaultDateTimePickerItems
         val restorationTester = StateRestorationTester(composeRule)
 
         restorationTester.setContent {
             MaterialTheme {
                 state = rememberDateTimePickerState(
-                    items = items,
+                    items = crossMidnightItems,
                     initialDateTime = LocalDateTime(2026, 2, 28, 23, 30)
                 )
                 DateTimePicker(
                     state = state,
-                    items = items,
+                    items = crossMidnightItems,
                     onSelectedDateTimeChange = committedDateTimes::add,
                     style = PickerDefaults.style(visibleItemsCount = 3)
                 )
@@ -151,17 +153,17 @@ class DateTimePickerContractAndroidTest {
         composeRule.runOnIdle {
             state.selectDateTime(
                 dateTime = LocalDateTime(2026, 3, 1, 1, 30),
-                items = items
+                items = crossMidnightItems
             )
         }
-        waitUntilSelected("Date-time hour: 1")
-        waitUntilSelected("Date-time minute: 30")
+        waitUntilSelected("Hour: 1")
+        waitUntilSelected("Minute: 30")
 
         restorationTester.emulateSavedInstanceStateRestore()
-        waitUntilSelected("Date-time month: 3")
-        waitUntilSelected("Date-time day: 1")
-        waitUntilSelected("Date-time hour: 1")
-        waitUntilSelected("Date-time minute: 30")
+        waitUntilSelected("Month: 3")
+        waitUntilSelected("Day: 1")
+        waitUntilSelected("Hour: 1")
+        waitUntilSelected("Minute: 30")
 
         composeRule.runOnIdle {
             assertEquals(LocalDateTime(2026, 3, 1, 1, 30), state.selectedDateTime)

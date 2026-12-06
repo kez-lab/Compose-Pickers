@@ -24,6 +24,12 @@ This project tracks notable user-facing and maintainer-facing changes here. The 
 
 ### Added
 
+- Promoted the combined five-column `DateTimePicker` (`YEAR`, `MONTH`, `DAY`, `HOUR`, `MINUTE`) from
+  `:sample` into `:pickers` as a first-class public API in `io.github.kezlab.compose.pickers.datetime`:
+  `DateTimePicker`, saveable `DateTimePickerState`, `rememberDateTimePickerState(...)` overloads,
+  plus `@Immutable` binary-compatible configuration types (`DateTimePickerConstraints`,
+  `DateTimePickerItems`, `DateTimePickerFormat`, `DateTimePickerLayout`, `DateTimePickerSemantics`,
+  `DateTimePickerColumn`) and `PickerDefaults.dateTimePicker*` factories.
 - Added `hapticFeedbackEnabled: Boolean = true` to `PickerStyle` and `PickerDefaults.style(...)`
   so `WheelPicker` and all composite pickers perform `HapticFeedbackType.SegmentFrequentTick` via
   `LocalHapticFeedback` whenever user scroll, click, keyboard, or accessibility interaction moves

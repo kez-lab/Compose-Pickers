@@ -23,20 +23,26 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import io.github.kezlab.compose.pickers.PickerDefaults
-import io.github.kezlab.compose.pickers.sample.ui.screen.datetime.DateTimePicker
-import io.github.kezlab.compose.pickers.sample.ui.screen.datetime.DefaultDateTimePickerItems
-import io.github.kezlab.compose.pickers.sample.ui.screen.datetime.dateTimeDisplayText
-import io.github.kezlab.compose.pickers.sample.ui.screen.datetime.rememberDateTimePickerState
 import compose.icons.FeatherIcons
 import compose.icons.feathericons.Clock
+import io.github.kezlab.compose.pickers.PickerDefaults
+import io.github.kezlab.compose.pickers.datetime.DateTimePicker
+import io.github.kezlab.compose.pickers.datetime.rememberDateTimePickerState
 import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.number
 
 @Composable
 internal fun DateTimePickerSampleScreen(
     onBackPressed: () -> Unit
 ) {
-    val items = remember { DefaultDateTimePickerItems }
+    val items = remember {
+        PickerDefaults.dateTimePickerItems(
+            yearItems = listOf(2026),
+            minuteItems = listOf(0, 30),
+            minDateTime = LocalDateTime(2026, 2, 28, 23, 0),
+            maxDateTime = LocalDateTime(2026, 3, 1, 1, 30)
+        )
+    }
     val initialDateTime = remember { LocalDateTime(2026, 2, 28, 23, 30) }
     val state = rememberDateTimePickerState(
         items = items,
@@ -48,7 +54,7 @@ internal fun DateTimePickerSampleScreen(
     Scaffold(
         topBar = {
             SampleTopAppBar(
-                title = "Exact Date-Time Slots",
+                title = "DateTimePicker Sample",
                 onBackPressed = onBackPressed
             )
         }
@@ -64,7 +70,7 @@ internal fun DateTimePickerSampleScreen(
             SelectedValueCard(
                 icon = FeatherIcons.Clock,
                 label = "Selected date-time",
-                value = state.selectedDateTime.dateTimeDisplayText(),
+                value = state.selectedDateTime.toDisplayText(),
                 supportingText = "User callbacks: $userCallbackCount · Last: $lastUserSelection"
             )
 
@@ -98,10 +104,9 @@ internal fun DateTimePickerSampleScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Sample-only correctness stress case — not an artifact API. The six " +
-                        "exact candidates cross midnight. Changing February to March " +
-                        "replaces day, hour, and minute sources and repairs 2026-02-28 23:30 " +
-                        "to the nearest selectable 2026-03-01 00:00 in one commit.",
+                text = "Constrained 30-minute slots crossing midnight (2026-02-28 23:00 through " +
+                        "2026-03-01 01:30). Changing February to March updates day, hour, and " +
+                        "minute together in one atomic commit.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -109,21 +114,28 @@ internal fun DateTimePickerSampleScreen(
             Spacer(modifier = Modifier.height(24.dp))
 
             PickerPanel {
-                Text(
-                    text = "Swipe or scroll horizontally to inspect all five columns.",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
                 DateTimePicker(
                     state = state,
                     items = items,
                     onSelectedDateTimeChange = { dateTime ->
-                        lastUserSelection = dateTime.dateTimeDisplayText()
+                        lastUserSelection = dateTime.toDisplayText()
                         userCallbackCount += 1
                     },
+                    format = PickerDefaults.dateTimePickerFormat(
+                        monthItemText = { it.twoDigits() },
+                        dayItemText = { it.twoDigits() },
+                        hourItemText = { it.twoDigits() },
+                        minuteItemText = { it.twoDigits() }
+                    ),
                     style = PickerDefaults.style(visibleItemsCount = 3)
                 )
             }
         }
     }
 }
+
+private fun LocalDateTime.toDisplayText(): String =
+    "$year-${month.number.twoDigits()}-${day.twoDigits()} " +
+            "${hour.twoDigits()}:${minute.twoDigits()}"
+
+private fun Int.twoDigits(): String = toString().padStart(length = 2, padChar = '0')

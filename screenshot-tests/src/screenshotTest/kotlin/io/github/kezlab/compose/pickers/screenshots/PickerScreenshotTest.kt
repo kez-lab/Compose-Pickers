@@ -20,12 +20,15 @@ import io.github.kezlab.compose.pickers.date.YearMonthPicker
 import io.github.kezlab.compose.pickers.date.rememberDatePickerState
 import io.github.kezlab.compose.pickers.date.rememberDateRangePickerState
 import io.github.kezlab.compose.pickers.date.rememberYearMonthPickerState
+import io.github.kezlab.compose.pickers.datetime.DateTimePicker
+import io.github.kezlab.compose.pickers.datetime.rememberDateTimePickerState
 import io.github.kezlab.compose.pickers.duration.DurationPicker
 import io.github.kezlab.compose.pickers.duration.rememberDurationPickerState
 import io.github.kezlab.compose.pickers.time.TimePicker
 import io.github.kezlab.compose.pickers.time.rememberTimePickerState
 import io.github.kezlab.compose.pickers.time.TimeFormat
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
@@ -178,6 +181,30 @@ private fun DurationPickerScreenshot() {
     PickerScreenshotTheme {
         DurationPicker(
             state = rememberDurationPickerState(initialDuration = 2.hours + 30.minutes),
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
+}
+
+@PreviewTest
+@Preview(
+    name = "date_time_picker_selected_date_time",
+    widthDp = PICKER_WIDTH_DP,
+    heightDp = PICKER_HEIGHT_DP
+)
+@Composable
+private fun DateTimePickerScreenshot() {
+    PickerScreenshotTheme {
+        DateTimePicker(
+            state = rememberDateTimePickerState(
+                initialDateTime = LocalDateTime(2026, 2, 28, 23, 30)
+            ),
+            format = PickerDefaults.dateTimePickerFormat(
+                monthItemText = { it.toString().padStart(2, '0') },
+                dayItemText = { it.toString().padStart(2, '0') },
+                hourItemText = { it.toString().padStart(2, '0') },
+                minuteItemText = { it.toString().padStart(2, '0') }
+            ),
             modifier = Modifier.fillMaxWidth()
         )
     }

@@ -12,6 +12,7 @@ import io.github.kezlab.compose.pickers.date.DateRange
 import io.github.kezlab.compose.pickers.time.TimePeriod
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.YearMonth
 import kotlin.test.Test
@@ -63,6 +64,15 @@ class PublicConfigValueSemanticsTest {
         assertEquals(duration.hashCode(), duration.copy().hashCode())
         assertNotEquals(duration, duration.copy(minDuration = 30.minutes))
         assertTrue(duration.toString().contains("DurationPickerConstraints("))
+
+        val dateTime = DateTimePickerConstraints(
+            minDateTime = LocalDateTime(2026, 2, 28, 23, 0),
+            maxDateTime = LocalDateTime(2026, 3, 1, 1, 30)
+        )
+        assertEquals(dateTime, dateTime.copy())
+        assertEquals(dateTime.hashCode(), dateTime.copy().hashCode())
+        assertNotEquals(dateTime, dateTime.copy(maxDateTime = LocalDateTime(2026, 3, 1, 1, 0)))
+        assertTrue(dateTime.toString().contains("DateTimePickerConstraints("))
     }
 
     @Test
@@ -105,6 +115,18 @@ class PublicConfigValueSemanticsTest {
         assertEquals(durationItems.hashCode(), durationItems.copy().hashCode())
         assertNotEquals(durationItems, durationItems.copy(hourItems = listOf(0, 1)))
         assertTrue(durationItems.toString().contains("DurationPickerItems("))
+
+        val dateTimeItems = DateTimePickerItems(
+            yearItems = listOf(2026),
+            monthItems = listOf(2, 3),
+            dayItems = (1..31).toList(),
+            hourItems = (0..23).toList(),
+            minuteItems = listOf(0, 30)
+        )
+        assertEquals(dateTimeItems, dateTimeItems.copy())
+        assertEquals(dateTimeItems.hashCode(), dateTimeItems.copy().hashCode())
+        assertNotEquals(dateTimeItems, dateTimeItems.copy(minuteItems = listOf(0)))
+        assertTrue(dateTimeItems.toString().contains("DateTimePickerItems("))
     }
 
     @Test
@@ -141,6 +163,18 @@ class PublicConfigValueSemanticsTest {
         assertEquals(durationFmt.hashCode(), durationFmt.copy().hashCode())
         assertNotEquals(durationFmt, durationFmt.copy(minute = otherIntFmt))
         assertTrue(durationFmt.toString().contains("DurationPickerFormat("))
+
+        val dateTimeFmt = DateTimePickerFormat(
+            year = intFmt,
+            month = intFmt,
+            day = intFmt,
+            hour = intFmt,
+            minute = intFmt
+        )
+        assertEquals(dateTimeFmt, dateTimeFmt.copy())
+        assertEquals(dateTimeFmt.hashCode(), dateTimeFmt.copy().hashCode())
+        assertNotEquals(dateTimeFmt, dateTimeFmt.copy(hour = otherIntFmt))
+        assertTrue(dateTimeFmt.toString().contains("DateTimePickerFormat("))
     }
 
     @Test
@@ -181,6 +215,18 @@ class PublicConfigValueSemanticsTest {
         assertEquals(durationSem.hashCode(), durationSem.copy().hashCode())
         assertNotEquals(durationSem, durationSem.copy(minute = other))
         assertTrue(durationSem.toString().contains("DurationPickerSemantics("))
+
+        val dateTimeSem = DateTimePickerSemantics(
+            year = base,
+            month = base,
+            day = base,
+            hour = base,
+            minute = base
+        )
+        assertEquals(dateTimeSem, dateTimeSem.copy())
+        assertEquals(dateTimeSem.hashCode(), dateTimeSem.copy().hashCode())
+        assertNotEquals(dateTimeSem, dateTimeSem.copy(minute = other))
+        assertTrue(dateTimeSem.toString().contains("DateTimePickerSemantics("))
     }
 
     @Test
@@ -274,5 +320,24 @@ class PublicConfigValueSemanticsTest {
         assertEquals(durationLayout.hashCode(), durationLayout.copy().hashCode())
         assertNotEquals(durationLayout, durationLayout.copy(hourWeight = 2f))
         assertTrue(durationLayout.toString().contains("DurationPickerLayout("))
+
+        val dateTimeLayout = DateTimePickerLayout(
+            yearWeight = 1.4f,
+            monthWeight = 0.9f,
+            dayWeight = 0.9f,
+            hourWeight = 0.9f,
+            minuteWeight = 0.9f,
+            columnOrder = persistentListOf(
+                DateTimePickerColumn.YEAR,
+                DateTimePickerColumn.MONTH,
+                DateTimePickerColumn.DAY,
+                DateTimePickerColumn.HOUR,
+                DateTimePickerColumn.MINUTE
+            )
+        )
+        assertEquals(dateTimeLayout, dateTimeLayout.copy())
+        assertEquals(dateTimeLayout.hashCode(), dateTimeLayout.copy().hashCode())
+        assertNotEquals(dateTimeLayout, dateTimeLayout.copy(yearWeight = 2f))
+        assertTrue(dateTimeLayout.toString().contains("DateTimePickerLayout("))
     }
 }

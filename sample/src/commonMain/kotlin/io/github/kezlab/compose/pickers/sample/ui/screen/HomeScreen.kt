@@ -108,17 +108,17 @@ internal fun HomeScreen(navController: NavController) {
                     onClick = { navController.navigate(Screen.DurationPicker.route) }
                 )
             }
-
-            item { SectionHeader("Dependent columns · sample-only contracts") }
             item {
                 MenuListItem(
-                    title = "Exact Date-Time Slots (Sample Only)",
-                    description = "One internal LocalDateTime over five candidate columns",
+                    title = "DateTimePicker Sample",
+                    description = "Combined 5-column date and time selection with cross-midnight bounds",
                     icon = FeatherIcons.Clock,
                     modifier = Modifier.testTag("sample-menu-date-time-picker"),
                     onClick = { navController.navigate(Screen.DateTimePicker.route) }
                 )
             }
+
+            item { SectionHeader("Dependent columns · sample-only contracts") }
             item {
                 MenuListItem(
                     title = "Quantity + Unit Sample",
