@@ -754,6 +754,7 @@ pickers:
 | `fadingEdgeGradient` | Top/bottom fading edge mask. |
 | `horizontalAlignment` | Horizontal alignment of item content inside each column. |
 | `dividerThickness`, `dividerShape`, `dividerWidth`, `isDividerVisible` | Standalone `WheelPicker` selection divider settings. Composite pickers use `selectionIndicator` for the shared band. |
+| `hapticFeedbackEnabled` | Whether `HapticFeedbackType.SegmentFrequentTick` fires via `LocalHapticFeedback` when user interaction moves the centered item to a different item (default `true`). Does not fire on initial composition, disabled pickers, or programmatic selection sync. |
 
 For a standalone `WheelPicker`, control the selection divider length with `dividerWidth`. Use
 `PickerDividerWidth.Fill` (default) to span the full column width, `PickerDividerWidth.Fraction(0f..1f)`

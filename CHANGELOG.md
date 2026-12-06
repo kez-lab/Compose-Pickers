@@ -24,6 +24,11 @@ This project tracks notable user-facing and maintainer-facing changes here. The 
 
 ### Added
 
+- Added `hapticFeedbackEnabled: Boolean = true` to `PickerStyle` and `PickerDefaults.style(...)`
+  so `WheelPicker` and all composite pickers perform `HapticFeedbackType.SegmentFrequentTick` via
+  `LocalHapticFeedback` whenever user scroll, click, keyboard, or accessibility interaction moves
+  the centered item to a different item (never on initial composition, disabled pickers, or
+  programmatic `state.select*` synchronization).
 - Added the `@ExperimentalPickersApi` opt-in annotation (`RequiresOptIn.Level.WARNING`) in
   `io.github.kezlab.compose.pickers` for future pre-stabilization APIs that are excluded from the
   `1.0.0` compatibility promise. No existing declaration is annotated with it in `0.9.0`.

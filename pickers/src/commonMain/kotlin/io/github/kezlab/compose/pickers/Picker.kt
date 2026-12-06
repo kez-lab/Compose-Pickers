@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
@@ -42,6 +43,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.CollectionInfo
 import androidx.compose.ui.semantics.CollectionItemInfo
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -303,11 +305,14 @@ private fun <T : Any> PickerImpl(
     }
 
     val density = LocalDensity.current
+    val hapticFeedback = LocalHapticFeedback.current
     val visibleItemsMiddle = remember(visibleItemsCount) { visibleItemsCount / 2 }
     val scope = rememberCoroutineScope()
     val currentOnCenteredItemChange by rememberUpdatedState(onCenteredItemChange)
     val currentOnSelectionSettled by rememberUpdatedState(onSelectionSettled)
     val currentSelectedItem by rememberUpdatedState(selectedItem)
+    val currentHapticFeedback by rememberUpdatedState(hapticFeedback)
+    val currentHapticFeedbackEnabled by rememberUpdatedState(style.hapticFeedbackEnabled)
     var centeredItemChangedDuringScroll by remember { mutableStateOf(false) }
     val selectedItemIndex = items.indexOf(selectedItem)
     val colors = style.colors
@@ -364,6 +369,7 @@ private fun <T : Any> PickerImpl(
     val listState = key(items, isInfinity, visibleItemsCount, listScrollCount) {
         rememberLazyListState(initialFirstVisibleItemIndex = listStartIndex)
     }
+    var isProgrammaticSync by remember(listState) { mutableStateOf(false) }
     val dispatchedItemsDuringScroll = remember(listState) { mutableSetOf<T>() }
     val flingBehavior = rememberSnapFlingBehavior(lazyListState = listState)
 
@@ -383,26 +389,41 @@ private fun <T : Any> PickerImpl(
     }
 
     LaunchedEffect(listState, adjustedItems, visibleItemsMiddle, enabled) {
-        snapshotFlow { listState.firstVisibleItemIndex to listState.isScrollInProgress }
-            .mapNotNull { (index, isScrollInProgress) ->
-                getItem(index + visibleItemsMiddle)?.let { item -> item to isScrollInProgress }
+        var lastCenteredItem: T? = null
+        snapshotFlow {
+            Triple(
+                listState.firstVisibleItemIndex,
+                listState.isScrollInProgress,
+                isProgrammaticSync
+            )
+        }
+            .mapNotNull { (index, isScrollInProgress, programmaticSync) ->
+                getItem(index + visibleItemsMiddle)?.let { item ->
+                    Triple(item, isScrollInProgress, programmaticSync)
+                }
             }
             .distinctUntilChanged()
-            .collect { (item, isScrollInProgress) ->
-                if (!enabled) {
+            .collect { (item, isScrollInProgress, programmaticSync) ->
+                if (!enabled || programmaticSync) {
                     centeredItemChangedDuringScroll = false
                     dispatchedItemsDuringScroll.clear()
-                } else if (isScrollInProgress && item != currentSelectedItem) {
-                    centeredItemChangedDuringScroll = true
-                    dispatchedItemsDuringScroll.add(item)
-                    currentOnCenteredItemChange(item)
-                } else if (!isScrollInProgress && centeredItemChangedDuringScroll) {
+                } else if (isScrollInProgress) {
+                    if (lastCenteredItem != null && item != lastCenteredItem && currentHapticFeedbackEnabled) {
+                        currentHapticFeedback.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+                    }
+                    if (item != currentSelectedItem) {
+                        centeredItemChangedDuringScroll = true
+                        dispatchedItemsDuringScroll.add(item)
+                        currentOnCenteredItemChange(item)
+                    }
+                } else if (centeredItemChangedDuringScroll) {
                     centeredItemChangedDuringScroll = false
                     dispatchedItemsDuringScroll.clear()
                     currentOnSelectionSettled(item)
-                } else if (!isScrollInProgress) {
+                } else {
                     dispatchedItemsDuringScroll.clear()
                 }
+                lastCenteredItem = item
             }
     }
 
@@ -444,7 +465,12 @@ private fun <T : Any> PickerImpl(
         }.coerceIn(0, maxFirstVisibleIndex)
 
         if (targetFirstVisibleIndex != listState.firstVisibleItemIndex) {
-            listState.scrollToItem(targetFirstVisibleIndex)
+            isProgrammaticSync = true
+            try {
+                listState.scrollToItem(targetFirstVisibleIndex)
+            } finally {
+                isProgrammaticSync = false
+            }
         }
     }
 
