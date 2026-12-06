@@ -2,6 +2,7 @@ package io.github.kezlab.compose.pickers
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -34,6 +35,12 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.CollectionInfo
 import androidx.compose.ui.semantics.CollectionItemInfo
@@ -357,6 +364,7 @@ private fun <T : Any> PickerImpl(
     val listState = key(items, isInfinity, visibleItemsCount, listScrollCount) {
         rememberLazyListState(initialFirstVisibleItemIndex = listStartIndex)
     }
+    val dispatchedItemsDuringScroll = remember(listState) { mutableSetOf<T>() }
     val flingBehavior = rememberSnapFlingBehavior(lazyListState = listState)
 
     val textStyle = textStyles.textStyle
@@ -383,12 +391,17 @@ private fun <T : Any> PickerImpl(
             .collect { (item, isScrollInProgress) ->
                 if (!enabled) {
                     centeredItemChangedDuringScroll = false
+                    dispatchedItemsDuringScroll.clear()
                 } else if (isScrollInProgress && item != currentSelectedItem) {
                     centeredItemChangedDuringScroll = true
+                    dispatchedItemsDuringScroll.add(item)
                     currentOnCenteredItemChange(item)
                 } else if (!isScrollInProgress && centeredItemChangedDuringScroll) {
                     centeredItemChangedDuringScroll = false
+                    dispatchedItemsDuringScroll.clear()
                     currentOnSelectionSettled(item)
+                } else if (!isScrollInProgress) {
+                    dispatchedItemsDuringScroll.clear()
                 }
             }
     }
@@ -405,6 +418,9 @@ private fun <T : Any> PickerImpl(
         val currentCenterIndex = listState.firstVisibleItemIndex + visibleItemsMiddle
         val currentCenteredItem = getItem(currentCenterIndex)
         if (currentCenteredItem == selectedItem) {
+            return@LaunchedEffect
+        }
+        if (listState.isScrollInProgress && selectedItem in dispatchedItemsDuringScroll) {
             return@LaunchedEffect
         }
 
@@ -442,30 +458,75 @@ private fun <T : Any> PickerImpl(
     val pickerDescription = pickerSemanticsDescription(normalizedPickerLabel, selectedItemDescription)
     val hasPickerDescription = pickerDescription.isNotBlank()
 
-    fun adjacentFirstVisibleItemIndex(offset: Int): Int? {
-        if (items.size <= 1) return null
-
-        val maxFirstVisibleIndex = (listScrollCount - visibleItemsCount).coerceAtLeast(0)
-        val targetFirstVisibleIndex = listState.firstVisibleItemIndex + offset
-
-        return if (isInfinity) {
-            when {
-                targetFirstVisibleIndex < 0 -> maxFirstVisibleIndex
-                targetFirstVisibleIndex > maxFirstVisibleIndex -> 0
-                else -> targetFirstVisibleIndex
-            }
-        } else {
-            targetFirstVisibleIndex.takeIf { it in 0..maxFirstVisibleIndex }
-        }
-    }
-
-    fun selectAdjacentItem(offset: Int): Boolean {
-        val targetFirstVisibleIndex = adjacentFirstVisibleItemIndex(offset) ?: return false
+    fun scrollToFirstVisibleItemIndex(targetFirstVisibleIndex: Int): Boolean {
+        if (targetFirstVisibleIndex == listState.firstVisibleItemIndex) return false
 
         scope.launch {
             listState.animateScrollToItem(targetFirstVisibleIndex)
         }
         return true
+    }
+
+    fun adjacentFirstVisibleItemIndex(offset: Int): Int? = pickerTargetFirstVisibleItemIndex(
+        currentFirstVisibleItemIndex = listState.firstVisibleItemIndex,
+        itemCount = items.size,
+        visibleItemsCount = visibleItemsCount,
+        listScrollCount = listScrollCount,
+        isInfinity = isInfinity,
+        offset = offset
+    )
+
+    fun selectAdjacentItem(offset: Int): Boolean {
+        val targetFirstVisibleIndex = adjacentFirstVisibleItemIndex(offset) ?: return false
+        return scrollToFirstVisibleItemIndex(targetFirstVisibleIndex)
+    }
+
+    fun selectBoundaryItem(isStart: Boolean): Boolean {
+        if (isInfinity || items.size <= 1) return false
+
+        val maxFirstVisibleIndex = (listScrollCount - visibleItemsCount).coerceAtLeast(0)
+        val targetFirstVisibleIndex = if (isStart) 0 else maxFirstVisibleIndex
+        return scrollToFirstVisibleItemIndex(targetFirstVisibleIndex)
+    }
+
+    fun handleKeyEvent(keyEvent: KeyEvent): Boolean {
+        if (!enabled || keyEvent.type != KeyEventType.KeyDown) return false
+
+        return when (keyEvent.key) {
+            Key.DirectionUp -> {
+                selectAdjacentItem(offset = -1)
+                true
+            }
+            Key.DirectionDown -> {
+                selectAdjacentItem(offset = 1)
+                true
+            }
+            Key.PageUp -> {
+                selectAdjacentItem(offset = -visibleItemsCount)
+                true
+            }
+            Key.PageDown -> {
+                selectAdjacentItem(offset = visibleItemsCount)
+                true
+            }
+            Key.MoveHome -> {
+                if (isInfinity) {
+                    false
+                } else {
+                    selectBoundaryItem(isStart = true)
+                    true
+                }
+            }
+            Key.MoveEnd -> {
+                if (isInfinity) {
+                    false
+                } else {
+                    selectBoundaryItem(isStart = false)
+                    true
+                }
+            }
+            else -> false
+        }
     }
 
     fun fallbackDistanceFractionFor(index: Int): Float {
@@ -494,7 +555,10 @@ private fun <T : Any> PickerImpl(
     }
 
     Box(
-        modifier = modifier.semantics {
+        modifier = modifier
+            .onPreviewKeyEvent(::handleKeyEvent)
+            .focusable(enabled = enabled)
+            .semantics {
             // Provide picker-level semantics information
             if (hasPickerDescription) {
                 contentDescription = pickerDescription
@@ -696,6 +760,37 @@ private fun BoxScope.PickerDivider(
             .background(color = color, shape = shape)
             .align(alignment)
     )
+}
+
+internal fun pickerTargetFirstVisibleItemIndex(
+    currentFirstVisibleItemIndex: Int,
+    itemCount: Int,
+    visibleItemsCount: Int,
+    listScrollCount: Int,
+    isInfinity: Boolean,
+    offset: Int
+): Int? {
+    if (itemCount <= 1 || offset == 0) return null
+
+    val maxFirstVisibleIndex = (listScrollCount - visibleItemsCount).coerceAtLeast(0)
+    val rawTarget = currentFirstVisibleItemIndex + offset
+
+    return if (isInfinity) {
+        if (rawTarget in 0..maxFirstVisibleIndex) {
+            rawTarget
+        } else {
+            val visibleItemsMiddle = visibleItemsCount / 2
+            val listScrollMiddle = listScrollCount / 2
+            val currentCenterIndex = currentFirstVisibleItemIndex + visibleItemsMiddle
+            val targetItemIndex = (currentCenterIndex + offset).mod(itemCount)
+            (listScrollMiddle - listScrollMiddle % itemCount - visibleItemsMiddle + targetItemIndex)
+                .coerceIn(0, maxFirstVisibleIndex)
+        }
+    } else {
+        rawTarget
+            .coerceIn(0, maxFirstVisibleIndex)
+            .takeIf { it != currentFirstVisibleItemIndex }
+    }
 }
 
 internal fun <T : Any> validatePickerInput(
