@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Live Demo (Wasm)
+    url: https://kez-lab.org/Compose-Pickers/
+    about: Try all Compose-Pickers components directly in your browser.
+  - name: API Reference (Dokka)
+    url: https://kez-lab.org/Compose-Pickers/api/
+    about: Browse the generated KDoc reference for all public APIs.
+  - name: Contributing Guide
+    url: https://github.com/kez-lab/Compose-Pickers/blob/main/CONTRIBUTING.md
+    about: Read local setup, API guidelines, and verification steps before opening a PR.

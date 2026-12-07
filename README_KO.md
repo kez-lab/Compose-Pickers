@@ -1225,6 +1225,13 @@ custom item 값이 유효 범위를 벗어나거나, 중복이 있거나, 목록
 - [실전 연동 레시피](docs/guides/recipes-ko.md) ([English](docs/guides/recipes.md)) — 바텀 시트·다이얼로그 확인/취소 패턴과 한국어·영어 로케일 포맷, 컬럼 순서, 접근성 라벨 설정.
 - [다른 Compose 휠 피커와 비교](docs/guides/comparison.md) — 주요 Compose 휠 피커 라이브러리와의 객관적 기능 비교 및 선택 기준.
 
+## 기여하기
+
+버그 제보, 기능 제안, 문서 및 샘플 개선, Pull Request 모두 환영합니다. PR을 올리기 전에
+[CONTRIBUTING.md](CONTRIBUTING.md)에서 로컬 빌드/테스트 방법과 공개 API·바이너리 호환성 규칙을
+확인해 주세요. 모든 참여는 [행동 강령(Code of Conduct)](CODE_OF_CONDUCT.md)을 따르며, 보안 취약점은
+[SECURITY.md](SECURITY.md) 안내에 따라 비공개로 제보해 주세요.
+
 ## 라이선스
 
 ```
