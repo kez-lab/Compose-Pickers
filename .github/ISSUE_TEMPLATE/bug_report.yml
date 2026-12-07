@@ -1,0 +1,74 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in Compose-Pickers.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please fill in the details below so we can reproduce and fix it quickly.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component
+      options:
+        - WheelPicker / WheelPickerGroup
+        - DatePicker
+        - TimePicker
+        - DateTimePicker
+        - YearMonthPicker
+        - DateRangePicker
+        - DurationPicker
+        - PickerStyle / Presets (Cupertino / Material 3)
+        - Sample / Docs / Build
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: library_version
+    attributes:
+      label: Compose-Pickers Version
+      placeholder: "e.g. 0.9.0"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Target Platform(s)
+      options:
+        - label: Android
+        - label: iOS
+        - label: Desktop (JVM)
+        - label: Web (Wasm)
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Kotlin, Compose Multiplatform, and OS / device version.
+      placeholder: "e.g. Kotlin 2.4.10, CMP 1.11.1, Android 15 (Pixel 8)"
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Describe the actual behavior and what you expected instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproducer
+    attributes:
+      label: Minimal Reproducer
+      description: Paste a minimal composable snippet or steps to reproduce the issue.
+      render: kotlin
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots / Stack Trace (Optional)
+      description: Attach screenshots, screen recordings, or logs if helpful.

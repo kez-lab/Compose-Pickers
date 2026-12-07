@@ -1,0 +1,46 @@
+name: Feature Request
+description: Propose a new feature, component, or API enhancement.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an improvement! Please describe the use case first so we can design the cleanest long-term API.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Target Area
+      options:
+        - WheelPicker / WheelPickerGroup
+        - DatePicker / YearMonthPicker / DateRangePicker
+        - TimePicker / DateTimePicker / DurationPicker
+        - Styling / Theming / Motion
+        - Accessibility / Keyboard / Haptics
+        - New Component
+        - Documentation / Sample
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Use Case
+      description: What problem are you trying to solve, and why do the current APIs fall short?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution / API
+      description: Describe the behavior or API shape you envision (optional code snippet).
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered (Optional)
+      description: Any workarounds or alternative designs you have tried or considered.

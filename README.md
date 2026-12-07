@@ -1244,6 +1244,13 @@ Invalid custom item values, duplicate items, empty lists, or current selected ye
 - [Integration recipes](docs/guides/recipes.md) ([한국어](docs/guides/recipes-ko.md)) — bottom sheet / dialog Confirm & Cancel patterns and Korean / English locale formatting, column order, and accessibility labels.
 - [Comparison with other Compose wheel pickers](docs/guides/comparison.md) — factual feature comparison and when to choose Compose-Pickers vs alternatives.
 
+## Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, API and
+binary-compatibility rules, and required checks before opening a pull request. Participation is
+governed by the [Code of Conduct](CODE_OF_CONDUCT.md). To report a security issue privately, see
+[SECURITY.md](SECURITY.md).
+
 ## License
 
 ```
