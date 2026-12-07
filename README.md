@@ -112,7 +112,7 @@ Add the dependency to your version catalog or build file.
 
 ```toml
 [versions]
-composePickers = "0.8.0"
+composePickers = "0.9.0"
 
 [libraries]
 compose-pickers = { module = "io.github.kez-lab:compose-pickers", version.ref = "composePickers" }
@@ -122,16 +122,15 @@ compose-pickers = { module = "io.github.kez-lab:compose-pickers", version.ref = 
 
 ```kotlin
 dependencies {
-    implementation("io.github.kez-lab:compose-pickers:0.8.0")
+    implementation("io.github.kez-lab:compose-pickers:0.9.0")
 }
 ```
 
-> **Release status:** The latest published artifact is `io.github.kez-lab:compose-pickers:0.8.0`.
-> Examples on `main` target the unreleased `0.9.0` API, which replaces the library's own
-> `date.YearMonth` with `kotlinx.datetime.YearMonth` (see
-> [docs/migration/0.8-to-0.9.md](docs/migration/0.8-to-0.9.md)). Use the `0.8.0` tag for
-> documentation that exactly matches that release, or `./gradlew :pickers:publishToMavenLocal` to
-> try `0.9.0` locally.
+> **Upgrading from `0.8.0`:** `0.9.0` replaces the library's own `date.YearMonth` with
+> `kotlinx.datetime.YearMonth` and converts public `data class` configuration types into regular
+> `@Immutable` classes (removing `componentN()` destructuring). See
+> [docs/migration/0.8-to-0.9.md](docs/migration/0.8-to-0.9.md) for the migration checklist, or use
+> the `0.8.0` tag for documentation matching that release.
 >
 > **Upgrading from `0.7.0`:** `0.8.0` is a breaking release with no compatibility layer: every
 > Kotlin import moves from `com.kez.picker` to `io.github.kezlab.compose.pickers`, the generic

@@ -176,7 +176,7 @@ jobs:
         run: |
           ./gradlew \
             ${{ env.LIBRARY_MODULE }}:clean \
-            ${{ env.LIBRARY_MODULE }}:wasmJsBrowserDistribution \
+            ${{ env.LIBRARY_MODULE }}:compileKotlinWasmJs \
             ${{ env.LIBRARY_MODULE }}:wasmJsTest \
             ${{ env.SAMPLE_MODULE }}:wasmJsBrowserDistribution \
             --no-daemon

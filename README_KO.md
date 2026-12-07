@@ -111,7 +111,7 @@ callback을 발생시키지 않습니다. 접근성 semantics(column label, 현�
 
 ```toml
 [versions]
-composePickers = "0.8.0"
+composePickers = "0.9.0"
 
 [libraries]
 compose-pickers = { module = "io.github.kez-lab:compose-pickers", version.ref = "composePickers" }
@@ -121,16 +121,15 @@ compose-pickers = { module = "io.github.kez-lab:compose-pickers", version.ref = 
 
 ```kotlin
 dependencies {
-    implementation("io.github.kez-lab:compose-pickers:0.8.0")
+    implementation("io.github.kez-lab:compose-pickers:0.9.0")
 }
 ```
 
-> **릴리스 상태:** 현재 배포된 최신 artifact는 `io.github.kez-lab:compose-pickers:0.8.0`입니다.
-> `main`의 예제는 아직 배포되지 않은 `0.9.0` API를 기준으로 하며, `0.9.0`은 라이브러리 자체
-> `date.YearMonth`를 `kotlinx.datetime.YearMonth`로 교체합니다
-> ([마이그레이션](docs/migration/0.8-to-0.9.md)). `0.8.0`과 정확히 일치하는 문서가 필요하면
-> `0.8.0` tag를 사용하고, `0.9.0`을 먼저 시험해 보려면 `./gradlew :pickers:publishToMavenLocal`을
-> 사용하세요.
+> **`0.8.0`에서 업그레이드:** `0.9.0`은 라이브러리 자체 `date.YearMonth`를
+> `kotlinx.datetime.YearMonth`로 교체하고, 공개 `data class` 설정 타입을 일반 `@Immutable` 클래스로
+> 전환합니다(`componentN()` 구조 분해 제거). 자세한 절차는
+> [마이그레이션 가이드](docs/migration/0.8-to-0.9.md)를 참고하고, `0.8.0`과 일치하는 문서가
+> 필요하면 `0.8.0` tag를 확인하세요.
 >
 > **`0.7.0`에서 업그레이드:** `0.8.0`은 호환 계층이 없는 breaking 릴리스입니다. 모든 Kotlin import가
 > `com.kez.picker`에서 `io.github.kezlab.compose.pickers`로 바뀌고, generic `Picker` composable이
