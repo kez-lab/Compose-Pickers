@@ -1,8 +1,8 @@
 # Changelog
 
-This project tracks notable user-facing and maintainer-facing changes here. The repository version is `0.9.0`; the `Unreleased` section documents changes queued for the next release.
+This project tracks notable user-facing and maintainer-facing changes here.
 
-## 0.9.0 (Unreleased)
+## 0.9.0 - 2026-12-07
 
 ### Changed (Breaking)
 
@@ -49,6 +49,9 @@ This project tracks notable user-facing and maintainer-facing changes here. The 
   `LocalHapticFeedback` whenever user scroll, click, keyboard, or accessibility interaction moves
   the centered item to a different item (never on initial composition, disabled pickers, or
   programmatic `state.select*` synchronization).
+- Added keyboard navigation support to `WheelPicker` and all composite pickers across Android, iOS,
+  Desktop, and Web (`DirectionUp`/`DirectionDown`, `PageUp`/`PageDown`, and `MoveHome`/`MoveEnd`
+  in finite mode), ignoring key events when disabled or when fewer than two items exist.
 - Added the `@ExperimentalPickersApi` opt-in annotation (`RequiresOptIn.Level.WARNING`) in
   `io.github.kezlab.compose.pickers` for future pre-stabilization APIs that are excluded from the
   `1.0.0` compatibility promise. No existing declaration is annotated with it in `0.9.0`.
@@ -63,7 +66,7 @@ This project tracks notable user-facing and maintainer-facing changes here. The 
   deferred module-splitting rationale, AGP 9 compatibility flags and the AGP 10 migration roadmap,
   and Kotlin / Compose Multiplatform consumer binary compatibility expectations.
 
-## 0.8.0 - Unreleased
+## 0.8.0 - 2026-12-06
 
 ### Changed (Breaking)
 
